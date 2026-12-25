@@ -1,5 +1,6 @@
 ---
 import Study from "../../layouts/Study.astro";
+import art from "../../assets/art-impactmel.webp";
 import Figure from "../../components/Figure.astro";
 import { links } from "../../data/profile";
 import phone from "../../assets/impactmel-phone.webp";
@@ -13,6 +14,8 @@ import hash from "../../assets/impactmel-hash.webp";
 
 <Study
   slug="impactmel"
+  art={art}
+  artAlt="One large diamond of red, white and black ridges standing on a dark field of many small ones."
   heading="ImpactMEL"
   description="Monitoring and evaluation software that can say where every reported figure came from. Founded by Patrick Ndizeye in 2025."
   facts={[
@@ -25,6 +28,7 @@ import hash from "../../assets/impactmel-hash.webp";
     Organisations that run on donor money have to show what they achieved. ImpactMEL is where they collect
     the figures, approve them and write the report.
   </p>
+  <Fragment slot="art">Many small figures, and one that has been approved.</Fragment>
 
   <h2>The problem</h2>
   <p>
