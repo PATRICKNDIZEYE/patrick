@@ -1,78 +1,805 @@
 ---
 import Base from "../layouts/Base.astro";
-import Rows from "../components/Rows.astro";
-import { links, now, work, code, experience, recognition, education } from "../data/profile";
+import ImpactmelTrail from "../components/ImpactmelTrail.astro";
+import PipelineSpecimen from "../components/PipelineSpecimen.astro";
+import RwandaAtlas from "../components/RwandaAtlas.astro";
+import Meta from "../components/Meta.astro";
+import RuledList from "../components/RuledList.astro";
+import {
+  identity,
+  impactmelGallery,
+  compactSpec,
+  principles,
+  publicSystems,
+  otherOpenWork,
+  experience,
+  recognition,
+  education,
+} from "../data/profile";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <Base>
-  <header class="intro">
-    <img src={`${base}/images/patrick.jpg`} alt="Patrick Ndizeye" width="56" height="56" class="avatar" />
-    <div>
-      <h1>Patrick Ndizeye</h1>
-      <p class="muted">Software engineer and founder, Kigali</p>
+  <!-- 00 / COVER -->
+  <section id="cover" class="cover">
+    <div class="cover-meta mono">
+      <span class="stamp-text">FOLIO 2026</span>
+      <span>/</span>
+      <span>{identity.city}</span>
+      <span class="hide-sm">/</span>
+      <span class="hide-sm">{identity.coords}</span>
     </div>
-  </header>
 
-  <p>
-    I build software for governments, NGOs and donor-funded projects. I founded{" "}
-    <a href="https://www.impactmel.com" target="_blank" rel="noopener">ImpactMEL</a>, and I work on the
-    machine learning behind Rwanda's civil registration digitization.
-  </p>
-  <p>
-    Much of it has to work where the internet doesn't, and every number has to hold up when someone asks
-    where it came from.
-  </p>
+    <div class="cover-grid">
+      <div class="cover-type">
+        <h1>
+          Systems that<br />prove themselves<span class="stamp-text">.</span>
+        </h1>
+        <p class="cover-lead serif-body">
+          I build software for governments, NGOs and founders who cannot afford guesswork.
+          I founded{" "}
+          <a href="#impactmel" class="ink-link">ImpactMEL</a>, created{" "}
+          <a href="#compact" class="ink-link">Compact</a>, and work on machine learning behind Rwanda's{" "}
+          <a href="#civil-reg" class="ink-link">civil registration digitization</a>.
+        </p>
 
-  <section>
-    <h2>Now</h2>
-    <ul class="now">{now.map((n) => <li>{n}</li>)}</ul>
+        <div class="cover-links mono">
+          <a href="#impactmel" class="act-primary">Trace the work ↓</a>
+          <button type="button" class="act-plain" data-copy-email>
+            <span data-copy-label>{identity.email}</span>
+            <span class="stamp-text">[COPY]</span>
+          </button>
+          <a href={identity.github} target="_blank" rel="noopener" class="act-plain">GitHub ↗</a>
+        </div>
+      </div>
+
+      <figure class="portrait-plate">
+        <div class="crop-frame">
+          <span class="crop tl" aria-hidden="true"></span>
+          <span class="crop tr" aria-hidden="true"></span>
+          <span class="crop bl" aria-hidden="true"></span>
+          <span class="crop br" aria-hidden="true"></span>
+          <img
+            src={`${base}/images/patrick.jpg`}
+            alt="Patrick Ndizeye"
+            width="180"
+            height="180"
+          />
+        </div>
+        <figcaption class="mono">
+          <strong>Patrick Ndizeye</strong>
+          <span>Engineer and founder</span>
+          <span>Kigali · AUCA</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <ol class="cover-index">
+      <li>
+        <a href="#impactmel">
+          <span class="mono idx-n">01</span>
+          <span class="idx-t">ImpactMEL</span>
+          <span class="mono idx-s">Zanzibar & Ghana · Live</span>
+        </a>
+      </li>
+      <li>
+        <a href="#compact">
+          <span class="mono idx-n">02</span>
+          <span class="idx-t">Compact</span>
+          <span class="mono idx-s">runcompact.com · Pre-launch</span>
+        </a>
+      </li>
+      <li>
+        <a href="#civil-reg">
+          <span class="mono idx-n">03</span>
+          <span class="idx-t">Civil registration</span>
+          <span class="mono idx-s">AzulTech · Since 2026</span>
+        </a>
+      </li>
+      <li>
+        <a href="#atlas">
+          <span class="mono idx-n">04</span>
+          <span class="idx-t">Rwanda atlas</span>
+          <span class="mono idx-s">14,815 villages · Open data</span>
+        </a>
+      </li>
+    </ol>
   </section>
 
-  <section>
-    <h2>Work</h2>
-    <Rows rows={work.map((w) => ({ when: w.when, title: w.name, line: `${w.role}. ${w.line}`, href: w.href }))} />
+  <!-- 01 / IMPACTMEL -->
+  <section id="impactmel" class="folio-sec settle">
+    <header class="sec-head">
+      <div class="sec-title-block">
+        <span class="kicker"><span class="stamp-text">01</span> / LIVE PRODUCT · SINCE MARCH 2025</span>
+        <h2>ImpactMEL</h2>
+        <p class="sec-sub serif-body">
+          Monitoring and evaluation software where every published figure can be traced back to the field
+          visit, the officer who recorded it and the two approvals that let it count.
+        </p>
+      </div>
+      <div class="sec-actions mono">
+        <a href={`${base}/work/impactmel/`} class="act-border">Case study →</a>
+        <a href={identity.impactmel} target="_blank" rel="noopener" class="act-text">impactmel.com ↗</a>
+      </div>
+    </header>
+
+    <ImpactmelTrail groupId="home-im" />
+
+    <div class="extra-row">
+      {
+        impactmelGallery.map((img) => (
+          <figure class="extra-card">
+            <button
+              type="button"
+              class="loupe-trigger"
+              data-loupe-src={`${base}${img.src}`}
+              data-loupe-alt={img.alt}
+              data-loupe-caption={img.caption}
+              aria-label={`Inspect ${img.label} plate at full size`}
+            >
+              <div class="extra-frame">
+                <img src={`${base}${img.src}`} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+              </div>
+              <span class="loupe-hint">Inspect +</span>
+            </button>
+            <figcaption>
+              <strong>{img.label}.</strong> {img.caption}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
   </section>
 
-  <section>
-    <h2>Code</h2>
-    <Rows rows={code.map((c) => ({ when: "", title: c.name, line: c.line, href: c.href }))} />
+  <!-- 02 / COMPACT -->
+  <section id="compact" class="folio-sec settle">
+    <header class="sec-head">
+      <div class="sec-title-block">
+        <span class="kicker"><span class="stamp-text">02</span> / PRE-LAUNCH · NATIVE MACOS</span>
+        <h2>Compact</h2>
+        <p class="sec-sub serif-body">
+          Email built for founders running several businesses at once: each company sealed inside its own
+          workspace, searched locally without signal, connected directly to your mail provider.
+        </p>
+      </div>
+      <div class="sec-actions mono">
+        <a href={`${base}/work/compact/`} class="act-border">Case study →</a>
+        <a href={identity.compact} target="_blank" rel="noopener" class="act-text">runcompact.com ↗</a>
+      </div>
+    </header>
+
+    <div class="compact-exhibit">
+      <figure class="compact-plate">
+        <button
+          type="button"
+          class="loupe-trigger"
+          data-loupe-src={`${base}/images/compact-hero.webp`}
+          data-loupe-alt="Compact preview artwork showing One Mac. Every business. Zero middlemen."
+          data-loupe-caption="runcompact.com · Preview plate showing the product positioning."
+          aria-label="Inspect Compact preview plate at full size"
+        >
+          <div class="compact-img-wrap">
+            <img
+              src={`${base}/images/compact-hero.webp`}
+              alt="Compact preview artwork reading One Mac. Every business. Zero middlemen. beside an ink drawing of three isolated cabins."
+              width="1200"
+              height="630"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <span class="loupe-hint">Inspect +</span>
+        </button>
+        <figcaption class="mono">runcompact.com · Click plate to inspect full size</figcaption>
+      </figure>
+
+      <div class="compact-spec-wrap">
+        <span class="kicker">Specification sheet</span>
+        <Meta items={compactSpec} />
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>Experience</h2>
-    <Rows rows={experience} />
+  <!-- 03 / CIVIL REGISTRATION -->
+  <section id="civil-reg" class="folio-sec settle">
+    <header class="sec-head">
+      <div class="sec-title-block">
+        <span class="kicker"><span class="stamp-text">03</span> / NATIONAL SYSTEM · AZULTECH · SINCE 2026</span>
+        <h2>Civil registration digitization</h2>
+        <p class="sec-sub serif-body">
+          Turning handwritten birth, marriage and death registers into reliable structured national records.
+          Reading the handwriting is only the start; most of the work sits in catching contradictions,
+          duplicates and stalled entries.
+        </p>
+      </div>
+      <div class="sec-actions mono">
+        <a href={`${base}/work/civil-registration/`} class="act-border">Case study →</a>
+      </div>
+    </header>
+
+    <PipelineSpecimen groupId="home-pipe" />
   </section>
 
-  <section>
-    <h2>Recognition</h2>
-    <Rows rows={recognition} />
+  <!-- 04 / RWANDA ATLAS & OPEN WORK -->
+  <section id="atlas" class="folio-sec settle">
+    <header class="sec-head">
+      <div class="sec-title-block">
+        <span class="kicker"><span class="stamp-text">04</span> / OPEN DATA & PUBLIC WORK</span>
+        <h2>Rwanda, down to every village</h2>
+        <p class="sec-sub serif-body">
+          Explore Rwanda's five provinces directly from the administrative hierarchy published in{" "}
+          <a href={identity.rwandaGeoMap} target="_blank" rel="noopener" class="ink-link">rwanda-geo-map</a>.
+          Hover, focus or select any province to inspect its structure.
+        </p>
+      </div>
+    </header>
+
+    <RwandaAtlas />
+
+    <div class="open-extra">
+      <RuledList label="Other open work" items={otherOpenWork} />
+    </div>
   </section>
 
-  <section>
-    <h2>Education</h2>
-    <Rows rows={education} />
+  <!-- 05 / PRACTICE & PUBLIC SYSTEMS -->
+  <section id="practice" class="folio-sec settle">
+    <header class="sec-head">
+      <div class="sec-title-block">
+        <span class="kicker"><span class="stamp-text">05</span> / OPERATING STANDARDS</span>
+        <h2>How I build</h2>
+      </div>
+    </header>
+
+    <ol class="poster-rules">
+      {
+        principles.map((p) => (
+          <li>
+            <span class="poster-num mono">{p.num}</span>
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="systems-wrap">
+      <RuledList label="Earlier public systems & prototypes" items={publicSystems} />
+    </div>
   </section>
 
-  <section>
-    <h2>Contact</h2>
-    <p>The fastest way to reach me is email.</p>
-    <ul class="contact">
-      <li><a href={`mailto:${links.email}`}>{links.email}</a></li>
-      <li><a href={links.github} target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href={links.x} target="_blank" rel="noopener">X</a></li>
+  <!-- 06 / RECORD -->
+  <section id="record" class="folio-sec settle">
+    <header class="sec-head">
+      <div class="sec-title-block">
+        <span class="kicker"><span class="stamp-text">06</span> / RECORD</span>
+        <h2>Experience, recognition & education</h2>
+      </div>
+    </header>
+
+    <RuledList label="Experience" items={experience} />
+    <RuledList label="Recognition" items={recognition} />
+    <RuledList label="Education" items={education} />
+  </section>
+
+  <!-- 07 / CONTACT -->
+  <section id="contact" class="folio-sec contact-sec settle">
+    <span class="kicker"><span class="stamp-text">07</span> / CONTACT</span>
+    <h2>Write to me<span class="stamp-text">.</span></h2>
+    <p class="contact-sub serif-body">
+      The fastest way to reach me is direct email. I answer from Kigali.
+    </p>
+
+    <div class="mail-bar">
+      <a href={`mailto:${identity.email}`} class="mail-giant">{identity.email}</a>
+      <button type="button" class="copy-stamp mono" data-copy-email>
+        <span data-copy-label>COPY ADDRESS</span>
+      </button>
+    </div>
+
+    <ul class="directory mono">
+      <li><a href={identity.github} target="_blank" rel="noopener" class="ink-link">GitHub ↗</a></li>
+      <li><a href={identity.linkedin} target="_blank" rel="noopener" class="ink-link">LinkedIn ↗</a></li>
+      <li><a href={identity.x} target="_blank" rel="noopener" class="ink-link">X ↗</a></li>
+      <li><a href={identity.impactmel} target="_blank" rel="noopener" class="ink-link">ImpactMEL ↗</a></li>
+      <li><a href={identity.compact} target="_blank" rel="noopener" class="ink-link">Compact ↗</a></li>
+      <li><a href={identity.impactmelDocs} target="_blank" rel="noopener" class="ink-link">Docs ↗</a></li>
     </ul>
   </section>
 </Base>
 
 <style>
-  .intro { display: flex; align-items: center; gap: 16px; margin-bottom: 48px; }
-  .intro h1 { font-size: 1.125rem; }
-  .avatar { border-radius: 50%; filter: grayscale(1) contrast(1.1); }
-  .now li { padding-left: 20px; position: relative; }
-  .now li + li { margin-top: 8px; }
-  .now li::before { content: "→"; position: absolute; left: 0; color: var(--muted); }
-  .contact { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
+  /* 00 / COVER */
+  .cover {
+    padding-top: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .cover-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .cover-grid {
+    padding: 40px 0 44px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 196px;
+    gap: 32px 48px;
+    align-items: end;
+  }
+
+  .cover-type h1 {
+    font-size: clamp(2.85rem, 6.6vw, 5.4rem);
+    font-weight: 600;
+    letter-spacing: -0.042em;
+    line-height: 0.96;
+    color: var(--ink);
+  }
+
+  .cover-lead {
+    margin-top: 26px;
+    font-size: clamp(1.12rem, 1.8vw, 1.32rem);
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 50ch;
+  }
+
+  .cover-links {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    font-size: 0.78rem;
+  }
+
+  .act-primary {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 18px;
+    background: var(--ink);
+    color: var(--ground);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: opacity 140ms ease;
+  }
+
+  .act-primary:hover {
+    opacity: 0.86;
+  }
+
+  .act-plain {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ink-2);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--rule-strong);
+    transition: border-color 140ms ease, color 140ms ease;
+  }
+
+  .act-plain:hover {
+    border-color: var(--stamp);
+    color: var(--ink);
+  }
+
+  /* Portrait plate with registration crop marks */
+  .portrait-plate {
+    justify-self: end;
+    width: 196px;
+  }
+
+  .crop-frame {
+    position: relative;
+    padding: 8px;
+    border: 1px solid var(--rule);
+    background: var(--plate);
+  }
+
+  .crop-frame img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.12);
+  }
+
+  .crop {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: var(--stamp);
+    border-style: solid;
+    border-width: 0;
+  }
+  .crop.tl { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+  .crop.tr { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+  .crop.bl { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+  .crop.br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+  .portrait-plate figcaption {
+    margin-top: 10px;
+    font-size: 0.66rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .portrait-plate figcaption strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .portrait-plate figcaption span {
+    display: block;
+  }
+
+  /* Ruled contents strip at bottom of cover */
+  .cover-index {
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cover-index li {
+    border-right: 1px solid var(--rule);
+  }
+
+  .cover-index li:last-child {
+    border-right: 0;
+  }
+
+  .cover-index a {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 14px 14px 12px 0;
+    transition: background-color 120ms ease, padding-left 150ms var(--ease);
+  }
+
+  .cover-index li:not(:first-child) a {
+    padding-left: 14px;
+  }
+
+  .cover-index a:hover {
+    background: var(--hover);
+  }
+
+  .idx-n {
+    font-size: 0.64rem;
+    color: var(--stamp);
+  }
+
+  .idx-t {
+    font-size: 0.94rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .idx-s {
+    font-size: 0.66rem;
+    color: var(--muted);
+  }
+
+  /* Shared section rhythm */
+  .folio-sec {
+    padding-top: 84px;
+  }
+
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px 36px;
+    margin-bottom: 28px;
+  }
+
+  .sec-title-block {
+    max-width: 64ch;
+  }
+
+  .sec-head h2 {
+    margin-top: 8px;
+    font-size: clamp(2rem, 3.6vw, 2.85rem);
+    font-weight: 600;
+    letter-spacing: -0.032em;
+    line-height: 1.06;
+  }
+
+  .sec-sub {
+    margin-top: 10px;
+    font-size: 1.08rem;
+    line-height: 1.54;
+    color: var(--ink-2);
+  }
+
+  .sec-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.74rem;
+    flex-shrink: 0;
+  }
+
+  .act-border {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--ink);
+    font-weight: 500;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .act-border:hover {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .act-text {
+    color: var(--muted);
+    border-bottom: 1px solid var(--rule-strong);
+    padding-bottom: 2px;
+  }
+
+  .act-text:hover {
+    color: var(--ink);
+    border-color: var(--stamp);
+  }
+
+  /* ImpactMEL extra gallery */
+  .extra-row {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .extra-card {
+    border: 1px solid var(--rule);
+    background: var(--plate);
+    padding: 10px;
+  }
+
+  .extra-frame {
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    background: var(--tint);
+  }
+
+  .extra-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .extra-card figcaption {
+    margin-top: 9px;
+    font-size: 0.8rem;
+    line-height: 1.48;
+    color: var(--muted);
+  }
+
+  .extra-card figcaption strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Compact museum exhibit */
+  .compact-exhibit {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 28px 36px;
+    align-items: start;
+  }
+
+  .compact-plate {
+    border: 1px solid var(--rule);
+    background: var(--plate);
+    padding: 10px;
+  }
+
+  .compact-img-wrap {
+    border: 1px solid var(--rule);
+    aspect-ratio: 1200 / 630;
+    overflow: hidden;
+    background: #f6f6f4;
+  }
+
+  .compact-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .compact-plate figcaption {
+    margin-top: 8px;
+    font-size: 0.66rem;
+    color: var(--faint);
+  }
+
+  .compact-spec-wrap :global(.spec-sheet) {
+    margin: 10px 0 0;
+  }
+
+  .open-extra,
+  .systems-wrap {
+    margin-top: 40px;
+  }
+
+  /* Poster-style principles */
+  .poster-rules {
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .poster-rules li {
+    display: grid;
+    grid-template-columns: 84px 230px minmax(0, 1fr);
+    gap: 8px 28px;
+    align-items: baseline;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .poster-num {
+    font-size: 1.9rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--rule-strong);
+  }
+
+  .poster-rules h3 {
+    font-size: 1.18rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .poster-rules p {
+    font-size: 0.96rem;
+    line-height: 1.56;
+    color: var(--ink-2);
+    max-width: 52ch;
+  }
+
+  /* Contact */
+  .contact-sec {
+    padding-top: 96px;
+  }
+
+  .contact-sec h2 {
+    margin-top: 10px;
+    font-size: clamp(2.6rem, 5.8vw, 4.5rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .contact-sub {
+    margin-top: 14px;
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+
+  .mail-bar {
+    margin-top: 28px;
+    padding: 20px 0;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+  }
+
+  .mail-giant {
+    font-size: clamp(1.3rem, 3.2vw, 2.3rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    word-break: break-all;
+    transition: color 140ms ease;
+  }
+
+  .mail-giant:hover {
+    color: var(--stamp);
+  }
+
+  .copy-stamp {
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--ink);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .copy-stamp:hover {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .directory {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 960px) {
+    .cover-grid {
+      grid-template-columns: 1fr;
+    }
+    .portrait-plate {
+      justify-self: start;
+      width: 144px;
+      order: -1;
+    }
+    .compact-exhibit {
+      grid-template-columns: 1fr;
+    }
+    .poster-rules li {
+      grid-template-columns: 56px 1fr;
+    }
+    .poster-rules p {
+      grid-column: 2;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .cover-index {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cover-index li:nth-child(2n) {
+      border-right: 0;
+    }
+    .cover-index li:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--rule);
+    }
+    .cover-index li a {
+      padding: 12px 10px !important;
+    }
+    .extra-row {
+      grid-template-columns: 1fr;
+    }
+    .hide-sm {
+      display: none;
+    }
+    .folio-sec {
+      padding-top: 64px;
+    }
+  }
 </style>
+
+<script>
+  const email = "ndizeye@impactmel.com";
+  document.querySelectorAll<HTMLButtonElement>("[data-copy-email]").forEach((btn) => {
+    const lbl = btn.querySelector<HTMLElement>("[data-copy-label]");
+    const prev = lbl?.textContent || "";
+    let timer: number | undefined;
+
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        if (lbl) lbl.textContent = "COPIED";
+      } catch {
+        if (lbl) lbl.textContent = email;
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (lbl) lbl.textContent = prev;
+      }, 1700);
+    });
+  });
+</script>

@@ -1,25 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
   <style>
-    .tile { fill: #111214; }
-    .mark { fill: #f5f4f0; }
-    .dot { fill: #34d399; }
+    .bg { fill: #0b0c0e; }
+    .fg { fill: #fbfbfa; }
+    .stamp { fill: #e25b4f; }
     @media (prefers-color-scheme: dark) {
-      .tile { fill: #ededea; }
-      .mark { fill: #0e0f12; }
-      .dot { fill: #0c6e4b; }
+      .bg { fill: #f1f1ed; }
+      .fg { fill: #08090b; }
+      .stamp { fill: #b9382c; }
     }
   </style>
-  <rect class="tile" width="64" height="64" rx="14" />
+  <rect class="bg" width="64" height="64" rx="4" />
   <text
-    class="mark"
-    x="28"
-    y="42"
+    class="fg"
+    x="29"
+    y="44"
     text-anchor="middle"
-    font-family="Georgia, 'Times New Roman', serif"
-    font-style="italic"
-    font-size="34"
-    font-weight="400"
-    letter-spacing="-1.5"
-  >pn</text>
-  <circle class="dot" cx="50" cy="40" r="3.5" />
+    font-family="system-ui, -apple-system, sans-serif"
+    font-size="30"
+    font-weight="700"
+    letter-spacing="-2"
+  >PN</text>
+  <rect class="stamp" x="48" y="12" width="6" height="6" />
 </svg>

@@ -1,0 +1,124 @@
+---
+import Base from "../../layouts/Base.astro";
+import Meta from "../../components/Meta.astro";
+import { identity, compactSpec } from "../../data/profile";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+const comparison = [
+  ["Multiple businesses", "Conventional unified inbox mixes threads and reply addresses.", "Each business runs in an isolated workspace with its own locked reply address."],
+  ["Large archives", "Mail clients bog down past a hundred thousand messages.", "Local-first archive kept fast on the machine, including offline attachment search."],
+  ["Long client threads", "Hundreds of repeated replies become impossible to track.", "Chains collapse into chronological project timelines with rules and webhooks."],
+  ["Privacy path", "Many modern apps copy your inbox onto their own cloud servers.", "Direct connection from Mac to mail provider with no third-party store in between."],
+  ["Ownership", "Ongoing yearly subscriptions just to read business mail.", "Built to purchase once and keep locally."],
+];
+---
+
+<Base
+  title="Compact · Patrick Ndizeye"
+  description="Keyboard-first native macOS email for founders running several businesses. Isolated workspaces, offline search and direct connections."
+  image="/images/compact-hero.webp"
+>
+  <article class="study">
+    <header class="study-head">
+      <span class="kicker"><span class="stamp-text">02</span> / PRE-LAUNCH · NATIVE MACOS</span>
+      <h1>Compact</h1>
+      <p class="study-lead serif-body">
+        Keyboard-first email for founders juggling several businesses at once, built so every company stays
+        separated, offline search answers immediately and no middleman holds a copy of your mail.
+      </p>
+    </header>
+
+    <Meta items={compactSpec} />
+
+    <figure class="plate-box">
+      <button
+        type="button"
+        class="loupe-trigger"
+        data-loupe-src={`${base}/images/compact-hero.webp`}
+        data-loupe-alt="Compact preview artwork showing One Mac. Every business. Zero middlemen."
+        data-loupe-caption="runcompact.com · Preview plate showing the product positioning."
+      >
+        <div class="plate-wrap">
+          <img
+            src={`${base}/images/compact-hero.webp`}
+            alt="Compact preview artwork reading One Mac. Every business. Zero middlemen. beside an ink drawing of three isolated cabins."
+            width="1200"
+            height="630"
+          />
+        </div>
+        <span class="loupe-hint">Inspect +</span>
+      </button>
+      <figcaption class="mono">runcompact.com · Click plate to inspect at full resolution</figcaption>
+    </figure>
+
+    <section class="diff-section">
+      <span class="kicker">Architectural differences</span>
+      <h2>What Compact changes</h2>
+      <div class="diff-table">
+        <div class="diff-head mono">
+          <span>Area</span>
+          <span>Typical mail app</span>
+          <span>Compact</span>
+        </div>
+        {
+          comparison.map(([area, typical, ours]) => (
+            <div class="diff-row">
+              <strong class="diff-area">{area}</strong>
+              <p class="diff-typ">{typical}</p>
+              <p class="diff-ours">{ours}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <div class="essay serif-body">
+      <section>
+        <h2 class="kicker">Why build it</h2>
+        <p>
+          Running more than one venture from a single unified inbox invites avoidable mistakes: drafting a
+          reply from the wrong domain, hunting through cloud tabs without Wi-Fi, or paying rent every year to
+          search correspondence you already own. Compact pulls email back onto the desktop where separation,
+          speed and direct privacy belong.
+        </p>
+      </section>
+    </div>
+
+    <div class="study-actions mono">
+      <a href={identity.compact} target="_blank" rel="noopener" class="act-solid">Visit runcompact.com ↗</a>
+      <a href={`${base}/work/civil-registration/`} class="act-line">Next: Civil registration →</a>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .study { padding-top: 32px; }
+  .study-head h1 { margin-top: 10px; font-size: clamp(2.6rem, 5.5vw, 4.2rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .study-lead { margin-top: 18px; font-size: 1.24rem; line-height: 1.52; color: var(--ink-2); max-width: 58ch; }
+  .plate-box { border: 1px solid var(--rule); background: var(--plate); padding: 10px; }
+  .plate-wrap { border: 1px solid var(--rule); aspect-ratio: 1200 / 630; overflow: hidden; background: #f6f6f4; }
+  .plate-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .plate-box figcaption { margin-top: 8px; font-size: 0.66rem; color: var(--faint); }
+  .diff-section { margin-top: 56px; }
+  .diff-section h2 { margin-top: 8px; font-size: 1.8rem; font-weight: 600; letter-spacing: -0.025em; }
+  .diff-table { margin-top: 20px; border-top: 1px solid var(--rule-strong); }
+  .diff-head, .diff-row { display: grid; grid-template-columns: 180px 1fr 1fr; gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .diff-head { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+  .diff-area { font-size: 0.94rem; font-weight: 600; }
+  .diff-typ { font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+  .diff-ours { font-size: 0.94rem; color: var(--ink); line-height: 1.5; }
+  .essay { margin-top: 52px; max-width: 64ch; }
+  .essay h2 { margin-bottom: 12px; }
+  .essay p { font-size: 1.08rem; line-height: 1.66; color: var(--ink-2); }
+  .study-actions { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; font-size: 0.76rem; }
+  .act-solid { height: 38px; padding: 0 18px; display: inline-flex; align-items: center; background: var(--ink); color: var(--ground); font-weight: 500; }
+  .act-line { color: var(--ink-2); border-bottom: 1px solid var(--rule-strong); padding-bottom: 2px; }
+  .act-line:hover { color: var(--ink); border-color: var(--stamp); }
+  @media (max-width: 780px) {
+    .diff-head { display: none; }
+    .diff-row { grid-template-columns: 1fr; gap: 6px; }
+    .diff-typ::before { content: "Typical: "; color: var(--faint); }
+    .diff-ours::before { content: "Compact: "; color: var(--stamp); font-weight: 500; }
+  }
+</style>

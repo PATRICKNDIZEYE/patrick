@@ -1,16 +1,16 @@
 ---
-// The facts block at the top of a case study.
+// Sharp ruled specification sheet for case studies and featured works.
 interface Props {
   items: [string, string][];
 }
 const { items } = Astro.props;
 ---
 
-<dl class="meta">
+<dl class="spec-sheet">
   {
     items.map(([k, v]) => (
-      <div>
-        <dt class="mono">{k}</dt>
+      <div class="spec-row">
+        <dt class="kicker">{k}</dt>
         <dd>{v}</dd>
       </div>
     ))
@@ -18,16 +18,30 @@ const { items } = Astro.props;
 </dl>
 
 <style>
-  .meta { margin: 32px 0 48px; border-top: 1px solid var(--line); }
-  .meta div {
-    display: grid;
-    grid-template-columns: 140px 1fr;
-    gap: 24px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--line);
+  .spec-sheet {
+    border-top: 1px solid var(--rule-strong);
+    margin: 32px 0;
   }
-  .meta dt { color: var(--muted); padding-top: 3px; }
+
+  .spec-row {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 8px 24px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+
+  dd {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
   @media (max-width: 560px) {
-    .meta div { grid-template-columns: 1fr; gap: 2px; }
+    .spec-row {
+      grid-template-columns: 1fr;
+      gap: 3px;
+    }
   }
 </style>

@@ -1,46 +1,34 @@
-@import "@fontsource-variable/hanken-grotesk";
-@import "@fontsource/instrument-serif/400.css";
-@import "@fontsource/instrument-serif/400-italic.css";
-@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
 
 :root {
   color-scheme: light dark;
 
-  --canvas: light-dark(#f5f4f0, #0e0f12);
-  --paper: light-dark(#ffffff, #15171b);
-  --well: light-dark(#eceae4, #1b1e24);
-  --chrome: light-dark(rgba(245, 244, 240, 0.84), rgba(14, 15, 18, 0.82));
+  /* Cool stark paper & carbon ink with archival vermilion datum mark */
+  --ground: light-dark(#fbfbfa, #08090b);
+  --plate: light-dark(#ffffff, #101216);
+  --tint: light-dark(#f2f2ef, #16181e);
 
-  --ink: light-dark(#111214, #ededea);
-  --ink-2: light-dark(#32353d, #c6c9d0);
-  --muted: light-dark(#585c66, #9096a1);
-  --faint: light-dark(#646974, #848a96);
+  --ink: light-dark(#0b0c0e, #f1f1ed);
+  --ink-2: light-dark(#2c3037, #c8cbd2);
+  --muted: light-dark(#565b66, #8f95a1);
+  --faint: light-dark(#646974, #808694);
 
-  --rule: light-dark(rgba(17, 18, 20, 0.1), rgba(237, 237, 234, 0.1));
-  --rule-strong: light-dark(rgba(17, 18, 20, 0.18), rgba(237, 237, 234, 0.2));
-  --wash: light-dark(rgba(17, 18, 20, 0.045), rgba(237, 237, 234, 0.06));
-  --signal: light-dark(#0c6e4b, #34d399);
+  --rule: light-dark(rgba(11, 12, 14, 0.12), rgba(241, 241, 237, 0.12));
+  --rule-strong: light-dark(rgba(11, 12, 14, 0.28), rgba(241, 241, 237, 0.28));
+  --hover: light-dark(rgba(11, 12, 14, 0.04), rgba(241, 241, 237, 0.05));
 
-  --shadow-plate: light-dark(
-    0 1px 2px rgba(17, 18, 20, 0.04),
-    0 18px 44px -26px rgba(17, 18, 20, 0.18),
-    0 1px 2px rgba(0, 0, 0, 0.45),
-    0 20px 48px -24px rgba(0, 0, 0, 0.65)
-  );
-  --shadow-float: light-dark(
-    0 12px 34px -14px rgba(17, 18, 20, 0.18),
-    0 14px 36px -14px rgba(0, 0, 0, 0.68)
-  );
+  --stamp: light-dark(#b9382c, #e25b4f);
+  --stamp-soft: light-dark(rgba(185, 56, 44, 0.08), rgba(226, 91, 79, 0.14));
 
-  --sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  --sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
+  --rail-w: 248px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --shell: 1080px;
-  --prose: 700px;
-  --radius-plate: 14px;
-  --radius-inner: 9px;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -51,26 +39,25 @@
   color-scheme: light;
 }
 
-/* Cross-document view transitions */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
 
   ::view-transition-old(root) {
-    animation: 180ms ease-out both vt-fade-out;
+    animation: 150ms ease-out both vt-out;
   }
 
   ::view-transition-new(root) {
-    animation: 260ms var(--ease) both vt-fade-in;
+    animation: 240ms var(--ease) both vt-in;
   }
 
-  @keyframes vt-fade-out {
+  @keyframes vt-out {
     to { opacity: 0; }
   }
 
-  @keyframes vt-fade-in {
-    from { opacity: 0; transform: translateY(6px); }
+  @keyframes vt-in {
+    from { opacity: 0; transform: translateY(4px); }
   }
 }
 
@@ -84,7 +71,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 72px;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -94,9 +82,9 @@ html {
 }
 
 body {
-  background: var(--canvas);
+  background: var(--ground);
   color: var(--ink);
-  font: 400 16px/1.62 var(--sans);
+  font: 400 16px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
@@ -104,7 +92,7 @@ body {
 
 ::selection {
   background: var(--ink);
-  color: var(--canvas);
+  color: var(--ground);
 }
 
 a {
@@ -124,8 +112,12 @@ button {
   cursor: pointer;
 }
 
-img {
+img,
+svg {
   display: block;
+}
+
+img {
   max-width: 100%;
   height: auto;
 }
@@ -136,141 +128,11 @@ ol {
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline: 2px solid var(--stamp);
+  outline-offset: 2px;
 }
 
-/* Scroll reading rule */
-.read-progress {
-  position: fixed;
-  inset: 0 0 auto 0;
-  height: 2px;
-  background: var(--ink);
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-  opacity: 0.72;
-  z-index: 90;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    @keyframes grow-read-progress {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
-    }
-
-    .read-progress {
-      animation: grow-read-progress auto linear;
-      animation-timeline: scroll(root block);
-    }
-  }
-}
-
-/* Subtle scroll-linked plate settle */
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes plate-settle {
-      from {
-        opacity: 0.35;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .reveal {
-      animation: plate-settle auto var(--ease) backwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 32%;
-    }
-  }
-}
-
-/* Shell & typography helpers */
-.shell {
-  width: min(100% - 48px, var(--shell));
-  margin-inline: auto;
-}
-
-@media (max-width: 640px) {
-  .shell {
-    width: min(100% - 32px, var(--shell));
-  }
-}
-
-.mono {
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.serif {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-
-.eyebrow {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.muted {
-  color: var(--muted);
-}
-
-.ink-2 {
-  color: var(--ink-2);
-}
-
-.link-underline {
-  text-decoration: underline;
-  text-decoration-color: var(--rule-strong);
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
-  transition: text-decoration-color 160ms ease, color 160ms ease;
-}
-
-.link-underline:hover {
-  text-decoration-color: var(--ink);
-  color: var(--ink);
-}
-
-.signal-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--signal);
-  flex-shrink: 0;
-}
-
-.kbd {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 5px;
-  border: 1px solid var(--rule-strong);
-  border-radius: 5px;
-  background: var(--paper);
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.6875rem;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Native modal dialog scroll containment */
+/* Native dialog scroll containment */
 dialog:modal {
   overscroll-behavior: contain;
 }
@@ -280,14 +142,141 @@ dialog::backdrop {
   overscroll-behavior: contain;
 }
 
-.sr-only {
+/* Typographic utilities */
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.serif-body {
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+}
+
+.kicker {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.stamp-text {
+  color: var(--stamp);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.ink-link {
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 140ms ease, color 140ms ease;
+}
+
+.ink-link:hover {
+  text-decoration-color: var(--stamp);
+  color: var(--ink);
+}
+
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  min-width: 18px;
+  padding: 0 4px;
+  border: 1px solid var(--rule-strong);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  line-height: 1;
+  color: var(--muted);
+}
+
+/* Scroll reading indicator pinned to the rail rule */
+.scroll-rule {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--stamp);
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  z-index: 80;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes rail-progress {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+
+    .scroll-rule {
+      animation: rail-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Subtle section settle */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes folio-settle {
+      from {
+        opacity: 0.4;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .settle {
+      animation: folio-settle auto var(--ease) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+}
+
+/* Loupe-clickable plate button */
+.loupe-trigger {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: zoom-in;
+  position: relative;
+}
+
+.loupe-trigger:hover .loupe-hint {
+  opacity: 1;
+}
+
+.loupe-hint {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 7px;
+  background: var(--ink);
+  color: var(--ground);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 150ms ease;
+  pointer-events: none;
+}
+
+@media (hover: none) {
+  .loupe-hint {
+    opacity: 0.85;
+  }
 }

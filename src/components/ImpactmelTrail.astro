@@ -1,0 +1,326 @@
+---
+// Interactive "Trace a Number" provenance explorer for ImpactMEL.
+// Vertical vermilion trace spine on left, real demo workspace plate on right (zoomable via loupe).
+import { trailStages } from "../data/profile";
+
+interface Props {
+  groupId: string;
+}
+const { groupId } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<div class="trail" data-trail={groupId}>
+  <div class="trail-spine" role="tablist" aria-orientation="vertical" aria-label="ImpactMEL data provenance stages">
+    <div class="spine-rail" aria-hidden="true">
+      <div class="spine-fill" data-spine-fill></div>
+    </div>
+    {
+      trailStages.map((s, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`${groupId}-tab-${s.id}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+          data-index={i}
+          data-target={`${groupId}-panel-${s.id}`}
+          class="trail-step"
+        >
+          <span class="step-dot" aria-hidden="true"></span>
+          <span class="step-body">
+            <span class="step-head">
+              <span class="mono step-num">{s.step}</span>
+              <strong class="step-title">{s.label}</strong>
+            </span>
+            <span class="step-desc">{s.summary}</span>
+          </span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="trail-stage">
+    {
+      trailStages.map((s, i) => (
+        <figure
+          role="tabpanel"
+          id={`${groupId}-panel-${s.id}`}
+          aria-labelledby={`${groupId}-tab-${s.id}`}
+          hidden={i !== 0}
+          class="trail-panel"
+        >
+          <button
+            type="button"
+            class="loupe-trigger trail-frame-btn"
+            data-loupe-src={`${base}${s.src}`}
+            data-loupe-alt={s.alt}
+            data-loupe-caption={s.caption}
+            aria-label={`Inspect ${s.label} plate at full size`}
+          >
+            <div class={`trail-frame is-${s.fit}`}>
+              <img
+                src={`${base}${s.src}`}
+                alt={s.alt}
+                width={s.width}
+                height={s.height}
+                loading={i === 0 ? "eager" : "lazy"}
+                decoding="async"
+              />
+            </div>
+            <span class="loupe-hint">Inspect +</span>
+          </button>
+          <figcaption class="trail-cap">
+            <span class="mono cap-tag">STAGE {s.step} / 04</span>
+            <span>{s.caption.replace(/^Stage \d+ · /, "")}</span>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .trail {
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+    border: 1px solid var(--rule);
+    background: var(--plate);
+  }
+
+  .trail-spine {
+    position: relative;
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    background: var(--ground);
+  }
+
+  .spine-rail {
+    position: absolute;
+    left: 23px;
+    top: 26px;
+    bottom: 26px;
+    width: 1px;
+    background: var(--rule-strong);
+    pointer-events: none;
+  }
+
+  .spine-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--stamp);
+    transform-origin: 50% 0;
+    transform: scaleY(0.25);
+    transition: transform 280ms var(--ease);
+  }
+
+  .trail-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 20px 18px 20px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+    transition: background-color 140ms ease;
+  }
+
+  .trail-step:last-child {
+    border-bottom: 0;
+  }
+
+  .trail-step:hover {
+    background: var(--hover);
+  }
+
+  .trail-step[aria-selected="true"] {
+    background: var(--plate);
+  }
+
+  .step-dot {
+    position: relative;
+    z-index: 2;
+    margin-top: 5px;
+    width: 9px;
+    height: 9px;
+    justify-self: center;
+    background: var(--ground);
+    border: 1px solid var(--rule-strong);
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .trail-step[data-passed="true"] .step-dot {
+    border-color: var(--stamp);
+    background: var(--stamp);
+  }
+
+  .trail-step[aria-selected="true"] .step-dot {
+    background: var(--stamp);
+    border-color: var(--stamp);
+    box-shadow: 0 0 0 4px var(--stamp-soft);
+  }
+
+  .step-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .step-num {
+    font-size: 0.68rem;
+    color: var(--faint);
+  }
+
+  .trail-step[aria-selected="true"] .step-num {
+    color: var(--stamp);
+  }
+
+  .step-title {
+    font-size: 0.94rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink-2);
+  }
+
+  .trail-step[aria-selected="true"] .step-title {
+    color: var(--ink);
+  }
+
+  .step-desc {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.84rem;
+    line-height: 1.48;
+    color: var(--muted);
+  }
+
+  .trail-stage {
+    min-width: 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .trail-panel[hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .trail-panel:not([hidden]) {
+      animation: trail-fade 200ms var(--ease);
+    }
+    @keyframes trail-fade {
+      from { opacity: 0.3; }
+    }
+  }
+
+  .trail-frame {
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--rule);
+    background: var(--tint);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+
+  .trail-frame.is-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .trail-frame.is-contain img {
+    max-height: 100%;
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+    background: #fff;
+  }
+
+  .trail-cap {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    align-items: baseline;
+    font-size: 0.82rem;
+    line-height: 1.48;
+    color: var(--muted);
+  }
+
+  .cap-tag {
+    font-size: 0.66rem;
+    color: var(--stamp);
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 900px) {
+    .trail {
+      grid-template-columns: 1fr;
+    }
+    .trail-spine {
+      border-right: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .spine-rail {
+      display: none;
+    }
+    .trail-step {
+      padding: 14px 14px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-trail]").forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const fill = root.querySelector<HTMLElement>("[data-spine-fill]");
+
+    function select(idx: number, focus = false) {
+      const clamped = (idx + tabs.length) % tabs.length;
+      const target = tabs[clamped];
+      tabs.forEach((t, i) => {
+        const active = i === clamped;
+        t.setAttribute("aria-selected", String(active));
+        t.tabIndex = active ? 0 : -1;
+        t.dataset.passed = i <= clamped ? "true" : "false";
+      });
+      panels.forEach((p) => {
+        p.hidden = p.id !== target.dataset.target;
+      });
+      if (fill) {
+        const ratio = (clamped + 1) / tabs.length;
+        fill.style.transform = `scaleY(${ratio})`;
+      }
+      if (focus) target.focus();
+    }
+
+    // Start at Stage 04 (locked report) OR Stage 01? Stage 01 tells the story sequentially!
+    select(0);
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => select(idx));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+          e.preventDefault();
+          select(idx + 1, true);
+        } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          select(idx - 1, true);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          select(0, true);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          select(tabs.length - 1, true);
+        }
+      });
+    });
+  });
+</script>
