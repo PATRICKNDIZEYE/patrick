@@ -2,12 +2,12 @@
 import Base from "../layouts/Base.astro";
 import Entries from "../components/Entries.astro";
 import Figure from "../components/Figure.astro";
-import VillageMap from "../components/VillageMap.astro";
 import { awards, education, experience, links, otherWork } from "../data/profile";
 import review from "../assets/impactmel-review.webp";
 import reviewSmall from "../assets/impactmel-review-small.webp";
 import compact from "../assets/compact.webp";
-import registers from "../assets/art-civil-registration.webp";
+import balance from "../assets/art-home.webp";
+import records from "../assets/art-records.webp";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
@@ -15,17 +15,20 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 <Base>
   <section class="intro">
     <div class="who">
-      <h1>I'm Patrick, a software engineer in Kigali. I build systems that keep records people have to trust.</h1>
+      <h1>I'm Patrick, a software engineer. I like taking a thing from first idea to daily use.</h1>
       <p>
-        I founded <a href={`${base}/work/impactmel/`}>ImpactMEL</a>, which NGOs and public programmes use to
-        collect figures, approve them and report to donors. At AzulTech I work on{" "}
-        <a href={`${base}/work/civil-registration/`}>digitizing Rwanda's handwritten civil registers</a>.
-        I'm also building <a href={`${base}/work/compact/`}>Compact</a>, an email app for people who run more
-        than one business.
+        That means I end up doing a bit of everything: talking to the people who need it, designing the
+        product, building the systems underneath, training the models, and supporting it once it's live.
+      </p>
+      <p>
+        I founded <a href={`${base}/work/impactmel/`}>ImpactMEL</a>, reporting software for NGOs and public
+        programmes. I'm building <a href={`${base}/work/compact/`}>Compact</a>, an email app for the Mac. At
+        AzulTech I work on <a href={`${base}/work/civil-registration/`}>machine learning that reads
+        handwriting</a>.
       </p>
       <p><a href={`mailto:${links.email}`}>{links.email}</a></p>
     </div>
-    <VillageMap />
+    <Figure src={balance} max={620} eager alt="A still life of many different objects, arches, spheres, steps and blocks, balanced on one beam." />
   </section>
 
   <section id="work">
@@ -36,7 +39,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         <h3><a href={`${base}/work/impactmel/`}>ImpactMEL</a></h3>
         <p>
           A donor asks where a number came from. ImpactMEL can answer: who recorded it, what was checked, and
-          who approved it. In use in Zanzibar and Ghana.
+          who approved it. In use with NGOs and public programmes.
         </p>
       </div>
       <Figure src={review} small={reviewSmall} alt="A figure of 1,234 children screened, waiting for its second approval. A panel of checks says it is 47% lower than recent periods.">
@@ -60,15 +63,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     <article>
       <div class="text">
-        <h3><a href={`${base}/work/civil-registration/`}>Civil registration</a></h3>
+        <h3><a href={`${base}/work/civil-registration/`}>Handwritten records</a></h3>
         <p>
-          Births, marriages and deaths, written by hand in paper registers, turned into records a public
-          service can use. The pages are about real people, so this is a drawing and not a screenshot.
+          Machine learning that reads old paper registers and turns them into records people can search and
+          rely on. The pages are about real people, so this is a picture of the idea and not a screenshot.
         </p>
       </div>
-      <Figure src={registers} alt="Loose, wavering ridges on the left gradually become a regular zigzag on the right.">
-        Loose handwriting settling into order. Drawn in code, after imigongo, Rwanda's traditional relief painting.
-      </Figure>
+      <Figure src={records} alt="Five stacks of paper. The first is loose and crooked, and each one is neater until the last is perfectly square." />
     </article>
 
     <article>
@@ -89,7 +90,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   <section id="contact">
     <h2>Contact</h2>
     <p>
-      Email is best: <a href={`mailto:${links.email}`}>{links.email}</a>. I'm also on{" "}
+      I live in Kigali. Email is best: <a href={`mailto:${links.email}`}>{links.email}</a>. I'm also on{" "}
       <a href={links.linkedin}>LinkedIn</a>, <a href={links.github}>GitHub</a> and <a href={links.x}>X</a>.
     </p>
   </section>

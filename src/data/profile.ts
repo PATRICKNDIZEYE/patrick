@@ -9,13 +9,14 @@ export const links = {
   impactmel: "https://www.impactmel.com",
   impactmelDocs: "https://docs.impactmel.com",
   compact: "https://runcompact.com",
+  radar: "https://github.com/PATRICKNDIZEYE/radar-codex",
   rwandaGeoMap: "https://github.com/PATRICKNDIZEYE/rwanda-geo-map",
 };
 
 export const caseStudies = [
   { slug: "impactmel", name: "ImpactMEL" },
   { slug: "compact", name: "Compact" },
-  { slug: "civil-registration", name: "Civil registration" },
+  { slug: "civil-registration", name: "Handwritten records" },
 ];
 
 export interface Entry {
@@ -28,9 +29,10 @@ export interface Entry {
 export const otherWork: Entry[] = [
   { when: "2024 to 2025", title: "MINUBUMWE NGO platform", detail: "Registration and reporting for NGOs. I was tech lead, at D-TEC." },
   { when: "2024 to 2025", title: "National Land Authority disputes system", detail: "Recording land disputes and following them through. Built at D-TEC." },
-  { when: "2024 to 2025", title: "Ministry of Sports system", detail: "An internal system for the ministry. Built at D-TEC." },
+  { when: "2024 to 2025", title: "Ministry of Sports system", detail: "An internal operations system. Built at D-TEC." },
   { when: "2023", title: "ROHC", detail: "A telemedicine project I built alone. First runner-up at the MTN Inter-TVET Competition." },
-  { when: "Open source", title: "rwanda-geo-map", detail: "The village boundaries behind the map on this page, ready to use.", href: links.rwandaGeoMap },
+  { when: "Open source", title: "Radar", detail: "A Mac menu bar app that reads trusted feeds and keeps only ten items worth your time.", href: links.radar },
+  { when: "Open source", title: "rwanda-geo-map", detail: "Administrative boundary data and address pickers, ready to drop into an app.", href: links.rwandaGeoMap },
 ];
 
 export const experience: Entry[] = [

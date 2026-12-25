@@ -25,9 +25,7 @@ const next = caseStudies[(caseStudies.findIndex((s) => s.slug === slug) + 1) % c
     <dl class="small">
       {facts.map(([term, value]) => <div><dt class="soft">{term}</dt><dd>{value}</dd></div>)}
     </dl>
-    <Figure src={art} alt={artAlt} eager>
-      <slot name="art" /> Drawn in code, after imigongo, Rwanda's traditional relief painting.
-    </Figure>
+    <Figure src={art} alt={artAlt} eager />
     <slot />
   </article>
   <p class="next">Next: <a href={`${base}/work/${next.slug}/`}>{next.name}</a></p>
