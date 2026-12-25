@@ -1,131 +1,79 @@
 ---
-import Base from "../../layouts/Base.astro";
-import Meta from "../../components/Meta.astro";
-import ImpactmelTrail from "../../components/ImpactmelTrail.astro";
-import { identity, impactmelGallery } from "../../data/profile";
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+import Study from "../../layouts/Study.astro";
+import Figure from "../../components/Figure.astro";
+import { links } from "../../data/profile";
+import phone from "../../assets/impactmel-phone.webp";
+import review from "../../assets/impactmel-review.webp";
+import reviewSmall from "../../assets/impactmel-review-small.webp";
+import indicator from "../../assets/impactmel-indicator.webp";
+import indicatorSmall from "../../assets/impactmel-indicator-small.webp";
+import report from "../../assets/impactmel-report.webp";
+import hash from "../../assets/impactmel-hash.webp";
 ---
 
-<Base
-  title="ImpactMEL · Patrick Ndizeye"
-  description="Monitoring and evaluation software for NGOs and government programmes. Offline field data, two-step approval and locked donor reports."
-  image="/images/impactmel-report.webp"
+<Study
+  slug="impactmel"
+  heading="ImpactMEL"
+  description="Monitoring and evaluation software that can say where every reported figure came from. Founded by Patrick Ndizeye in 2025."
+  facts={[
+    ["My role", "Founder. I lead product, engineering and client delivery"],
+    ["Since", "March 2025"],
+    ["Used by", "Milele Zanzibar Foundation, and the SREP solar project at Ghana's Ministry of Energy"],
+  ]}
 >
-  <article class="study">
-    <header class="study-head">
-      <span class="kicker"><span class="stamp-text">01</span> / LIVE PRODUCT</span>
-      <h1>ImpactMEL</h1>
-      <p class="study-lead serif-body">
-        Monitoring and evaluation software where every published number traces back to the field visit that
-        produced it and the two approvals that verified it.
-      </p>
-    </header>
+  <p slot="lead">
+    Organisations that run on donor money have to show what they achieved. ImpactMEL is where they collect
+    the figures, approve them and write the report.
+  </p>
 
-    <Meta
-      items={[
-        ["Role", "Founder. Product, engineering and client delivery"],
-        ["Since", "March 2025"],
-        ["Deployments", "Milele Zanzibar Foundation (Zanzibar), SREP Ministry of Energy (Ghana)"],
-        ["Documentation", "docs.impactmel.com"],
-      ]}
-    />
+  <h2>The problem</h2>
+  <p>
+    A donor report is often put together from spreadsheets, forwarded photos and paper tally sheets. By the
+    time it is sent, nobody can say for certain where a number came from. The work may have been done well.
+    It just can't be shown.
+  </p>
 
-    <ImpactmelTrail groupId="study-im" />
+  <h2>It starts on a phone, often without signal</h2>
+  <p>
+    Forms open in the phone's browser and keep working offline. Answers stay on the phone until there is a
+    connection, and the form says so at the top, because the person filling it in needs to know their work
+    isn't lost.
+  </p>
+  <Figure src={phone} max={620} alt="Two views of a site visit form on a phone. The header reads: answers stay on this phone.">
+    A site visit form. Every screen on this page is from the demo workspace, with invented people and figures.
+  </Figure>
 
-    <div class="essay serif-body">
-      <section>
-        <h2 class="kicker">The problem</h2>
-        <p>
-          Programmes rarely stall for lack of data. They stall when nobody can prove where a published figure
-          came from. A typical donor report is assembled from spreadsheets, forwarded photographs and paper
-          tally sheets. By the time it is sent, the link back to the field is gone.
-        </p>
-      </section>
+  <h2>Nothing counts until someone approves it</h2>
+  <p>
+    Here a team has reported 1,234 children screened. One person has approved it and a second still has to.
+    Before they do, the system points out that the figure is 47% below the recent median, that it is marked
+    as an estimate, and that it arrived 32 days late. It doesn't decide. The reviewer does, and their name
+    stays on the record.
+  </p>
+  <Figure src={review} small={reviewSmall} alt="Review screen for 1,234 children screened. One of two approvals given. Checks list three things to look at." />
 
-      <section>
-        <h2 class="kicker">Constraints</h2>
-        <ol class="num-list">
-          <li><span class="mono">01</span><span>Field teams often work with no connection for days at a time.</span></li>
-          <li><span class="mono">02</span><span>Organisations already run workflows in Kobo, Excel and DHIS2 and will not start over.</span></li>
-          <li><span class="mono">03</span><span>Every figure in a report has to trace to who collected it, where and who approved it.</span></li>
-          <li><span class="mono">04</span><span>Each organisation's workspace and records must stay separated and protected.</span></li>
-        </ol>
-      </section>
+  <h2>The same number, all the way to the donor</h2>
+  <p>
+    Take another figure: 70.8% of connected households had water every day in the last month. On its own
+    page it has a definition, a target, a baseline and a source, which is a quarterly household survey.
+  </p>
+  <Figure src={indicator} small={indicatorSmall} alt="Indicator page showing 70.8% for the second quarter of 2026 against a target of 60.5%." />
+  <p>In the report the donor reads, it is the first number on the page. Nobody typed it in again.</p>
+  <Figure src={report} max={760} alt="Published quarterly report. The first headline result is 70.8% of connected households." />
+  <p>
+    Publishing locks the report and records a fingerprint of its figures, layout and text, so any copy can
+    be checked against the original. A later change becomes a new version.
+  </p>
+  <Figure src={hash} max={340} alt="Snapshot panel for a published report, marked final, with its fingerprint." />
 
-      <section>
-        <h2 class="kicker">Decisions</h2>
-        <h3>Offline first, not offline as a fallback</h3>
-        <p>
-          Forms stay available with no signal. Officers hold unsent submissions and photos on the phone, and
-          everything reconciles cleanly once a connection returns.
-        </p>
-        <h3>Nothing counts until it is approved</h3>
-        <p>
-          Submissions move through two-step review with automated checks against earlier periods before
-          feeding any indicator. Capture time and location are locked at entry, and every edit stays in an
-          audit log.
-        </p>
-        <h3>Published reports stay locked</h3>
-        <p>
-          Donor reports assemble directly from approved records and snapshot to their own version and
-          verification fingerprint, so funders always see the exact signed-off figures.
-        </p>
-      </section>
-    </div>
-
-    <div class="gallery-grid">
-      {
-        impactmelGallery.map((img) => (
-          <figure class="g-card">
-            <button
-              type="button"
-              class="loupe-trigger"
-              data-loupe-src={`${base}${img.src}`}
-              data-loupe-alt={img.alt}
-              data-loupe-caption={img.caption}
-            >
-              <div class="g-frame">
-                <img src={`${base}${img.src}`} alt={img.alt} width={img.width} height={img.height} loading="lazy" />
-              </div>
-              <span class="loupe-hint">Inspect +</span>
-            </button>
-            <figcaption><strong>{img.label}.</strong> {img.caption}</figcaption>
-          </figure>
-        ))
-      }
-    </div>
-
-    <div class="study-actions mono">
-      <a href={identity.impactmel} target="_blank" rel="noopener" class="act-solid">Visit impactmel.com ↗</a>
-      <a href={identity.impactmelDocs} target="_blank" rel="noopener" class="act-line">User manual ↗</a>
-      <a href={`${base}/work/compact/`} class="act-line">Next: Compact →</a>
-    </div>
-  </article>
-</Base>
-
-<style>
-  .study { padding-top: 32px; }
-  .study-head h1 { margin-top: 10px; font-size: clamp(2.6rem, 5.5vw, 4.2rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
-  .study-lead { margin-top: 18px; font-size: 1.24rem; line-height: 1.52; color: var(--ink-2); max-width: 58ch; }
-  .essay { margin-top: 56px; max-width: 64ch; }
-  .essay section + section { margin-top: 44px; }
-  .essay h2 { margin-bottom: 12px; }
-  .essay h3 { font-family: var(--sans); font-size: 1.08rem; font-weight: 600; letter-spacing: -0.015em; margin-top: 24px; }
-  .essay h3 + p { margin-top: 6px; color: var(--muted); }
-  .essay p { font-size: 1.08rem; line-height: 1.66; color: var(--ink-2); }
-  .num-list { border-top: 1px solid var(--rule-strong); font-family: var(--sans); }
-  .num-list li { display: grid; grid-template-columns: 38px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--rule); font-size: 0.96rem; color: var(--ink-2); }
-  .num-list .mono { color: var(--stamp); font-size: 0.72rem; padding-top: 3px; }
-  .gallery-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .g-card { border: 1px solid var(--rule); background: var(--plate); padding: 10px; }
-  .g-frame { aspect-ratio: 16 / 10; border: 1px solid var(--rule); overflow: hidden; }
-  .g-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-  .g-card figcaption { margin-top: 9px; font-size: 0.8rem; line-height: 1.48; color: var(--muted); }
-  .g-card strong { color: var(--ink); font-weight: 600; }
-  .study-actions { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; font-size: 0.76rem; }
-  .act-solid { height: 38px; padding: 0 18px; display: inline-flex; align-items: center; background: var(--ink); color: var(--ground); font-weight: 500; }
-  .act-line { color: var(--ink-2); border-bottom: 1px solid var(--rule-strong); padding-bottom: 2px; }
-  .act-line:hover { color: var(--ink); border-color: var(--stamp); }
-  @media (max-width: 720px) { .gallery-grid { grid-template-columns: 1fr; } }
-</style>
+  <h2>Showing what's missing</h2>
+  <p>
+    If a target was never set, the report prints "No target set". If a result needed explaining and nobody
+    explained it, it prints "Explanation outstanding". A gap in plain sight is better than a guess that looks
+    like a fact.
+  </p>
+  <p>
+    There is more at <a href={links.impactmel}>impactmel.com</a>, and the whole product is described in the{" "}
+    <a href={links.impactmelDocs}>user manual</a>.
+  </p>
+</Study>
