@@ -1,0 +1,235 @@
+---
+// Interactive 6-stage Paper-to-Record Failure & Control specimen for Civil Registration.
+// Privacy-safe: zero real records, zero counts, zero accuracy numbers, zero tech stacks.
+import { pipelineStages } from "../data/profile";
+
+interface Props {
+  groupId: string;
+}
+const { groupId } = Astro.props;
+---
+
+<div class="specimen" data-pipeline={groupId}>
+  <div class="specimen-head mono">
+    <span>INTERACTIVE PIPELINE SPECIMEN</span>
+    <span>SELECT ANY STAGE TO INSPECT RISK AND CONTROL</span>
+  </div>
+
+  <div class="pipe-rail" role="tablist" aria-label="Digitization pipeline stages">
+    {
+      pipelineStages.map((s, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`${groupId}-t-${i}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+          data-pipe-idx={i}
+          class="pipe-node"
+        >
+          <span class="mono pipe-num">{s.step}</span>
+          <strong class="pipe-name">{s.title}</strong>
+          <span class="pipe-short">{s.short}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="pipe-detail">
+    {
+      pipelineStages.map((s, i) => (
+        <div
+          role="tabpanel"
+          aria-labelledby={`${groupId}-t-${i}`}
+          hidden={i !== 0}
+          class="pipe-panel"
+        >
+          <div class="detail-col">
+            <span class="kicker stamp-text">What can go wrong</span>
+            <p>{s.risk}</p>
+          </div>
+          <div class="detail-col">
+            <span class="kicker">How it is caught</span>
+            <p>{s.control}</p>
+          </div>
+          <div class="detail-col">
+            <span class="kicker">Why it matters</span>
+            <p class="muted">{s.note}</p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .specimen {
+    border: 1px solid var(--rule);
+    background: var(--plate);
+    min-width: 0;
+  }
+
+  .specimen-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--ground);
+    font-size: 0.65rem;
+    letter-spacing: 0.07em;
+    color: var(--faint);
+  }
+
+  .pipe-rail {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .pipe-node {
+    position: relative;
+    padding: 18px 14px;
+    text-align: left;
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: background-color 140ms ease;
+    min-width: 0;
+  }
+
+  .pipe-node:last-child {
+    border-right: 0;
+  }
+
+  .pipe-node:hover {
+    background: var(--hover);
+  }
+
+  .pipe-node[aria-selected="true"] {
+    background: var(--tint);
+  }
+
+  /* Bottom bar using border so forced-colors preserves active state */
+  .pipe-node[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    border-block-end: 3px solid var(--stamp);
+  }
+
+  .pipe-num {
+    font-size: 0.68rem;
+    color: var(--faint);
+  }
+
+  .pipe-node[aria-selected="true"] .pipe-num {
+    color: var(--stamp);
+  }
+
+  .pipe-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  .pipe-short {
+    font-size: 0.74rem;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+
+  .pipe-panel[hidden] {
+    display: none;
+  }
+
+  .pipe-panel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .detail-col {
+    padding: 20px 18px;
+    border-right: 1px solid var(--rule);
+  }
+
+  .detail-col:last-child {
+    border-right: 0;
+  }
+
+  .detail-col p {
+    margin-top: 8px;
+    font-size: 0.92rem;
+    line-height: 1.56;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 900px) {
+    .pipe-rail {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .pipe-node:nth-child(3n) {
+      border-right: 0;
+    }
+    .pipe-node:nth-child(-n + 3) {
+      border-bottom: 1px solid var(--rule);
+    }
+    .pipe-panel {
+      grid-template-columns: 1fr;
+    }
+    .detail-col {
+      border-right: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .detail-col:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .pipe-rail {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pipe-node:nth-child(3n) {
+      border-right: 1px solid var(--rule);
+    }
+    .pipe-node:nth-child(2n) {
+      border-right: 0;
+    }
+    .pipe-node:nth-child(-n + 4) {
+      border-bottom: 1px solid var(--rule);
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-pipeline]").forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+
+    function activate(idx: number, focus = false) {
+      const next = (idx + tabs.length) % tabs.length;
+      tabs.forEach((t, i) => {
+        t.setAttribute("aria-selected", String(i === next));
+        t.tabIndex = i === next ? 0 : -1;
+      });
+      panels.forEach((p, i) => {
+        p.hidden = i !== next;
+      });
+      if (focus) tabs[next].focus();
+    }
+
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => activate(i));
+      t.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); activate(i + 1, true); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); activate(i - 1, true); }
+        else if (e.key === "Home") { e.preventDefault(); activate(0, true); }
+        else if (e.key === "End") { e.preventDefault(); activate(tabs.length - 1, true); }
+      });
+    });
+  });
+</script>
