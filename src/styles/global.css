@@ -1,0 +1,92 @@
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+:root {
+  --bg: #fafafa;
+  --fg: #111111;
+  --muted: #666666;
+  --line: #e5e5e5;
+  --sans: "Geist Variable", system-ui, sans-serif;
+  --mono: "Geist Mono Variable", ui-monospace, monospace;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0a0a;
+    --fg: #ededed;
+    --muted: #8f8f8f;
+    --line: #232323;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 16px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 96px 24px 48px;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms;
+}
+a:hover { text-decoration-color: var(--fg); }
+
+h1 { font-size: 1.75rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
+h2 {
+  font: 400 0.8125rem/1 var(--mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 24px;
+}
+h3 { font-size: 1rem; font-weight: 500; }
+
+p + p { margin-top: 16px; }
+
+ul { list-style: none; }
+
+img { display: block; max-width: 100%; height: auto; }
+
+section { margin-top: 96px; }
+
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); font-size: 0.8125rem; }
+
+/* Rows: label left, content right */
+.rows > li {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.rows > li:last-child { border-bottom: 1px solid var(--line); }
+.rows .mono { color: var(--muted); padding-top: 3px; }
+
+figure { margin: 24px 0; }
+figure img { border: 1px solid var(--line); border-radius: 4px; }
+figcaption { margin-top: 8px; color: var(--muted); font-size: 0.875rem; }
+
+@media (max-width: 560px) {
+  main { padding-top: 64px; }
+  .rows > li { grid-template-columns: 1fr; gap: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
