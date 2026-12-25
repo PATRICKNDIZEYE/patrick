@@ -1,0 +1,321 @@
+---
+import Base from "../../layouts/Base.astro";
+import Meta from "../../components/Meta.astro";
+import CompactSwitcher from "../../components/CompactSwitcher.astro";
+import { identity } from "../../data/profile";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+const shifts = [
+  {
+    index: "01 · Bloat",
+    before: "Conventional mail slows down past a hundred thousand messages.",
+    after: "Local-first archive kept fast on your machine, even offline.",
+  },
+  {
+    index: "02 · Bleed",
+    before: "A single unified inbox makes it easy to reply from the wrong company address.",
+    after: "Every business lives inside a sealed workspace with locked reply addresses.",
+  },
+  {
+    index: "03 · Rent",
+    before: "Heavy yearly subscriptions just to read your own business correspondence.",
+    after: "Built to buy once and keep on your desk.",
+  },
+  {
+    index: "04 · Middleman",
+    before: "Many mail apps copy your inbox onto their own cloud servers first.",
+    after: "Direct connection between your Mac and your mail provider, with zero third-party copy.",
+  },
+];
+---
+
+<Base
+  title="Compact · Patrick Ndizeye"
+  description="Keyboard-first native macOS email for founders running several businesses. Isolated workspaces, offline search and direct connections."
+  image="/images/compact-hero.webp"
+>
+  <article class="study">
+    <header class="study-head">
+      <span class="eyebrow">Case study 02 · Pre-launch · Native macOS</span>
+      <h1>Compact</h1>
+      <p class="study-sub serif">One Mac. Every business. Zero middlemen.</p>
+      <p class="study-lead">
+        Keyboard-first email for founders juggling several businesses at once. Every business stays sealed in
+        its own workspace, search works without a connection, and mail travels straight between your Mac and
+        your provider.
+      </p>
+    </header>
+
+    <Meta
+      items={[
+        ["Role", "Creator. Product, design and engineering"],
+        ["Platform", "Native macOS"],
+        ["Status", "Pre-launch waitlist open"],
+        ["Site", "runcompact.com"],
+      ]}
+    />
+
+    <figure class="hero-plate">
+      <div class="hero-plate-frame">
+        <img
+          src={`${base}/images/compact-hero.webp`}
+          alt="Compact brand preview showing One Mac. Every business. Zero middlemen. beside an ink drawing of three isolated cabins."
+          width="1200"
+          height="630"
+          loading="eager"
+        />
+      </div>
+      <figcaption>runcompact.com. Designed around calm separation rather than another unified inbox.</figcaption>
+    </figure>
+
+    <div class="study-body">
+      <section class="prose-block">
+        <span class="eyebrow">What changed</span>
+        <h2>Email got heavy. So I moved it back to your Mac.</h2>
+        <div class="shifts">
+          {
+            shifts.map((s) => (
+              <div class="shift-row">
+                <span class="eyebrow">{s.index}</span>
+                <p class="before">{s.before}</p>
+                <p class="after">→ {s.after}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="prose-block">
+        <span class="eyebrow">Interactive concept</span>
+        <h2>Try the sealed workspace idea.</h2>
+        <p>
+          Switch between businesses with your keyboard (press 1, 2, 3 or 4) or tap a workspace below. Each one
+          keeps its own list, archive and locked reply address so a draft can never leave from the wrong
+          company.
+        </p>
+      </section>
+    </div>
+
+    <div class="demo-wrap">
+      <CompactSwitcher />
+    </div>
+
+    <div class="study-body">
+      <section class="prose-block">
+        <span class="eyebrow">Design priorities</span>
+        <div class="priorities">
+          <div>
+            <h3>Long chains become projects</h3>
+            <p>
+              A three-hundred-message client thread stops feeling like a pile of repeated replies. Compact
+              groups related correspondence into clear project timelines with server rules and webhooks when
+              milestones change.
+            </p>
+          </div>
+          <div>
+            <h3>Search inside mail and attachments without signal</h3>
+            <p>
+              Messages and documents live locally on disk, so finding an old clause or invoice on a flight
+              takes an instant keystroke rather than waiting on a cloud round-trip.
+            </p>
+          </div>
+          <div>
+            <h3>No migration required</h3>
+            <p>
+              Connect the mailboxes you already run across major providers or your own domain. Compact reads
+              directly from them and never stores a copy on its own servers.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="study-links">
+        <a href={identity.compact} target="_blank" rel="noopener" class="btn-primary">Visit runcompact.com ↗</a>
+      </div>
+    </div>
+
+    <nav class="next-study" aria-label="Next case study">
+      <span class="eyebrow">Next case study</span>
+      <a href={`${base}/work/civil-registration/`} class="next-link">
+        <span>Civil registration digitization</span>
+        <em class="serif">Paper archives into reliable public records. →</em>
+      </a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .study {
+    padding-top: 24px;
+  }
+
+  .study-head h1 {
+    margin-top: 12px;
+    font-size: clamp(2.5rem, 5.2vw, 4rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.03;
+  }
+
+  .study-sub {
+    margin-top: 6px;
+    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+    color: var(--muted);
+    line-height: 1.15;
+  }
+
+  .study-lead {
+    margin-top: 22px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 60ch;
+  }
+
+  .hero-plate {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-plate);
+    box-shadow: var(--shadow-plate);
+    padding: 12px;
+  }
+
+  .hero-plate-frame {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-inner);
+    overflow: hidden;
+    background: #f6f6f4;
+    aspect-ratio: 1200 / 630;
+  }
+
+  .hero-plate-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-plate figcaption {
+    margin-top: 10px;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .study-body {
+    max-width: var(--prose);
+    margin: 64px 0 0;
+  }
+
+  .prose-block + .prose-block {
+    margin-top: 56px;
+  }
+
+  .prose-block h2 {
+    margin-top: 10px;
+    font-size: 1.65rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+  }
+
+  .prose-block > p {
+    margin-top: 14px;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  .shifts {
+    margin-top: 22px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .shift-row {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .before {
+    font-size: 0.96rem;
+    color: var(--muted);
+  }
+
+  .after {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .demo-wrap {
+    margin-top: 24px;
+    max-width: 820px;
+  }
+
+  .priorities {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .priorities h3 {
+    font-size: 1.08rem;
+    font-weight: 550;
+    letter-spacing: -0.015em;
+  }
+
+  .priorities p {
+    margin-top: 6px;
+    font-size: 0.98rem;
+    line-height: 1.64;
+    color: var(--muted);
+  }
+
+  .study-links {
+    margin-top: 40px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    height: 42px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--canvas);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.88;
+  }
+
+  .next-study {
+    margin-top: 96px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .next-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 18px;
+    margin-top: 10px;
+  }
+
+  .next-link span {
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: -0.028em;
+  }
+
+  .next-link em {
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    color: var(--muted);
+  }
+</style>

@@ -1,56 +1,206 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Meta from "../../components/Meta.astro";
+import PipelineDiagram from "../../components/PipelineDiagram.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-<Base title="Civil registration digitization · Patrick Ndizeye" description="Machine learning that turns handwritten civil registration records into structured national data.">
-  <h1>Civil registration digitization</h1>
-  <p class="muted">Turning handwritten civil registration records into structured national data.</p>
+<Base
+  title="Civil registration digitization · Patrick Ndizeye"
+  description="Machine learning and reconciliation turning handwritten civil registration records into structured national data."
+>
+  <article class="study">
+    <header class="study-head">
+      <span class="eyebrow">Case study 03 · National system · AzulTech</span>
+      <h1>Civil registration digitization</h1>
+      <p class="study-sub serif">Paper archives into reliable public records.</p>
+      <p class="study-lead">
+        Turning handwritten birth, marriage and death registers into clean, structured national data that
+        downstream systems can depend on.
+      </p>
+    </header>
 
-  <Meta
-    items={[
-      ["Role", "ML and Software Engineer, AzulTech"],
-      ["Since", "2026"],
-    ]}
-  />
+    <Meta
+      items={[
+        ["Role", "ML and Software Engineer, AzulTech"],
+        ["Since", "2026"],
+        ["Scope", "Document AI, validation and reconciliation"],
+        ["Privacy", "No government records or figures published"],
+      ]}
+    />
 
-  <section class="first">
-    <h2>The problem</h2>
-    <p>
-      Many of Rwanda's birth, marriage and death records were written by hand in paper registers. To be useful to national systems, each page has to become a clean, structured record that can be
-      checked against the rest.
-    </p>
-  </section>
+    <PipelineDiagram />
 
-  <section>
-    <h2>What I work on</h2>
-    <ul class="list">
-      <li>Fine-tuning document AI models that read handwritten register pages.</li>
-      <li>Validation that catches impossible values, such as dates that cannot be right.</li>
-      <li>Finding duplicate pages and records before they reach national systems.</li>
-      <li>Following records that fail or stall between systems, and fixing the cause.</li>
-      <li>Moving processing to new servers without stopping the work.</li>
-    </ul>
-  </section>
+    <div class="study-body">
+      <section class="prose-block">
+        <span class="eyebrow">The problem</span>
+        <h2>Every paper page carries decades of variation.</h2>
+        <p>
+          Many of Rwanda's birth, marriage and death records were written by hand in bound registers. To serve
+          national systems safely, each page has to become a structured entry that holds up when checked
+          against dates, spellings and neighbouring records.
+        </p>
+      </section>
 
-  <section>
-    <h2>What I learned</h2>
-    <p>
-      At this scale the model is only part of the job. Most of the work is in checking, reconciling and
-      tracing records, so that a mistake on one page can be found and corrected later.
-    </p>
-  </section>
+      <section class="prose-block">
+        <span class="eyebrow">What I work on</span>
+        <ol class="ruled-list">
+          <li>
+            <span class="mono">01</span>
+            <span>Fine-tuning document intelligence models that read handwritten register pages.</span>
+          </li>
+          <li>
+            <span class="mono">02</span>
+            <span>Validation rules that catch impossible values, such as dates that cannot agree.</span>
+          </li>
+          <li>
+            <span class="mono">03</span>
+            <span>Identifying duplicate pages and repeated entries before they reach national systems.</span>
+          </li>
+          <li>
+            <span class="mono">04</span>
+            <span>Following records that fail or stall between systems and resolving the underlying cause.</span>
+          </li>
+          <li>
+            <span class="mono">05</span>
+            <span>Transitioning processing to new infrastructure without halting ongoing digitization.</span>
+          </li>
+        </ol>
+      </section>
 
-  <p class="note muted">
-    This is government data, so there are no screenshots or figures here. I'm happy to talk through the
-    work in more detail.
-  </p>
+      <section class="prose-block">
+        <span class="eyebrow">What I learned</span>
+        <h2>At national scale, the model is only part of the job.</h2>
+        <p>
+          Reading a page accurately matters, yet most of the real reliability comes afterward: checking,
+          reconciling and tracing records so that an error on a single sheet can be surfaced, understood and
+          corrected cleanly later.
+        </p>
+      </section>
+
+      <p class="privacy-note mono">
+        This is government data, so no screenshots, internal counts or accuracy figures appear here. I am
+        happy to discuss the engineering approach in conversation.
+      </p>
+    </div>
+
+    <nav class="next-study" aria-label="Next case study">
+      <span class="eyebrow">Back to start</span>
+      <a href={`${base}/work/impactmel/`} class="next-link">
+        <span>ImpactMEL</span>
+        <em class="serif">Every number traceable back to the field. →</em>
+      </a>
+    </nav>
+  </article>
 </Base>
 
 <style>
-  section.first { margin-top: 64px; }
-  .list li { padding-left: 20px; position: relative; }
-  .list li + li { margin-top: 8px; }
-  .list li::before { content: "→"; position: absolute; left: 0; color: var(--muted); }
-  .note { margin-top: 64px; font-size: 0.9375rem; }
+  .study {
+    padding-top: 24px;
+  }
+
+  .study-head h1 {
+    margin-top: 12px;
+    font-size: clamp(2.5rem, 5.2vw, 4rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.03;
+  }
+
+  .study-sub {
+    margin-top: 6px;
+    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+    color: var(--muted);
+    line-height: 1.15;
+  }
+
+  .study-lead {
+    margin-top: 22px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 60ch;
+  }
+
+  .study-body {
+    max-width: var(--prose);
+    margin: 64px 0 0;
+  }
+
+  .prose-block + .prose-block {
+    margin-top: 56px;
+  }
+
+  .prose-block h2 {
+    margin-top: 10px;
+    font-size: 1.65rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+  }
+
+  .prose-block > p {
+    margin-top: 14px;
+    font-size: 1.02rem;
+    line-height: 1.68;
+    color: var(--ink-2);
+  }
+
+  .ruled-list {
+    margin-top: 18px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .ruled-list li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.98rem;
+    color: var(--ink-2);
+  }
+
+  .ruled-list .mono {
+    color: var(--faint);
+    font-size: 0.78rem;
+    padding-top: 4px;
+  }
+
+  .privacy-note {
+    margin-top: 56px;
+    padding: 16px 18px;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: var(--paper);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .next-study {
+    margin-top: 96px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .next-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 18px;
+    margin-top: 10px;
+  }
+
+  .next-link span {
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: -0.028em;
+  }
+
+  .next-link em {
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    color: var(--muted);
+  }
 </style>
