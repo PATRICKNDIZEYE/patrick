@@ -67,6 +67,11 @@ const url = (href: string) => (href.startsWith("/") ? base + href : href);
     grid-template-columns: 240px 1fr;
     gap: 24px 56px;
     padding-top: 88px;
+    min-width: 0;
+  }
+
+  .ledger > * {
+    min-width: 0;
   }
 
   .rail-sticky {

@@ -63,6 +63,8 @@ const stages = [
     border-radius: var(--radius-plate);
     box-shadow: var(--shadow-plate);
     overflow: hidden;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .pipeline-head {
@@ -102,6 +104,10 @@ const stages = [
     border-right: 0;
   }
 
+  .stage:nth-child(3n) .stage-arrow {
+    visibility: hidden;
+  }
+
   .stage:nth-child(n + 4) {
     border-bottom: 0;
   }
@@ -139,8 +145,14 @@ const stages = [
     .stage:nth-child(3n) {
       border-right: 1px solid var(--rule);
     }
+    .stage:nth-child(3n) .stage-arrow {
+      visibility: visible;
+    }
     .stage:nth-child(2n) {
       border-right: 0;
+    }
+    .stage:nth-child(2n) .stage-arrow {
+      visibility: hidden;
     }
     .stage:nth-child(n + 4) {
       border-bottom: 1px solid var(--rule);
@@ -162,6 +174,7 @@ const stages = [
       border-bottom: 0 !important;
     }
     .stage-arrow {
+      visibility: visible !important;
       transform: rotate(90deg);
     }
   }

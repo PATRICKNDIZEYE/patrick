@@ -63,8 +63,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           />
           <div class="portrait-meta">
             <strong>{identity.name}</strong>
-            <span class="muted">{identity.role}</span>
-            <span class="mono portrait-note">AUCA · Year 2</span>
+            <span class="muted">Engineer and founder</span>
+            <span class="mono portrait-note">Kigali · AUCA Year 2</span>
           </div>
         </div>
       </aside>
@@ -132,7 +132,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           </div>
         </div>
         <p class="case-summary">
-          Keyboard-first email for founders running several businesses at once. Each business lives in its own
+          Keyboard-first email for founders running several businesses. Each business lives in its own
           isolated workspace with locked reply addresses, instant offline search across mail and attachments, and
           no third-party cloud holding your inbox.
         </p>
@@ -285,33 +285,37 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
   .hero-grid {
     display: grid;
-    grid-template-columns: 1fr 276px;
+    grid-template-columns: 1fr 296px;
     align-items: end;
-    gap: 40px 56px;
+    gap: 36px 48px;
+    min-width: 0;
+  }
+
+  .hero-grid > * {
+    min-width: 0;
   }
 
   .hero-copy h1 {
-    font-size: clamp(2.65rem, 5.7vw, 4.7rem);
+    font-size: clamp(2.35rem, 4.9vw, 4.25rem);
     font-weight: 500;
-    line-height: 1.02;
+    line-height: 1.04;
     letter-spacing: -0.036em;
     color: var(--ink);
-    max-width: 14ch;
   }
 
   .hero-copy h1 em {
     display: block;
-    font-size: 1.06em;
+    font-size: 1.08em;
     line-height: 1.06;
     font-weight: 400;
   }
 
   .lead {
-    margin-top: 28px;
-    font-size: 1.125rem;
+    margin-top: 24px;
+    font-size: 1.1rem;
     line-height: 1.58;
     color: var(--ink-2);
-    max-width: 52ch;
+    max-width: 56ch;
   }
 
   .hero-actions {
@@ -454,6 +458,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   .case {
     padding-top: 40px;
     border-top: 1px solid var(--rule);
+    min-width: 0;
   }
 
   .case + .case {
@@ -690,8 +695,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     .coords {
       display: none;
     }
-    .hero-copy h1 {
-      max-width: none;
+    .facts-strip {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .btn-secondary {
+      max-width: 100%;
+      padding: 0 14px;
+      font-size: 0.84rem;
     }
     .principles-grid {
       grid-template-columns: 1fr;

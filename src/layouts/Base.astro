@@ -195,18 +195,20 @@ const personSchema = {
     z-index: 60;
     padding: 14px 16px 0;
     pointer-events: none;
+    max-width: 100%;
   }
 
   .masthead {
     pointer-events: auto;
     width: min(100%, var(--shell));
+    min-width: 0;
     height: 48px;
     margin-inline: auto;
     padding: 0 8px 0 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 12px;
     background: var(--chrome);
     border: 1px solid var(--rule);
     border-radius: 999px;
@@ -219,7 +221,7 @@ const personSchema = {
     align-items: center;
     gap: 10px;
     white-space: nowrap;
-    flex-shrink: 0;
+    min-width: 0;
   }
 
   .monogram {
