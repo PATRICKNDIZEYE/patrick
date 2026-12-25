@@ -1,9 +1,12 @@
 ---
 import Study from "../../layouts/Study.astro";
+import art from "../../assets/art-civil-registration.webp";
 ---
 
 <Study
   slug="civil-registration"
+  art={art}
+  artAlt="Loose, wavering ridges on the left gradually become a regular zigzag on the right."
   heading="Civil registration"
   description="Turning Rwanda's handwritten birth, marriage and death registers into structured national records. Patrick Ndizeye's work at AzulTech."
   facts={[
@@ -15,6 +18,7 @@ import Study from "../../layouts/Study.astro";
     Many of Rwanda's birth, marriage and death records were written by hand in paper registers. I work on
     turning those pages into records that public services can use.
   </p>
+  <Fragment slot="art">Loose handwriting settling into order.</Fragment>
 
   <h2>Reading is the first half</h2>
   <p>

@@ -1,5 +1,6 @@
 ---
 import Study from "../../layouts/Study.astro";
+import art from "../../assets/art-compact.webp";
 import Figure from "../../components/Figure.astro";
 import { links } from "../../data/profile";
 import compact from "../../assets/compact.webp";
@@ -7,6 +8,8 @@ import compact from "../../assets/compact.webp";
 
 <Study
   slug="compact"
+  art={art}
+  artAlt="Four tall panels of different ridge patterns, separated by thick black walls."
   heading="Compact"
   description="An email app for the Mac that keeps each business in its own workspace. Built by Patrick Ndizeye."
   facts={[
@@ -19,10 +22,7 @@ import compact from "../../assets/compact.webp";
     Email for people who run several businesses. Each one gets its own workspace, and the mail stays on your
     own computer.
   </p>
-
-  <Figure src={compact} eager alt="Preview of the Compact inbox, with a separate workspace for each business in the sidebar.">
-    Preview from <a href={links.compact}>runcompact.com</a>.
-  </Figure>
+  <Fragment slot="art">Four businesses, each with its own room.</Fragment>
 
   <h2>The wrong From address</h2>
   <p>
@@ -30,6 +30,10 @@ import compact from "../../assets/compact.webp";
     apps treat that as your mistake. Compact treats it as something the app should prevent: every business has
     its own inbox, address and drafts, and a reply can only leave from the workspace its thread belongs to.
   </p>
+
+  <Figure src={compact} alt="Preview of the Compact inbox, with a separate workspace for each business in the sidebar.">
+    Preview from <a href={links.compact}>runcompact.com</a>.
+  </Figure>
 
   <h2>An archive that works offline</h2>
   <p>

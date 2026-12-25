@@ -7,6 +7,7 @@ import { awards, education, experience, links, otherWork } from "../data/profile
 import review from "../assets/impactmel-review.webp";
 import reviewSmall from "../assets/impactmel-review-small.webp";
 import compact from "../assets/compact.webp";
+import registers from "../assets/art-civil-registration.webp";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
@@ -62,9 +63,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         <h3><a href={`${base}/work/civil-registration/`}>Civil registration</a></h3>
         <p>
           Births, marriages and deaths, written by hand in paper registers, turned into records a public
-          service can use. There is no picture here because the pages are about real people.
+          service can use. The pages are about real people, so this is a drawing and not a screenshot.
         </p>
       </div>
+      <Figure src={registers} alt="Loose, wavering ridges on the left gradually become a regular zigzag on the right.">
+        Loose handwriting settling into order. Drawn in code, after imigongo, Rwanda's traditional relief painting.
+      </Figure>
     </article>
 
     <article>
