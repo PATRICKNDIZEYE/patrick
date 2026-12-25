@@ -1,0 +1,456 @@
+---
+// Interactive keyboard-first demonstration of Compact's isolated workspaces idea.
+// Zero tech stacks mentioned; calm monochrome chrome matching the portfolio.
+const workspaces = [
+  {
+    key: "1",
+    id: "meridian",
+    initial: "M",
+    name: "Meridian Studio",
+    address: "alex@meridian.co",
+    store: "Meridian archive",
+    messages: [
+      { from: "Elena Vance", time: "10:01", subject: "Contract redlines v9", unread: true },
+      { from: "Acme Legal", time: "09:12", subject: "Signature packet, final", unread: true },
+      { from: "Jon Park", time: "Tue", subject: "Brand review moved to Thu", unread: false },
+    ],
+  },
+  {
+    key: "2",
+    id: "northstar",
+    initial: "N",
+    name: "Northstar Fund",
+    address: "alex@northstar.vc",
+    store: "Northstar archive",
+    messages: [
+      { from: "Lina Okafor", time: "11:18", subject: "Quarterly memo draft", unread: true },
+      { from: "Investor Ops", time: "08:40", subject: "Capital call confirmation", unread: false },
+      { from: "Daniel Kim", time: "Mon", subject: "Follow-up from Kigali", unread: false },
+    ],
+  },
+  {
+    key: "3",
+    id: "foundry",
+    initial: "F",
+    name: "Foundry Hardware",
+    address: "ops@foundry.build",
+    store: "Foundry archive",
+    messages: [
+      { from: "Shenzhen Line", time: "06:22", subject: "Enclosure tolerances approved", unread: true },
+      { from: "Customs Broker", time: "Wed", subject: "Airway bill ready", unread: false },
+      { from: "Marta Ruiz", time: "Mon", subject: "Battery pack schedule", unread: false },
+    ],
+  },
+  {
+    key: "4",
+    id: "personal",
+    initial: "P",
+    name: "Personal",
+    address: "alex@private.me",
+    store: "Personal archive",
+    messages: [
+      { from: "Airline Desk", time: "07:05", subject: "Seat confirmed for Friday", unread: false },
+      { from: "Home Bank", time: "Tue", subject: "Monthly statement ready", unread: false },
+      { from: "Jean Paul", time: "Sun", subject: "Dinner this weekend", unread: false },
+    ],
+  },
+];
+---
+
+<div class="cw-demo" data-compact-demo>
+  <div class="cw-chrome">
+    <div class="cw-dots" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <span class="cw-title mono" data-cw-title>Meridian Studio · Inbox</span>
+    <span class="cw-hint mono">Press 1 2 3 4</span>
+  </div>
+
+  <div class="cw-body">
+    <div class="cw-rail" role="tablist" aria-label="Isolated workspaces demo">
+      <div class="cw-rail-label eyebrow">Workspaces</div>
+      {
+        workspaces.map((ws, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`cw-tab-${ws.id}`}
+            aria-selected={idx === 0 ? "true" : "false"}
+            tabindex={idx === 0 ? 0 : -1}
+            data-cw-key={ws.key}
+            data-cw-id={ws.id}
+            data-cw-name={ws.name}
+            data-cw-address={ws.address}
+            data-cw-store={ws.store}
+            class="cw-ws"
+          >
+            <span class="cw-avatar mono" aria-hidden="true">{ws.initial}</span>
+            <span class="cw-ws-name">{ws.name}</span>
+            <kbd class="kbd">{ws.key}</kbd>
+          </button>
+        ))
+      }
+      <div class="cw-store mono">
+        <span class="signal-dot" aria-hidden="true"></span>
+        <span data-cw-store-label>Meridian archive</span>
+      </div>
+    </div>
+
+    <div class="cw-pane">
+      {
+        workspaces.map((ws, idx) => (
+          <div
+            role="tabpanel"
+            id={`cw-panel-${ws.id}`}
+            aria-labelledby={`cw-tab-${ws.id}`}
+            hidden={idx !== 0}
+            class="cw-messages"
+          >
+            <ul class="cw-list">
+              {ws.messages.map((m) => (
+                <li class={m.unread ? "is-unread" : ""}>
+                  <div class="cw-row-top">
+                    <span class="cw-from">{m.from}</span>
+                    <span class="cw-time mono">{m.time}</span>
+                  </div>
+                  <div class="cw-subject">{m.subject}</div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+
+      <div class="cw-guard">
+        <div class="cw-guard-info">
+          <span class="eyebrow">Reply address locked</span>
+          <strong class="mono" data-cw-address-label>alex@meridian.co</strong>
+        </div>
+        <button type="button" class="cw-guard-btn mono" data-cw-test-wrong>
+          Try wrong address
+        </button>
+      </div>
+      <p class="cw-guard-msg mono" data-cw-guard-msg aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cw-demo {
+    background: var(--paper);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-plate);
+    box-shadow: var(--shadow-plate);
+    overflow: hidden;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .cw-chrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--canvas);
+  }
+
+  .cw-dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .cw-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid var(--rule-strong);
+    background: var(--well);
+  }
+
+  .cw-title {
+    font-size: 0.75rem;
+    color: var(--ink-2);
+  }
+
+  .cw-hint {
+    font-size: 0.6875rem;
+    color: var(--faint);
+  }
+
+  .cw-body {
+    display: grid;
+    grid-template-columns: 236px 1fr;
+  }
+
+  .cw-rail {
+    border-right: 1px solid var(--rule);
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--canvas);
+  }
+
+  .cw-rail-label {
+    font-size: 0.65rem;
+    padding: 0 8px 6px;
+  }
+
+  .cw-ws {
+    position: relative;
+    display: grid;
+    grid-template-columns: 24px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 9px;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 0.875rem;
+    color: var(--muted);
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .cw-ws:hover {
+    background: var(--wash);
+    color: var(--ink);
+  }
+
+  .cw-ws[aria-selected="true"] {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 0 0 1px var(--rule-strong);
+  }
+
+  .cw-avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--rule-strong);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .cw-ws[aria-selected="true"] .cw-avatar {
+    background: var(--ink);
+    color: var(--canvas);
+    border-color: var(--ink);
+  }
+
+  .cw-ws-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+  }
+
+  .cw-store {
+    margin-top: auto;
+    padding: 12px 9px 2px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.6875rem;
+    color: var(--faint);
+  }
+
+  .cw-pane {
+    padding: 16px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    min-height: 280px;
+  }
+
+  .cw-messages[hidden] {
+    display: none;
+  }
+
+  .cw-list li {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .cw-list li:first-child {
+    padding-top: 2px;
+  }
+
+  .cw-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .cw-from {
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+
+  .is-unread .cw-from {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .cw-time {
+    font-size: 0.72rem;
+    color: var(--faint);
+  }
+
+  .cw-subject {
+    margin-top: 2px;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  .is-unread .cw-subject::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink);
+    margin-right: 7px;
+    vertical-align: 1px;
+  }
+
+  .cw-guard {
+    margin-top: auto;
+    padding-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .cw-guard-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cw-guard-info .eyebrow {
+    font-size: 0.65rem;
+  }
+
+  .cw-guard-info strong {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .cw-guard-btn {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--rule-strong);
+    background: var(--canvas);
+    font-size: 0.72rem;
+    color: var(--ink-2);
+    transition: border-color 140ms ease, color 140ms ease;
+  }
+
+  .cw-guard-btn:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .cw-guard-msg {
+    min-height: 18px;
+    margin-top: 8px;
+    font-size: 0.72rem;
+    color: var(--signal);
+  }
+
+  @media (max-width: 680px) {
+    .cw-body {
+      grid-template-columns: 1fr;
+    }
+    .cw-rail {
+      border-right: 0;
+      border-bottom: 1px solid var(--rule);
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .cw-rail-label,
+    .cw-store,
+    .cw-hint {
+      display: none;
+    }
+    .cw-ws {
+      grid-template-columns: 24px auto;
+      padding: 6px 10px 6px 6px;
+    }
+    .cw-ws .kbd {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-compact-demo]").forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-cw-id]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const titleEl = root.querySelector<HTMLElement>("[data-cw-title]");
+    const addrEl = root.querySelector<HTMLElement>("[data-cw-address-label]");
+    const storeEl = root.querySelector<HTMLElement>("[data-cw-store-label]");
+    const msgEl = root.querySelector<HTMLElement>("[data-cw-guard-msg]");
+    const guardBtn = root.querySelector<HTMLButtonElement>("[data-cw-test-wrong]");
+
+    let currentAddress = tabs[0]?.dataset.cwAddress || "";
+    let currentName = tabs[0]?.dataset.cwName || "";
+
+    function activate(tab: HTMLButtonElement) {
+      const id = tab.dataset.cwId;
+      currentAddress = tab.dataset.cwAddress || "";
+      currentName = tab.dataset.cwName || "";
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.setAttribute("aria-selected", String(active));
+        t.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((p) => {
+        p.hidden = p.id !== `cw-panel-${id}`;
+      });
+      if (titleEl) titleEl.textContent = `${currentName} · Inbox`;
+      if (addrEl) addrEl.textContent = currentAddress;
+      if (storeEl) storeEl.textContent = tab.dataset.cwStore || "";
+      if (msgEl) msgEl.textContent = "";
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => activate(tab));
+      tab.addEventListener("keydown", (e) => {
+        let next = idx;
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+        else if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+        else return;
+        e.preventDefault();
+        activate(tabs[next]);
+        tabs[next].focus();
+      });
+    });
+
+    guardBtn?.addEventListener("click", () => {
+      const other = tabs.find((t) => t.dataset.cwAddress !== currentAddress)?.dataset.cwAddress || "another workspace";
+      if (msgEl) {
+        msgEl.textContent = `Blocked sending from ${other}. ${currentName} replies stay locked to ${currentAddress}.`;
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (document.querySelector("dialog[open]")) return;
+      const match = tabs.find((t) => t.dataset.cwKey === e.key);
+      if (match) activate(match);
+    });
+  });
+</script>

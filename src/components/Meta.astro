@@ -1,16 +1,16 @@
 ---
-// The facts block at the top of a case study.
+// Clean architectural facts strip at the top of a case study.
 interface Props {
   items: [string, string][];
 }
 const { items } = Astro.props;
 ---
 
-<dl class="meta">
+<dl class="case-meta">
   {
     items.map(([k, v]) => (
       <div>
-        <dt class="mono">{k}</dt>
+        <dt class="eyebrow">{k}</dt>
         <dd>{v}</dd>
       </div>
     ))
@@ -18,16 +18,25 @@ const { items } = Astro.props;
 </dl>
 
 <style>
-  .meta { margin: 32px 0 48px; border-top: 1px solid var(--line); }
-  .meta div {
+  .case-meta {
+    margin: 36px 0 48px;
+    padding: 20px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
     display: grid;
-    grid-template-columns: 140px 1fr;
-    gap: 24px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--line);
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px 28px;
   }
-  .meta dt { color: var(--muted); padding-top: 3px; }
-  @media (max-width: 560px) {
-    .meta div { grid-template-columns: 1fr; gap: 2px; }
+
+  dt {
+    font-size: 0.6875rem;
+    margin-bottom: 4px;
+  }
+
+  dd {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
   }
 </style>
