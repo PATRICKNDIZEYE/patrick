@@ -1,6 +1,6 @@
 # patrick
 
-Personal site of Patrick Ndizeye. Machine learning and software engineer in Kigali, Rwanda. Founder of [ImpactMEL](https://www.impactmel.com).
+Personal site of Patrick Ndizeye. Software engineer and founder in Kigali, Rwanda. Founder of [ImpactMEL](https://www.impactmel.com) and creator of [Compact](https://runcompact.com).
 
 Live at **https://patrickndizeye.github.io/patrick/**
 
@@ -18,12 +18,14 @@ Pushing to `main` builds and deploys to GitHub Pages through `.github/workflows/
 
 | What | Where |
 | --- | --- |
-| Home page facts (now, work, experience, ...) | `src/data/profile.ts` |
+| Portfolio facts, plates and records | `src/data/profile.ts` |
 | Home page | `src/pages/index.astro` |
-| Case studies | `src/pages/work/` |
-| Colors, type, spacing | `src/styles/global.css` |
-| Images | `public/images/` |
+| Case studies (`impactmel`, `compact`, `civil-registration`) | `src/pages/work/` |
+| Shared shell, masthead, theme toggle, Kigali clock | `src/layouts/Base.astro` |
+| Components (tabs, pipeline diagram, Compact demo, ledger, command palette) | `src/components/` |
+| Design tokens, typography, transitions | `src/styles/global.css` |
+| Product and portrait images | `public/images/` |
 
 ## Design
 
-Black and white, one column, text first. Geist for text and Geist Mono for labels and dates (both OFL-1.1, via Fontsource). Dark mode follows the system setting.
+Warm archival paper and machined obsidian dark mode, paired grotesque and italic serif typography (Hanken Grotesk, Instrument Serif, JetBrains Mono via Fontsource), hairline architectural grids, interactive product plates, keyboard-first command menu (`Cmd/Ctrl+K`), native CSS scroll progress and cross-document view transitions. Dark mode follows the system setting with a manual two-state override.

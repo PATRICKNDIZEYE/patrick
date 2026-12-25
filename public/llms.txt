@@ -1,14 +1,22 @@
 # Patrick Ndizeye
 
-> Machine learning and software engineer in Kigali, Rwanda. Founder of ImpactMEL. Builds software for governments, NGOs and donor-funded projects.
+> Software engineer and founder in Kigali, Rwanda. Founder of ImpactMEL, creator of Compact, and machine learning engineer on Rwanda's civil registration digitization.
 
 ## Work
 
-- [ImpactMEL](https://patrickndizeye.github.io/patrick/work/impactmel/): monitoring and evaluation software. Offline field data, two-step approval and donor reports. In use in Zanzibar and Ghana.
-- [Civil registration digitization](https://patrickndizeye.github.io/patrick/work/civil-registration/): document AI that turns handwritten civil registration records into structured national data, at AzulTech.
+- [ImpactMEL](https://patrickndizeye.github.io/patrick/work/impactmel/): monitoring and evaluation software. Offline field data, two-step approval and locked donor reports. Active in Zanzibar and Ghana. Site: https://www.impactmel.com
+- [Compact](https://patrickndizeye.github.io/patrick/work/compact/): keyboard-first native macOS email for founders running several businesses. Isolated workspaces, offline search and direct connections. Site: https://runcompact.com
+- [Civil registration digitization](https://patrickndizeye.github.io/patrick/work/civil-registration/): document intelligence and reconciliation turning handwritten civil registration records into structured national data, at AzulTech.
+
+## Open source
+
+- [rwanda-geo-map](https://github.com/PATRICKNDIZEYE/rwanda-geo-map): Rwanda administrative boundaries down to 14,815 villages.
+- [impactmel-docs](https://docs.impactmel.com): public ImpactMEL user manual, role guides and release notes.
+- [radar-codex](https://github.com/PATRICKNDIZEYE/radar-codex): local-first macOS intelligence brief for trusted feeds.
 
 ## Contact
 
 - Email: ndizeye@impactmel.com
 - GitHub: https://github.com/PATRICKNDIZEYE
 - LinkedIn: https://www.linkedin.com/in/ndizeye
+- X: https://x.com/pndize
