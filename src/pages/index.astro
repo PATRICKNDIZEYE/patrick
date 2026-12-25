@@ -1,8 +1,78 @@
 ---
 import Base from "../layouts/Base.astro";
+import Rows from "../components/Rows.astro";
+import { links, now, work, code, experience, recognition, education } from "../data/profile";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <Base>
-  <h1>Patrick Ndizeye</h1>
-  <p class="muted">Machine learning and software engineer in Kigali, Rwanda.</p>
+  <header class="intro">
+    <img src={`${base}/images/patrick.jpg`} alt="Patrick Ndizeye" width="56" height="56" class="avatar" />
+    <div>
+      <h1>Patrick Ndizeye</h1>
+      <p class="muted">Software engineer and founder, Kigali</p>
+    </div>
+  </header>
+
+  <p>
+    I build software for governments, NGOs and donor-funded projects. I founded{" "}
+    <a href="https://www.impactmel.com" target="_blank" rel="noopener">ImpactMEL</a>, and I work on the
+    machine learning behind Rwanda's civil registration digitization.
+  </p>
+  <p>
+    Much of it has to work where the internet doesn't, and every number has to hold up when someone asks
+    where it came from.
+  </p>
+
+  <section>
+    <h2>Now</h2>
+    <ul class="now">{now.map((n) => <li>{n}</li>)}</ul>
+  </section>
+
+  <section>
+    <h2>Work</h2>
+    <Rows rows={work.map((w) => ({ when: w.when, title: w.name, line: `${w.role}. ${w.line}`, href: w.href }))} />
+  </section>
+
+  <section>
+    <h2>Code</h2>
+    <Rows rows={code.map((c) => ({ when: "", title: c.name, line: c.line, href: c.href }))} />
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <Rows rows={experience} />
+  </section>
+
+  <section>
+    <h2>Recognition</h2>
+    <Rows rows={recognition} />
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <Rows rows={education} />
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>The fastest way to reach me is email.</p>
+    <ul class="contact">
+      <li><a href={`mailto:${links.email}`}>{links.email}</a></li>
+      <li><a href={links.github} target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href={links.x} target="_blank" rel="noopener">X</a></li>
+    </ul>
+  </section>
 </Base>
+
+<style>
+  .intro { display: flex; align-items: center; gap: 16px; margin-bottom: 48px; }
+  .intro h1 { font-size: 1.125rem; }
+  .avatar { border-radius: 50%; filter: grayscale(1) contrast(1.1); }
+  .now li { padding-left: 20px; position: relative; }
+  .now li + li { margin-top: 8px; }
+  .now li::before { content: "→"; position: absolute; left: 0; color: var(--muted); }
+  .contact { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
+</style>
