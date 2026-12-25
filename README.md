@@ -1,32 +1,26 @@
 # patrick
 
-Personal folio of Patrick Ndizeye. Software engineer and founder in Kigali, Rwanda. Founder of [ImpactMEL](https://www.impactmel.com) and creator of [Compact](https://runcompact.com).
-
-Live at **https://patrickndizeye.github.io/patrick/**
-
-## Run it
+My website: **https://patrickndizeye.github.io/patrick/**
 
 ```bash
 npm install
 npm run dev       # http://localhost:4321/patrick/
-npm run build     # static site into dist/
+npm run build     # writes the static site to dist/
+npm run check     # builds, then checks links, images and copy rules
 ```
 
-Pushing to `main` builds and deploys to GitHub Pages through `.github/workflows/deploy.yml`. Pull requests run the build only.
+Pushing to `main` deploys to GitHub Pages. Pull requests run the same checks without deploying.
 
-## Structure
-
-| What | Where |
+| To change | Edit |
 | --- | --- |
-| Facts, specs, pipeline stages and records | `src/data/profile.ts` |
-| Official simplified Rwanda province shapes and counts | `src/data/rwanda-map.ts` |
-| Fixed left index rail, mobile bar, theme toggle, loupe | `src/layouts/Base.astro` |
-| Interactive components (ImpactMEL trail, pipeline specimen, Rwanda atlas, index dialog) | `src/components/` |
-| Home folio | `src/pages/index.astro` |
-| Case studies (`impactmel`, `compact`, `civil-registration`) | `src/pages/work/` |
-| Paper/carbon/vermilion tokens and fonts | `src/styles/global.css` |
-| Product plates and portrait | `public/images/` |
+| Jobs, education, awards, links | `src/data/profile.ts` |
+| Home page | `src/pages/index.astro` |
+| Case studies | `src/pages/work/` |
+| Colours, type and spacing | `src/styles/global.css` |
+| Village map | `src/components/VillageMap.astro` |
 
-## Attribution
+## Sources
 
-Rwanda ADM1 province boundaries in `src/data/rwanda-map.ts` are simplified from [geoBoundaries](https://www.geoboundaries.org/) (CC BY 4.0) and paired with the administrative counts from [`rwanda-geo-map`](https://github.com/PATRICKNDIZEYE/rwanda-geo-map).
+- The village map is built by `scripts/build-villages.mjs` from [rwanda-geo-map](https://github.com/PATRICKNDIZEYE/rwanda-geo-map). Boundaries: Rwanda Natural Resources Authority, 2012.
+- ImpactMEL screenshots are from the [public documentation](https://docs.impactmel.com) and show a demo workspace with invented data.
+- The Compact preview is from [runcompact.com](https://runcompact.com).
