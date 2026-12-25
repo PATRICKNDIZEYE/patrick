@@ -1,0 +1,14 @@
+# Patrick Ndizeye
+
+> Machine learning and software engineer in Kigali, Rwanda. Founder of ImpactMEL. Builds software for governments, NGOs and donor-funded projects.
+
+## Work
+
+- [ImpactMEL](https://patrickndizeye.github.io/patrick/work/impactmel/): monitoring and evaluation software. Offline field data, two-step approval and donor reports. In use in Zanzibar and Ghana.
+- [Civil registration digitization](https://patrickndizeye.github.io/patrick/work/civil-registration/): document AI that turns handwritten civil registration records into structured national data, at AzulTech.
+
+## Contact
+
+- Email: ndizeye@impactmel.com
+- GitHub: https://github.com/PATRICKNDIZEYE
+- LinkedIn: https://www.linkedin.com/in/ndizeye
