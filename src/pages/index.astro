@@ -1,78 +1,746 @@
 ---
 import Base from "../layouts/Base.astro";
-import Rows from "../components/Rows.astro";
-import { links, now, work, code, experience, recognition, education } from "../data/profile";
+import InteractiveTabs from "../components/InteractiveTabs.astro";
+import PipelineDiagram from "../components/PipelineDiagram.astro";
+import LedgerSection from "../components/LedgerSection.astro";
+import {
+  identity,
+  heroFacts,
+  impactmelViews,
+  principles,
+  systems,
+  openSource,
+  experience,
+  recognition,
+  education,
+} from "../data/profile";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <Base>
-  <header class="intro">
-    <img src={`${base}/images/patrick.jpg`} alt="Patrick Ndizeye" width="56" height="56" class="avatar" />
-    <div>
-      <h1>Patrick Ndizeye</h1>
-      <p class="muted">Software engineer and founder, Kigali</p>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-status mono">
+      <span class="signal-dot" aria-hidden="true"></span>
+      <span>{identity.city}</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span class="coords">{identity.coords}</span>
+      <span class="sep coords" aria-hidden="true">·</span>
+      <span data-kigali-time>CAT</span>
     </div>
-  </header>
 
-  <p>
-    I build software for governments, NGOs and donor-funded projects. I founded{" "}
-    <a href="https://www.impactmel.com" target="_blank" rel="noopener">ImpactMEL</a>, and I work on the
-    machine learning behind Rwanda's civil registration digitization.
-  </p>
-  <p>
-    Much of it has to work where the internet doesn't, and every number has to hold up when someone asks
-    where it came from.
-  </p>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>
+          Software that holds up <em class="serif">where it counts.</em>
+        </h1>
+        <p class="lead">
+          I'm Patrick Ndizeye. I founded{" "}
+          <a href={identity.impactmel} target="_blank" rel="noopener" class="link-underline">ImpactMEL</a>,
+          built{" "}
+          <a href={identity.compact} target="_blank" rel="noopener" class="link-underline">Compact</a>,
+          and work on machine learning for Rwanda's civil registration digitization.
+        </p>
 
-  <section>
-    <h2>Now</h2>
-    <ul class="now">{now.map((n) => <li>{n}</li>)}</ul>
+        <div class="hero-actions">
+          <a href="#work" class="btn-primary">Selected work ↓</a>
+          <button type="button" class="btn-secondary" data-copy-email>
+            <span data-copy-label>{identity.email}</span>
+            <span class="copy-hint mono">Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="hero-aside" aria-label="Portrait">
+        <div class="portrait-card">
+          <img
+            src={`${base}/images/patrick.jpg`}
+            alt="Patrick Ndizeye"
+            width="92"
+            height="92"
+            class="portrait"
+          />
+          <div class="portrait-meta">
+            <strong>{identity.name}</strong>
+            <span class="muted">{identity.role}</span>
+            <span class="mono portrait-note">AUCA · Year 2</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <dl class="facts-strip">
+      {
+        heroFacts.map((f) => (
+          <div class="fact">
+            <dt class="eyebrow">{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </section>
 
-  <section>
-    <h2>Work</h2>
-    <Rows rows={work.map((w) => ({ when: w.when, title: w.name, line: `${w.role}. ${w.line}`, href: w.href }))} />
+  <!-- SELECTED WORK -->
+  <section id="work" class="work-section">
+    <div class="section-head">
+      <span class="eyebrow">01 · Selected work</span>
+      <h2>Three systems built for <em class="serif">trust under pressure.</em></h2>
+    </div>
+
+    <!-- 01: ImpactMEL -->
+    <article class="case reveal">
+      <div class="case-top">
+        <div class="case-index mono">01 / Live · Since 2025</div>
+        <div class="case-title-row">
+          <div>
+            <h3>ImpactMEL</h3>
+            <p class="case-pull serif">Every number traceable back to the field.</p>
+          </div>
+          <div class="case-links">
+            <a href={`${base}/work/impactmel/`} class="case-cta">Case study →</a>
+            <a href={identity.impactmel} target="_blank" rel="noopener" class="case-ext mono">impactmel.com ↗</a>
+          </div>
+        </div>
+        <p class="case-summary">
+          Monitoring and evaluation software for NGOs and government programmes. Teams collect data offline,
+          route figures through two-step review and publish donor reports locked to approved records. In active
+          use in Zanzibar and Ghana.
+        </p>
+      </div>
+
+      <InteractiveTabs
+        groupId="im-home"
+        ariaLabel="ImpactMEL demo workspace screens"
+        views={impactmelViews}
+      />
+    </article>
+
+    <!-- 02: Compact -->
+    <article class="case reveal">
+      <div class="case-top">
+        <div class="case-index mono">02 / Pre-launch · Native macOS</div>
+        <div class="case-title-row">
+          <div>
+            <h3>Compact</h3>
+            <p class="case-pull serif">Every business, sealed on your machine.</p>
+          </div>
+          <div class="case-links">
+            <a href={`${base}/work/compact/`} class="case-cta">Case study & demo →</a>
+            <a href={identity.compact} target="_blank" rel="noopener" class="case-ext mono">runcompact.com ↗</a>
+          </div>
+        </div>
+        <p class="case-summary">
+          Keyboard-first email for founders running several businesses at once. Each business lives in its own
+          isolated workspace with locked reply addresses, instant offline search across mail and attachments, and
+          no third-party cloud holding your inbox.
+        </p>
+      </div>
+
+      <a href={`${base}/work/compact/`} class="visual-plate" aria-label="Read the Compact case study">
+        <div class="visual-plate-frame">
+          <img
+            src={`${base}/images/compact-hero.webp`}
+            alt="Compact preview showing the tagline One Mac. Every business. Zero middlemen. beside an ink architectural drawing of three isolated cabins."
+            width="1200"
+            height="630"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="visual-plate-foot">
+          <span class="muted">runcompact.com · Isolated workspaces, direct connections, offline search.</span>
+          <span class="mono">Open interactive demo →</span>
+        </div>
+      </a>
+    </article>
+
+    <!-- 03: Civil registration digitization -->
+    <article class="case reveal">
+      <div class="case-top">
+        <div class="case-index mono">03 / National system · AzulTech · Since 2026</div>
+        <div class="case-title-row">
+          <div>
+            <h3>Civil registration digitization</h3>
+            <p class="case-pull serif">Paper archives into reliable public records.</p>
+          </div>
+          <div class="case-links">
+            <a href={`${base}/work/civil-registration/`} class="case-cta">Case study →</a>
+          </div>
+        </div>
+        <p class="case-summary">
+          Machine learning and reconciliation behind turning handwritten birth, marriage and death registers
+          into structured national records. Most of the craft sits past reading the page: catching impossible
+          values, deduplicating entries and tracing every stalled record back to its cause.
+        </p>
+      </div>
+
+      <PipelineDiagram />
+    </article>
   </section>
 
-  <section>
-    <h2>Code</h2>
-    <Rows rows={code.map((c) => ({ when: "", title: c.name, line: c.line, href: c.href }))} />
+  <!-- PRINCIPLES -->
+  <section id="principles" class="principles-section reveal">
+    <div class="section-head">
+      <span class="eyebrow">02 · Principles</span>
+      <h2>How I decide <em class="serif">what to build.</em></h2>
+    </div>
+
+    <ol class="principles-grid">
+      {
+        principles.map((p) => (
+          <li class="principle">
+            <span class="eyebrow">{p.index}</span>
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </li>
+        ))
+      }
+    </ol>
   </section>
 
-  <section>
-    <h2>Experience</h2>
-    <Rows rows={experience} />
-  </section>
+  <!-- PUBLIC SYSTEMS & OPEN SOURCE -->
+  <LedgerSection
+    id="systems"
+    index="03 · Delivery"
+    heading="Public systems"
+    note="Government platforms and earlier builds delivered before ImpactMEL and Compact."
+    rows={systems}
+  />
 
-  <section>
-    <h2>Recognition</h2>
-    <Rows rows={recognition} />
-  </section>
+  <LedgerSection
+    id="code"
+    index="04 · Open source"
+    heading="Public work"
+    note="Tools, datasets and manuals kept open on the web."
+    rows={openSource}
+  />
 
-  <section>
-    <h2>Education</h2>
-    <Rows rows={education} />
-  </section>
+  <!-- RECORD -->
+  <div id="record">
+    <LedgerSection
+      index="05 · Experience"
+      heading="Roles"
+      rows={experience}
+    />
+    <LedgerSection
+      heading="Recognition"
+      rows={recognition}
+    />
+    <LedgerSection
+      heading="Education"
+      rows={education}
+    />
+  </div>
 
-  <section>
-    <h2>Contact</h2>
-    <p>The fastest way to reach me is email.</p>
-    <ul class="contact">
-      <li><a href={`mailto:${links.email}`}>{links.email}</a></li>
-      <li><a href={links.github} target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href={links.x} target="_blank" rel="noopener">X</a></li>
-    </ul>
+  <!-- CONTACT -->
+  <section id="contact" class="contact-section reveal">
+    <div class="contact-inner">
+      <span class="eyebrow">06 · Contact</span>
+      <h2>Have a serious system to build? <em class="serif">Let's talk.</em></h2>
+      <p class="contact-lead">
+        The fastest way to reach me is email. I reply directly from Kigali.
+      </p>
+
+      <div class="contact-actions">
+        <a href={`mailto:${identity.email}`} class="btn-primary">{identity.email}</a>
+        <button type="button" class="btn-secondary" data-copy-email>
+          <span data-copy-label>Copy address</span>
+        </button>
+      </div>
+
+      <ul class="contact-links mono">
+        <li><a href={identity.github} target="_blank" rel="noopener" class="link-underline">GitHub ↗</a></li>
+        <li><a href={identity.linkedin} target="_blank" rel="noopener" class="link-underline">LinkedIn ↗</a></li>
+        <li><a href={identity.x} target="_blank" rel="noopener" class="link-underline">X ↗</a></li>
+        <li><a href={identity.impactmel} target="_blank" rel="noopener" class="link-underline">ImpactMEL ↗</a></li>
+        <li><a href={identity.compact} target="_blank" rel="noopener" class="link-underline">Compact ↗</a></li>
+      </ul>
+    </div>
   </section>
 </Base>
 
 <style>
-  .intro { display: flex; align-items: center; gap: 16px; margin-bottom: 48px; }
-  .intro h1 { font-size: 1.125rem; }
-  .avatar { border-radius: 50%; filter: grayscale(1) contrast(1.1); }
-  .now li { padding-left: 20px; position: relative; }
-  .now li + li { margin-top: 8px; }
-  .now li::before { content: "→"; position: absolute; left: 0; color: var(--muted); }
-  .contact { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
+  /* Hero */
+  .hero {
+    padding-top: 24px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .hero-status {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  .sep {
+    color: var(--faint);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 276px;
+    align-items: end;
+    gap: 40px 56px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.65rem, 5.7vw, 4.7rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.036em;
+    color: var(--ink);
+    max-width: 14ch;
+  }
+
+  .hero-copy h1 em {
+    display: block;
+    font-size: 1.06em;
+    line-height: 1.06;
+    font-weight: 400;
+  }
+
+  .lead {
+    margin-top: 28px;
+    font-size: 1.125rem;
+    line-height: 1.58;
+    color: var(--ink-2);
+    max-width: 52ch;
+  }
+
+  .hero-actions {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 42px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 180ms var(--ease);
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--canvas);
+  }
+
+  .btn-primary:hover {
+    opacity: 0.88;
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn-primary:active,
+    .btn-secondary:active {
+      transform: scale(0.985);
+    }
+  }
+
+  .copy-hint {
+    font-size: 0.7rem;
+    color: var(--muted);
+    padding-left: 8px;
+    border-left: 1px solid var(--rule);
+  }
+
+  .portrait-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+  }
+
+  .portrait {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 8px;
+    filter: grayscale(1) contrast(1.08);
+    flex-shrink: 0;
+  }
+
+  .portrait-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .portrait-meta strong {
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .portrait-meta .muted {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  .portrait-note {
+    font-size: 0.6875rem;
+    color: var(--faint);
+    margin-top: 2px;
+  }
+
+  .facts-strip {
+    margin-top: 56px;
+    border-top: 1px solid var(--rule);
+    padding-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px 28px;
+  }
+
+  .fact dt {
+    font-size: 0.6875rem;
+    margin-bottom: 4px;
+  }
+
+  .fact dd {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* Section heads */
+  .work-section {
+    padding-top: 96px;
+  }
+
+  .section-head {
+    max-width: 680px;
+    margin-bottom: 56px;
+  }
+
+  .section-head h2 {
+    margin-top: 12px;
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+
+  /* Flagship cases */
+  .case {
+    padding-top: 40px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .case + .case {
+    margin-top: 88px;
+  }
+
+  .case-top {
+    margin-bottom: 28px;
+  }
+
+  .case-index {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 14px;
+  }
+
+  .case-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+  }
+
+  .case h3 {
+    font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+    font-weight: 500;
+    letter-spacing: -0.028em;
+    line-height: 1.1;
+  }
+
+  .case-pull {
+    margin-top: 4px;
+    font-size: clamp(1.25rem, 2.1vw, 1.55rem);
+    color: var(--muted);
+    line-height: 1.2;
+  }
+
+  .case-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+  }
+
+  .case-cta {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .case-cta:hover {
+    border-color: var(--ink);
+  }
+
+  .case-ext {
+    font-size: 0.78rem;
+    color: var(--muted);
+    transition: color 150ms ease;
+  }
+
+  .case-ext:hover {
+    color: var(--ink);
+  }
+
+  .case-summary {
+    margin-top: 18px;
+    max-width: 66ch;
+    font-size: 0.98rem;
+    line-height: 1.62;
+    color: var(--ink-2);
+  }
+
+  /* Compact visual plate */
+  .visual-plate {
+    display: block;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-plate);
+    box-shadow: var(--shadow-plate);
+    overflow: hidden;
+    transition: border-color 180ms ease;
+  }
+
+  .visual-plate:hover {
+    border-color: var(--rule-strong);
+  }
+
+  .visual-plate-frame {
+    border-bottom: 1px solid var(--rule);
+    overflow: hidden;
+    background: #f6f6f4;
+    aspect-ratio: 1200 / 630;
+  }
+
+  .visual-plate-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 360ms var(--ease);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .visual-plate:hover img {
+      transform: scale(1.012);
+    }
+  }
+
+  .visual-plate-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 13px 18px;
+    font-size: 0.84rem;
+  }
+
+  .visual-plate-foot .mono {
+    font-size: 0.76rem;
+    color: var(--ink);
+  }
+
+  /* Principles */
+  .principles-section {
+    padding-top: 108px;
+  }
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .principle {
+    padding: 32px 32px 32px 0;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .principle:nth-child(even) {
+    padding: 32px 0 32px 32px;
+    border-left: 1px solid var(--rule);
+  }
+
+  .principle:nth-child(n + 3) {
+    border-bottom: 0;
+  }
+
+  .principle h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .principle p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 44ch;
+  }
+
+  /* Contact */
+  .contact-section {
+    margin-top: 108px;
+    padding-top: 72px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .contact-inner {
+    max-width: 680px;
+  }
+
+  .contact-inner h2 {
+    margin-top: 14px;
+    font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+    font-weight: 500;
+    letter-spacing: -0.032em;
+    line-height: 1.06;
+  }
+
+  .contact-lead {
+    margin-top: 16px;
+    font-size: 1.05rem;
+    color: var(--muted);
+  }
+
+  .contact-actions {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .contact-links {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-aside {
+      order: -1;
+    }
+    .portrait-card {
+      width: fit-content;
+    }
+    .facts-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .coords {
+      display: none;
+    }
+    .hero-copy h1 {
+      max-width: none;
+    }
+    .principles-grid {
+      grid-template-columns: 1fr;
+    }
+    .principle,
+    .principle:nth-child(even) {
+      padding: 26px 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .principle:last-child {
+      border-bottom: 0;
+    }
+    .case + .case {
+      margin-top: 64px;
+    }
+    .work-section,
+    .principles-section {
+      padding-top: 72px;
+    }
+    .contact-section {
+      margin-top: 72px;
+      padding-top: 56px;
+    }
+  }
 </style>
+
+<script>
+  const email = "ndizeye@impactmel.com";
+  document.querySelectorAll<HTMLButtonElement>("[data-copy-email]").forEach((btn) => {
+    const label = btn.querySelector<HTMLElement>("[data-copy-label]");
+    const hint = btn.querySelector<HTMLElement>(".copy-hint");
+    const originalLabel = label?.textContent || "";
+    const originalHint = hint?.textContent || "";
+    let timer: number | undefined;
+
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        if (hint) hint.textContent = "Copied";
+        else if (label) label.textContent = "Copied";
+      } catch {
+        if (label) label.textContent = email;
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (label) label.textContent = originalLabel;
+        if (hint) hint.textContent = originalHint;
+      }, 1800);
+    });
+  });
+</script>
