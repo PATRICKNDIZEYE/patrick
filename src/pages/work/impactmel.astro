@@ -1,0 +1,92 @@
+---
+import Base from "../../layouts/Base.astro";
+import Meta from "../../components/Meta.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<Base title="ImpactMEL · Patrick Ndizeye" description="How I built ImpactMEL, monitoring and evaluation software for NGOs and government programmes.">
+  <h1>ImpactMEL</h1>
+  <p class="muted">Monitoring and evaluation software for NGOs and government programmes.</p>
+
+  <Meta
+    items={[
+      ["Role", "Founder. Product, engineering and client delivery"],
+      ["Since", "March 2025"],
+      ["Stack", "TypeScript, React, Node.js, PostgreSQL"],
+      ["Status", "Live, in use in Zanzibar and Ghana"],
+      ["Site", "impactmel.com"],
+    ]}
+  />
+
+  <figure>
+    <img src={`${base}/images/impactmel-home.jpg`} alt="The ImpactMEL home page" width="1600" height="589" loading="lazy" />
+    <figcaption>impactmel.com</figcaption>
+  </figure>
+
+  <section class="first">
+    <h2>The problem</h2>
+    <p>
+      Programmes rarely fall short for lack of data. They fall short when nobody can say where a number came
+      from. A typical donor report is built from spreadsheets, forwarded photos and paper tally sheets, and
+      by the time it is sent, the trail back to the field is gone.
+    </p>
+  </section>
+
+  <section>
+    <h2>Constraints</h2>
+    <ul class="list">
+      <li>Field teams often work with no signal for days.</li>
+      <li>Organisations already have data in Kobo, Excel and DHIS2 and won't start over.</li>
+      <li>Every figure in a report has to be traceable to who collected it, where, and who approved it.</li>
+      <li>Each organisation's data has to stay separate and protected.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Decisions</h2>
+    <h3>Offline first, not offline as a fallback</h3>
+    <p>
+      Once installed, forms work with no connection. Officers can keep several unsent submissions with
+      photos stored on the phone, and everything syncs when they are back online.
+    </p>
+    <h3>Nothing counts until it is approved</h3>
+    <p>
+      Submissions go through a two-step review before they feed an indicator. Location and capture time are
+      locked when a record is made, and every change is kept in an audit log.
+    </p>
+    <h3>Reports built from approved data</h3>
+    <p>
+      The donor report is assembled from the same approved records, so any figure in it can be opened back
+      down to the form it came from.
+    </p>
+  </section>
+
+  <section>
+    <h2>Where it is used</h2>
+    <p>
+      ImpactMEL runs for the Milele Zanzibar Foundation in Zanzibar and for the SREP solar project with the
+      Ministry of Energy in Ghana, which has its own dedicated deployment.
+    </p>
+  </section>
+
+  <section>
+    <h2>My part</h2>
+    <p>
+      I founded the company and lead product, engineering and client delivery, from the first call with a
+      team to the day their data goes live.
+    </p>
+  </section>
+
+  <p class="next"><a href="https://www.impactmel.com" target="_blank" rel="noopener">Visit impactmel.com ↗</a></p>
+</Base>
+
+<style>
+  section.first { margin-top: 64px; }
+  h3 { margin-top: 24px; }
+  h3 + p { margin-top: 4px; color: var(--muted); }
+  .list li { padding-left: 20px; position: relative; }
+  .list li + li { margin-top: 8px; }
+  .list li::before { content: "→"; position: absolute; left: 0; color: var(--muted); }
+  .next { margin-top: 64px; }
+</style>
