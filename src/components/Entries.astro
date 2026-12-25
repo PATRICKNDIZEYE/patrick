@@ -1,0 +1,31 @@
+---
+import type { Entry } from "../data/profile";
+
+interface Props {
+  items: Entry[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul>
+  {items.map(({ when, title, detail, href }) => (
+    <li>
+      <span class="when soft">{when}</span>
+      <div>
+        <h3>{href ? <a href={href}>{title}</a> : title}</h3>
+        {detail && <p class="soft">{detail}</p>}
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul { display: grid; gap: 1.25rem; }
+  li { display: grid; grid-template-columns: 8.5rem minmax(0, var(--measure)); }
+  @media (max-width: 560px) {
+    li { grid-template-columns: 1fr; }
+    .when { font-size: var(--small); }
+    .when:empty { display: none; }
+  }
+</style>

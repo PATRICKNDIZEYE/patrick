@@ -1,0 +1,44 @@
+---
+import Base from "./Base.astro";
+import { caseStudies } from "../data/profile";
+
+interface Props {
+  slug: string;
+  heading: string;
+  description: string;
+  facts: [string, string][];
+}
+
+const { slug, heading, description, facts } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const next = caseStudies[(caseStudies.findIndex((s) => s.slug === slug) + 1) % caseStudies.length];
+---
+
+<Base title={`${heading}, by Patrick Ndizeye`} description={description}>
+  <article>
+    <h1>{heading}</h1>
+    <div class="lead"><slot name="lead" /></div>
+    <dl class="small">
+      {facts.map(([term, value]) => <div><dt class="soft">{term}</dt><dd>{value}</dd></div>)}
+    </dl>
+    <slot />
+  </article>
+  <p class="next">Next: <a href={`${base}/work/${next.slug}/`}>{next.name}</a></p>
+</Base>
+
+<style>
+  .lead { margin-top: 1rem; font-size: 1.25rem; line-height: 1.5; max-width: 42rem; }
+  dl { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
+  dl div { max-width: 17rem; }
+
+  article > :global(h2) { margin-top: 4rem; max-width: var(--measure); }
+  article > :global(h2 + p) { margin-top: 0.75rem; }
+  article > :global(p) { margin-top: 1rem; max-width: var(--measure); }
+  article > :global(figure) { margin-top: 2.25rem; }
+  article > :global(figure + p) { margin-top: 2.5rem; }
+  article > :global(ul) { margin-top: 1rem; max-width: var(--measure); padding-left: 1.1rem; list-style: disc; }
+  article > :global(ul li + li) { margin-top: 0.4rem; }
+  article > :global(ul li::marker) { color: var(--soft); }
+
+  .next { margin-top: var(--gap); }
+</style>

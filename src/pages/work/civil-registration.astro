@@ -1,92 +1,40 @@
 ---
-import Base from "../../layouts/Base.astro";
-import Meta from "../../components/Meta.astro";
-import PipelineSpecimen from "../../components/PipelineSpecimen.astro";
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+import Study from "../../layouts/Study.astro";
 ---
 
-<Base
-  title="Civil registration digitization · Patrick Ndizeye"
-  description="Machine learning and reconciliation turning handwritten civil registration records into structured national data."
+<Study
+  slug="civil-registration"
+  heading="Civil registration"
+  description="Turning Rwanda's handwritten birth, marriage and death registers into structured national records. Patrick Ndizeye's work at AzulTech."
+  facts={[
+    ["My role", "Machine learning and software engineer, AzulTech"],
+    ["Since", "2026"],
+  ]}
 >
-  <article class="study">
-    <header class="study-head">
-      <span class="kicker"><span class="stamp-text">03</span> / NATIONAL SYSTEM · AZULTECH</span>
-      <h1>Civil registration digitization</h1>
-      <p class="study-lead serif-body">
-        Turning handwritten birth, marriage and death registers into clean, structured national data that
-        downstream systems can rely on.
-      </p>
-    </header>
+  <p slot="lead">
+    Many of Rwanda's birth, marriage and death records were written by hand in paper registers. I work on
+    turning those pages into records that public services can use.
+  </p>
 
-    <Meta
-      items={[
-        ["Role", "ML and Software Engineer, AzulTech"],
-        ["Since", "2026"],
-        ["Scope", "Document intelligence, validation, deduplication and exception tracing"],
-        ["Privacy", "No government records, counts or accuracy figures shown"],
-      ]}
-    />
+  <h2>Reading is the first half</h2>
+  <p>
+    I fine-tune the models that read the handwriting. But a model can read a page confidently and still be
+    wrong, and a wrong date on a birth record is a problem for a real person. So most of the work is in what
+    happens after the page has been read.
+  </p>
 
-    <PipelineSpecimen groupId="study-pipe" />
+  <h2>What I work on</h2>
+  <ul>
+    <li>Models that read handwritten register pages.</li>
+    <li>Rules that catch values that can't be true, such as dates that contradict each other.</li>
+    <li>Finding pages and entries that appear twice.</li>
+    <li>Tracing records that fail or get stuck between systems, and fixing the cause.</li>
+    <li>Moving the processing to new infrastructure while digitization carries on.</li>
+  </ul>
 
-    <div class="essay serif-body">
-      <section>
-        <h2 class="kicker">The problem</h2>
-        <p>
-          Many of Rwanda's birth, marriage and death records were written by hand in bound paper registers.
-          To serve public systems safely, every page has to become a structured entry that holds up against
-          dates, spellings and neighbouring records.
-        </p>
-      </section>
-
-      <section>
-        <h2 class="kicker">What I work on</h2>
-        <ol class="num-list">
-          <li><span class="mono">01</span><span>Fine-tuning document intelligence models that read handwritten register pages.</span></li>
-          <li><span class="mono">02</span><span>Validation rules that catch impossible values, such as dates that cannot agree.</span></li>
-          <li><span class="mono">03</span><span>Finding duplicate pages and repeated entries before they enter national systems.</span></li>
-          <li><span class="mono">04</span><span>Tracing records that fail or stall between systems and fixing the root cause.</span></li>
-          <li><span class="mono">05</span><span>Moving processing to new infrastructure without halting ongoing digitization.</span></li>
-        </ol>
-      </section>
-
-      <section>
-        <h2 class="kicker">What I learned</h2>
-        <p>
-          At national scale, the model is only part of the job. Most of the real reliability lives afterward:
-          checking, reconciling and tracing records so that an error on a single page can be found, explained
-          and corrected later.
-        </p>
-      </section>
-    </div>
-
-    <div class="privacy-box mono">
-      This is government data, so no screenshots, internal record counts or accuracy figures appear on this
-      site. I am happy to talk through the engineering approach in conversation.
-    </div>
-
-    <div class="study-actions mono">
-      <a href={`${base}/`} class="act-line">← Full folio</a>
-      <a href={`${base}/work/impactmel/`} class="act-line">ImpactMEL →</a>
-    </div>
-  </article>
-</Base>
-
-<style>
-  .study { padding-top: 32px; }
-  .study-head h1 { margin-top: 10px; font-size: clamp(2.4rem, 5.2vw, 4rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.02; }
-  .study-lead { margin-top: 18px; font-size: 1.24rem; line-height: 1.52; color: var(--ink-2); max-width: 58ch; }
-  .essay { margin-top: 52px; max-width: 64ch; }
-  .essay section + section { margin-top: 44px; }
-  .essay h2 { margin-bottom: 12px; }
-  .essay p { font-size: 1.08rem; line-height: 1.66; color: var(--ink-2); }
-  .num-list { border-top: 1px solid var(--rule-strong); font-family: var(--sans); }
-  .num-list li { display: grid; grid-template-columns: 38px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--rule); font-size: 0.96rem; color: var(--ink-2); }
-  .num-list .mono { color: var(--stamp); font-size: 0.72rem; padding-top: 3px; }
-  .privacy-box { margin-top: 44px; max-width: 64ch; padding: 14px 16px; border: 1px solid var(--rule-strong); background: var(--tint); font-size: 0.74rem; line-height: 1.6; color: var(--muted); }
-  .study-actions { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 0.76rem; }
-  .act-line { color: var(--ink-2); border-bottom: 1px solid var(--rule-strong); padding-bottom: 2px; }
-  .act-line:hover { color: var(--ink); border-color: var(--stamp); }
-</style>
+  <h2>What I can't show</h2>
+  <p>
+    This is government data about real people, so there are no screenshots, record counts or accuracy figures
+    here. I'm happy to talk about the engineering.
+  </p>
+</Study>

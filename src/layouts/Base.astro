@@ -1,57 +1,30 @@
 ---
 import "../styles/global.css";
-import CommandPalette from "../components/CommandPalette.astro";
-import { rwandaProvinces, rwandaViewBox, kigaliPin } from "../data/rwanda-map";
+import { caseStudies, links } from "../data/profile";
 
 interface Props {
   title?: string;
   description?: string;
-  image?: string;
 }
 
 const {
-  title = "Patrick Ndizeye",
-  description = "Software engineer and founder in Kigali, Rwanda. Founder of ImpactMEL, creator of Compact, and machine learning engineer on Rwanda's civil registration digitization.",
-  image,
+  title = "Patrick Ndizeye, software engineer in Kigali",
+  description = "I build record systems for governments and NGOs. Founder of ImpactMEL, maker of Compact, and engineer on Rwanda's civil registration digitization.",
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const path = Astro.url.pathname.replace(/\/$/, "");
-const isHome = path === base || path === "";
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = image ? new URL(`${base}${image}`, Astro.site) : undefined;
+const shareImage = new URL(`${base}/images/share.png`, Astro.site);
 
-const homeNav = [
-  { num: "00", id: "cover", label: "Cover", href: "#cover" },
-  { num: "01", id: "impactmel", label: "ImpactMEL", href: "#impactmel" },
-  { num: "02", id: "compact", label: "Compact", href: "#compact" },
-  { num: "03", id: "civil-reg", label: "Civil reg", href: "#civil-reg" },
-  { num: "04", id: "atlas", label: "Rwanda atlas", href: "#atlas" },
-  { num: "05", id: "practice", label: "Practice", href: "#practice" },
-  { num: "06", id: "record", label: "Record", href: "#record" },
-  { num: "07", id: "contact", label: "Contact", href: "#contact" },
-];
-
-const workNav = [
-  { num: "01", label: "ImpactMEL", href: `${base}/work/impactmel/`, active: path.endsWith("/work/impactmel") },
-  { num: "02", label: "Compact", href: `${base}/work/compact/`, active: path.endsWith("/work/compact") },
-  { num: "03", label: "Civil registration", href: `${base}/work/civil-registration/`, active: path.endsWith("/work/civil-registration") },
-];
-
-const personSchema = {
+const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Patrick Ndizeye",
-  url: "https://patrickndizeye.github.io/patrick/",
-  jobTitle: "Software Engineer and Founder",
+  url: new URL(`${base}/`, Astro.site).href,
+  jobTitle: "Software engineer and founder",
   address: { "@type": "PostalAddress", addressLocality: "Kigali", addressCountry: "RW" },
-  sameAs: [
-    "https://github.com/PATRICKNDIZEYE",
-    "https://www.linkedin.com/in/ndizeye",
-    "https://x.com/pndize",
-    "https://www.impactmel.com",
-    "https://runcompact.com",
-  ],
+  sameAs: [links.github, links.linkedin, links.x],
 };
 ---
 
@@ -60,651 +33,125 @@ const personSchema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
     <script is:inline>
       try {
-        var s = localStorage.getItem("color-scheme");
-        if (s === "light" || s === "dark") {
-          document.querySelector('meta[name="color-scheme"]').content = s;
-        }
-      } catch (e) {}
+        const saved = localStorage.getItem("theme");
+        if (saved) document.documentElement.dataset.theme = saved;
+      } catch {}
     </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
-    <link rel="expect" href="#folio-content" blocking="render" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    {isHome && (
-      <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
-    )}
+    <meta property="og:image" content={shareImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
-    <div class="scroll-rule" aria-hidden="true"></div>
-
-    <!-- Mobile flat ruled masthead (zero floating pill) -->
-    <header class="mobile-bar">
-      <a href={`${base}/`} class="m-brand">
-        <span class="pn-stamp" aria-hidden="true">PN</span>
-        <span>Patrick Ndizeye</span>
-      </a>
-      <div class="m-actions mono">
-        <button type="button" class="m-btn" data-open-index>Index</button>
-        <button type="button" class="m-btn" data-theme-toggle aria-label="Switch light or dark theme">
-          <span class="lbl-to-dark">Dark</span>
-          <span class="lbl-to-light">Light</span>
-        </button>
-      </div>
-    </header>
-
-    <div class="folio-shell">
-      <!-- Fixed left architectural index rail (desktop) -->
-      <aside class="rail" aria-label="Folio index">
-        <div class="rail-top">
-          <a href={`${base}/`} class="rail-identity">
-            <span class="pn-stamp" aria-hidden="true">PN</span>
-            <div>
-              <strong>Patrick Ndizeye</strong>
-              <span class="mono rail-sub">Kigali, RW</span>
-            </div>
-          </a>
-
-          <div class="rail-time mono">
-            <span class="datum-dot" aria-hidden="true"></span>
-            <span data-kigali-time>CAT</span>
-          </div>
-        </div>
-
-        <nav class="rail-nav" aria-label={isHome ? "Page sections" : "Case studies"}>
-          {isHome ? (
-            <ul>
-              {homeNav.map((n, i) => (
-                <li>
-                  <a href={n.href} data-nav-id={n.id} class={i === 0 ? "is-active" : ""}>
-                    <span class="mono nav-num">{n.num}</span>
-                    <span>{n.label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <ul>
-              <li class="rail-back">
-                <a href={`${base}/`}>
-                  <span class="mono nav-num">←</span>
-                  <span>Full folio</span>
-                </a>
-              </li>
-              {workNav.map((n) => (
-                <li>
-                  <a href={n.href} class={n.active ? "is-active" : ""}>
-                    <span class="mono nav-num">{n.num}</span>
-                    <span>{n.label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="shell">
+      <header>
+        <a class="name" href={`${base}/`}>Patrick Ndizeye</a>
+        <nav aria-label="Main">
+          <ul>
+            <li>
+              <a href={`${base}/#work`}>Work</a>
+              <ul class="studies">
+                {caseStudies.map(({ slug, name }) => {
+                  const href = `${base}/work/${slug}`;
+                  return <li><a href={`${href}/`} aria-current={path === href ? "page" : undefined}>{name}</a></li>;
+                })}
+              </ul>
+            </li>
+            <li><a href={`${base}/#background`}>Background</a></li>
+            <li><a href={`${base}/#contact`}>Contact</a></li>
+          </ul>
         </nav>
-
-        <div class="rail-bottom">
-          <a href={`${base}/#atlas`} class="rail-map-link" title="Jump to Rwanda interactive atlas">
-            <svg viewBox={rwandaViewBox} class="rail-rwanda" aria-hidden="true">
-              {rwandaProvinces.map((p) => (
-                <path d={p.d} />
-              ))}
-              <circle cx={kigaliPin.x} cy={kigaliPin.y} r="10" class="pin-halo" />
-              <circle cx={kigaliPin.x} cy={kigaliPin.y} r="4.5" class="pin-dot" />
-            </svg>
-            <span class="mono rail-coords">1.9441° S, 30.0619° E</span>
-          </a>
-
-          <div class="rail-controls mono">
-            <button type="button" class="rail-ctrl" data-open-index>
-              <span>Index</span>
-              <kbd class="keycap">⌘K</kbd>
-            </button>
-            <button type="button" class="rail-ctrl" data-theme-toggle aria-label="Switch light or dark theme">
-              <span class="lbl-to-dark">Dark</span>
-              <span class="lbl-to-light">Light</span>
-              <span class="swatch" aria-hidden="true"></span>
-            </button>
-          </div>
-        </div>
-      </aside>
-
-      <!-- Main open canvas -->
-      <div class="canvas-col">
-        <main id="folio-content">
-          <slot />
-        </main>
-
-        <footer class="folio-footer mono">
-          <span>Patrick Ndizeye · Kigali, Rwanda</span>
-          <div class="footer-links">
-            <a href={`${base}/llms.txt`} class="ink-link">llms.txt</a>
-            <span>/</span>
-            <a href="#folio-content" class="ink-link">Top ↑</a>
-          </div>
-        </footer>
-      </div>
+        <button type="button" class="theme soft small" hidden>Dark mode</button>
+      </header>
+      <main id="main"><slot /></main>
     </div>
-
-    <CommandPalette />
-
-    <!-- Fullscreen native plate loupe dialog -->
-    <dialog id="plate-loupe" closedby="any" aria-label="Enlarged image plate">
-      <div class="loupe-bar mono">
-        <span id="loupe-caption">Plate</span>
-        <button type="button" id="loupe-close">CLOSE [ESC]</button>
-      </div>
-      <div class="loupe-body">
-        <img id="loupe-img" src="" alt="" />
-      </div>
-    </dialog>
-
-    <script>
-      // Theme toggle (two-state override backed by <meta name="color-scheme">)
-      const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
-      const media = window.matchMedia("(prefers-color-scheme: dark)");
-
-      function resolved() {
-        if (meta?.content === "dark" || meta?.content === "light") return meta.content;
-        return media.matches ? "dark" : "light";
-      }
-
-      function toggleTheme() {
-        if (!meta) return;
-        const target = resolved() === "dark" ? "light" : "dark";
-        const sys = media.matches ? "dark" : "light";
-        if (target === sys) {
-          try { localStorage.removeItem("color-scheme"); } catch {}
-          meta.content = "light dark";
-        } else {
-          try { localStorage.setItem("color-scheme", target); } catch {}
-          meta.content = target;
-        }
-      }
-
-      (window as unknown as { __toggleTheme?: () => void }).__toggleTheme = toggleTheme;
-      document.querySelectorAll("[data-theme-toggle]").forEach((b) => b.addEventListener("click", toggleTheme));
-      window.addEventListener("storage", (e) => {
-        if (e.key === "color-scheme" && meta) {
-          meta.content = e.newValue === "light" || e.newValue === "dark" ? e.newValue : "light dark";
-        }
-      });
-
-      // Live Kigali time
-      const clockEls = document.querySelectorAll<HTMLElement>("[data-kigali-time]");
-      const fmt = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Africa/Kigali",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      });
-      const tick = () => {
-        const s = `${fmt.format(new Date())} CAT`;
-        clockEls.forEach((el) => (el.textContent = s));
-      };
-      if (clockEls.length) {
-        tick();
-        setInterval(tick, 30000);
-      }
-
-      // Rail scroll-spy for home page
-      const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".rail-nav a[data-nav-id]"));
-      if (navLinks.length) {
-        const sections = navLinks
-          .map((a) => document.getElementById(a.dataset.navId || ""))
-          .filter((s): s is HTMLElement => Boolean(s));
-
-        const spy = new IntersectionObserver(
-          (entries) => {
-            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80) {
-              const last = navLinks[navLinks.length - 1];
-              navLinks.forEach((a) => a.classList.toggle("is-active", a === last));
-              return;
-            }
-            const vis = entries
-              .filter((e) => e.isIntersecting)
-              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-            if (!vis.length) return;
-            const id = vis[0].target.id;
-            navLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.navId === id));
-          },
-          { rootMargin: "-15% 0px -65% 0px", threshold: 0 }
-        );
-        sections.forEach((s) => spy.observe(s));
-
-        window.addEventListener(
-          "scroll",
-          () => {
-            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80) {
-              const last = navLinks[navLinks.length - 1];
-              navLinks.forEach((a) => a.classList.toggle("is-active", a === last));
-            }
-          },
-          { passive: true }
-        );
-      }
-
-      // Plate loupe modal
-      const loupe = document.getElementById("plate-loupe") as HTMLDialogElement | null;
-      const loupeImg = document.getElementById("loupe-img") as HTMLImageElement | null;
-      const loupeCap = document.getElementById("loupe-caption");
-      document.querySelectorAll<HTMLElement>("[data-loupe-src]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          if (!loupe || !loupeImg) return;
-          loupeImg.src = btn.dataset.loupeSrc || "";
-          loupeImg.alt = btn.dataset.loupeAlt || "";
-          if (loupeCap) loupeCap.textContent = btn.dataset.loupeCaption || "Plate";
-          loupe.showModal();
-        });
-      });
-      document.getElementById("loupe-close")?.addEventListener("click", () => loupe?.close());
-      if (loupe && !("closedBy" in HTMLDialogElement.prototype)) {
-        loupe.addEventListener("click", (e) => {
-          if (e.target === loupe) loupe.close();
-        });
-      }
-    </script>
   </body>
 </html>
 
 <style>
-  .folio-shell {
+  .shell {
     display: grid;
-    grid-template-columns: var(--rail-w) minmax(0, 1fr);
-    min-height: 100svh;
+    grid-template-columns: 10.5rem minmax(0, 1080px);
+    justify-content: center;
+    column-gap: clamp(2.5rem, 6vw, 6rem);
+    padding: 0 clamp(1.25rem, 4vw, 3.5rem);
   }
 
-  /* Left architectural index rail */
-  .rail {
+  header {
     position: sticky;
     top: 0;
     height: 100svh;
-    border-right: 1px solid var(--rule);
-    padding: 24px 20px 20px;
+    padding: 2.5rem 0;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 24px;
-    background: var(--ground);
-    overflow-y: auto;
+    align-items: flex-start;
   }
+  header a { text-decoration: none; }
+  header a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .name { font-weight: 600; }
 
-  .rail-identity {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-  }
+  nav { margin-top: 2rem; }
+  nav > ul { display: grid; gap: 0.35rem; }
+  .studies { margin: 0.25rem 0 0.5rem; display: grid; gap: 0.15rem; }
+  .studies a { font-size: var(--small); color: var(--soft); }
+  .studies a:hover, .studies a[aria-current] { color: var(--ink); }
+  .studies a[aria-current] { font-weight: 600; }
 
-  .pn-stamp {
-    position: relative;
-    display: inline-grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    background: var(--ink);
-    color: var(--ground);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    flex-shrink: 0;
-  }
+  .theme { margin-top: auto; }
+  .theme:hover { color: var(--ink); }
 
-  .pn-stamp::after {
-    content: "";
-    position: absolute;
-    top: 3px;
-    right: 3px;
-    width: 4px;
-    height: 4px;
-    background: var(--stamp);
-  }
+  main { padding: 2.5rem 0 6rem; min-width: 0; }
 
-  .rail-identity strong {
-    display: block;
-    font-size: 0.88rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-  }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 0.5rem; z-index: 1; background: var(--ground); padding: 0.25rem 0.5rem; }
 
-  .rail-sub {
-    display: block;
-    font-size: 0.68rem;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-
-  .rail-time {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--rule);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.7rem;
-    color: var(--muted);
-  }
-
-  .datum-dot {
-    width: 6px;
-    height: 6px;
-    background: var(--stamp);
-    flex-shrink: 0;
-  }
-
-  .rail-nav ul {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid var(--rule);
-  }
-
-  .rail-nav li {
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .rail-nav a {
-    position: relative;
-    display: grid;
-    grid-template-columns: 28px 1fr;
-    align-items: center;
-    padding: 9px 2px 9px 0;
-    font-size: 0.84rem;
-    color: var(--muted);
-    transition: color 140ms ease, padding-left 160ms var(--ease);
-  }
-
-  .rail-nav a:hover {
-    color: var(--ink);
-  }
-
-  .rail-nav a.is-active {
-    color: var(--ink);
-    font-weight: 600;
-    padding-left: 10px;
-  }
-
-  .rail-nav a.is-active::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 8px;
-    bottom: 8px;
-    width: 2px;
-    background: var(--stamp);
-  }
-
-  .nav-num {
-    font-size: 0.66rem;
-    color: var(--faint);
-  }
-
-  .rail-nav a.is-active .nav-num {
-    color: var(--stamp);
-  }
-
-  .rail-back {
-    background: var(--tint);
-    margin: 0 -20px;
-    padding: 0 20px;
-  }
-
-  .rail-bottom {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .rail-map-link {
-    display: block;
-    padding: 10px;
-    border: 1px solid var(--rule);
-    transition: border-color 140ms ease;
-  }
-
-  .rail-map-link:hover {
-    border-color: var(--ink);
-  }
-
-  .rail-rwanda {
-    width: 100%;
-    height: auto;
-    fill: var(--tint);
-    stroke: var(--rule-strong);
-    stroke-width: 2.2;
-    stroke-linejoin: round;
-  }
-
-  .pin-halo {
-    fill: var(--stamp-soft);
-    stroke: none;
-  }
-
-  .pin-dot {
-    fill: var(--stamp);
-    stroke: none;
-  }
-
-  .rail-coords {
-    display: block;
-    margin-top: 8px;
-    font-size: 0.6rem;
-    color: var(--faint);
-    text-align: center;
-  }
-
-  .rail-controls {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    border: 1px solid var(--rule);
-  }
-
-  .rail-ctrl {
-    height: 34px;
-    padding: 0 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    font-size: 0.68rem;
-    color: var(--muted);
-    transition: background-color 120ms ease, color 120ms ease;
-  }
-
-  .rail-ctrl + .rail-ctrl {
-    border-left: 1px solid var(--rule);
-  }
-
-  .rail-ctrl:hover {
-    background: var(--hover);
-    color: var(--ink);
-  }
-
-  .swatch {
-    width: 9px;
-    height: 9px;
-    border: 1px solid var(--rule-strong);
-    background: var(--ink);
-  }
-
-  /* Pure-CSS theme button labels */
-  .lbl-to-light { display: none; }
-  .lbl-to-dark { display: inline; }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .lbl-to-light { display: inline; }
-    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .lbl-to-dark { display: none; }
-  }
-  :root:has(> head > meta[name="color-scheme"][content="dark"]) .lbl-to-light { display: inline; }
-  :root:has(> head > meta[name="color-scheme"][content="dark"]) .lbl-to-dark { display: none; }
-
-  /* Mobile flat bar */
-  .mobile-bar {
-    display: none;
-  }
-
-  /* Right open canvas */
-  .canvas-col {
-    min-width: 0;
-    padding: 0 clamp(24px, 5vw, 72px);
-    display: flex;
-    flex-direction: column;
-  }
-
-  main {
-    width: min(100%, 1040px);
-    min-width: 0;
-    flex: 1;
-  }
-
-  .folio-footer {
-    width: min(100%, 1040px);
-    margin-top: 96px;
-    padding: 20px 0 36px;
-    border-top: 1px solid var(--rule);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px 20px;
-    font-size: 0.72rem;
-    color: var(--muted);
-  }
-
-  .footer-links {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  /* Fullscreen loupe */
-  dialog#plate-loupe {
-    margin: auto;
-    width: min(calc(100% - 24px), 1240px);
-    max-height: calc(100svh - 24px);
-    background: var(--plate);
-    color: var(--ink);
-    border: 1px solid var(--ink);
-    padding: 0;
-    overflow: hidden;
-  }
-
-  dialog#plate-loupe::backdrop {
-    background: rgba(8, 9, 11, 0.84);
-  }
-
-  .loupe-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--rule-strong);
-    font-size: 0.72rem;
-    color: var(--muted);
-  }
-
-  #loupe-close {
-    color: var(--ink);
-    font-weight: 500;
-    padding: 3px 6px;
-    border: 1px solid var(--rule-strong);
-  }
-
-  #loupe-close:hover {
-    border-color: var(--stamp);
-    color: var(--stamp);
-  }
-
-  .loupe-body {
-    max-height: calc(100svh - 76px);
-    overflow: auto;
-    padding: 12px;
-    background: var(--tint);
-  }
-
-  #loupe-img {
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--rule);
-    background: #fff;
-  }
-
-  @media (max-width: 1023px) {
-    .folio-shell {
-      grid-template-columns: 1fr;
+  @media (max-width: 900px) {
+    .shell { display: block; }
+    header {
+      position: static;
+      height: auto;
+      padding: 1.25rem 0;
+      flex-flow: row wrap;
+      align-items: baseline;
+      gap: 0.25rem 1.1rem;
     }
-    .rail {
-      display: none;
-    }
-    .scroll-rule {
-      inset: 0 0 auto 0;
-      width: 100%;
-      height: 2px;
-      transform-origin: 0 50%;
-      transform: scaleX(0);
-    }
-    .mobile-bar {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      height: 50px;
-      padding: 0 16px;
-      background: var(--ground);
-      border-bottom: 1px solid var(--rule);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .m-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      min-width: 0;
-      white-space: nowrap;
-    }
-    .m-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .m-btn {
-      height: 30px;
-      padding: 0 10px;
-      border: 1px solid var(--rule-strong);
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .canvas-col {
-      padding: 0 18px;
-    }
-  }
-
-  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: scroll()) {
-      @keyframes top-progress {
-        from { transform: scaleX(0); }
-        to { transform: scaleX(1); }
-      }
-      .scroll-rule {
-        animation: top-progress auto linear;
-        animation-timeline: scroll(root block);
-      }
-    }
+    .name { flex-basis: 100%; }
+    nav { margin: 0; }
+    nav > ul { display: flex; gap: 1.1rem; }
+    nav a { display: inline-block; padding: 0.35rem 0; }
+    .studies { display: none; }
+    .theme { margin: 0 0 0 auto; padding: 0.35rem 0; }
+    main { padding: 1.5rem 0 4rem; }
   }
 </style>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>(".theme")!;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : system.matches);
+  const label = () => (button.textContent = isDark() ? "Light mode" : "Dark mode");
+
+  button.addEventListener("click", () => {
+    const next = isDark() ? "light" : "dark";
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+    label();
+  });
+  system.addEventListener("change", label);
+  label();
+  button.hidden = false;
+</script>
