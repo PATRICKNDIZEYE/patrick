@@ -51,7 +51,7 @@ export const work = [
 export const code = [
   {
     name: "rwanda-geo-map",
-    line: "Rwanda's administrative boundaries down to village level as GeoJSON, with a React map component.",
+    line: "Rwanda's administrative boundaries down to every village, ready to drop into a map.",
     href: "https://github.com/PATRICKNDIZEYE/rwanda-geo-map",
   },
   {
