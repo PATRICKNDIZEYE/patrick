@@ -1,13 +1,14 @@
 # Patrick Ndizeye
 
-> Software engineer in Kigali, Rwanda. He builds systems that keep records people have to trust. Founder of ImpactMEL, maker of Compact, and engineer on Rwanda's civil registration digitization at AzulTech.
+> Software engineer who takes things from first idea to daily use: product, systems and machine learning. Founder of ImpactMEL, maker of Compact, and machine learning engineer at AzulTech. Lives in Kigali.
 
 ## Work
 
-- [ImpactMEL](https://patrickndizeye.github.io/patrick/work/impactmel/): monitoring and evaluation software for NGOs and public programmes. In use in Zanzibar and Ghana. Site: https://www.impactmel.com
+- [ImpactMEL](https://patrickndizeye.github.io/patrick/work/impactmel/): monitoring and evaluation software for NGOs and public programmes. Site: https://www.impactmel.com
 - [Compact](https://patrickndizeye.github.io/patrick/work/compact/): an email app for the Mac that keeps each business in its own workspace. Not launched yet. Site: https://runcompact.com
-- [Civil registration](https://patrickndizeye.github.io/patrick/work/civil-registration/): turning handwritten birth, marriage and death registers into structured records.
-- [rwanda-geo-map](https://github.com/PATRICKNDIZEYE/rwanda-geo-map): open data for Rwanda's 14,815 village boundaries.
+- [Handwritten records](https://patrickndizeye.github.io/patrick/work/civil-registration/): turning handwritten birth, marriage and death registers into structured records.
+- [rwanda-geo-map](https://github.com/PATRICKNDIZEYE/rwanda-geo-map): open administrative boundary data.
+- [Radar](https://github.com/PATRICKNDIZEYE/radar-codex): a Mac menu bar app that keeps ten items worth reading from trusted feeds.
 
 ## Contact
 
