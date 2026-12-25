@@ -1,0 +1,333 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const items = [
+  { group: "Work", label: "ImpactMEL", meta: "Case study", href: `${base}/work/impactmel/` },
+  { group: "Work", label: "Compact", meta: "Case study", href: `${base}/work/compact/` },
+  { group: "Work", label: "Civil registration digitization", meta: "Case study", href: `${base}/work/civil-registration/` },
+  { group: "Jump", label: "Selected work", meta: "Home", href: `${base}/#work` },
+  { group: "Jump", label: "Principles", meta: "Home", href: `${base}/#principles` },
+  { group: "Jump", label: "Public systems", meta: "Home", href: `${base}/#systems` },
+  { group: "Jump", label: "Open source", meta: "Home", href: `${base}/#code` },
+  { group: "Jump", label: "Experience & record", meta: "Home", href: `${base}/#record` },
+  { group: "Jump", label: "Contact", meta: "Home", href: `${base}/#contact` },
+  { group: "External", label: "impactmel.com", meta: "Live product", href: "https://www.impactmel.com", external: true },
+  { group: "External", label: "runcompact.com", meta: "Pre-launch", href: "https://runcompact.com", external: true },
+  { group: "External", label: "docs.impactmel.com", meta: "Documentation", href: "https://docs.impactmel.com", external: true },
+  { group: "External", label: "GitHub", meta: "PATRICKNDIZEYE", href: "https://github.com/PATRICKNDIZEYE", external: true },
+  { group: "External", label: "LinkedIn", meta: "in/ndizeye", href: "https://www.linkedin.com/in/ndizeye", external: true },
+  { group: "External", label: "X", meta: "@pndize", href: "https://x.com/pndize", external: true },
+];
+---
+
+<dialog id="cmd-palette" closedby="any" aria-label="Quick navigation">
+  <div class="cmd-head">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+    <input
+      id="cmd-input"
+      type="search"
+      placeholder="Jump to a case study, section or action..."
+      autocomplete="off"
+      spellcheck="false"
+      autofocus
+    />
+    <kbd class="kbd">esc</kbd>
+  </div>
+
+  <div class="cmd-body" id="cmd-list" role="listbox" aria-label="Commands">
+    <button
+      type="button"
+      class="cmd-item"
+      data-action="copy-email"
+      data-search="copy email ndizeye@impactmel.com contact"
+      role="option"
+    >
+      <span class="cmd-group mono">Action</span>
+      <span class="cmd-label">Copy email address</span>
+      <span class="cmd-meta mono">ndizeye@impactmel.com</span>
+    </button>
+    <button
+      type="button"
+      class="cmd-item"
+      data-action="toggle-theme"
+      data-search="toggle theme dark light mode appearance"
+      role="option"
+    >
+      <span class="cmd-group mono">Action</span>
+      <span class="cmd-label">Switch light or dark theme</span>
+      <span class="cmd-meta mono">Theme</span>
+    </button>
+    {
+      items.map((item) => (
+        <a
+          class="cmd-item"
+          href={item.href}
+          data-search={`${item.group} ${item.label} ${item.meta}`.toLowerCase()}
+          role="option"
+          {...(item.external ? { target: "_blank", rel: "noopener" } : {})}
+        >
+          <span class="cmd-group mono">{item.group}</span>
+          <span class="cmd-label">{item.label}</span>
+          <span class="cmd-meta mono">
+            {item.meta}
+            {item.external ? " ↗" : ""}
+          </span>
+        </a>
+      ))
+    }
+    <p class="cmd-empty muted mono" id="cmd-empty" hidden>No matching pages or actions.</p>
+  </div>
+
+  <div class="cmd-foot mono">
+    <span><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> navigate</span>
+    <span><kbd class="kbd">↵</kbd> open</span>
+    <span id="cmd-status" aria-live="polite"></span>
+  </div>
+</dialog>
+
+<style>
+  dialog#cmd-palette {
+    margin: min(14vh, 120px) auto auto;
+    width: min(calc(100% - 32px), 560px);
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--rule-strong);
+    border-radius: 14px;
+    box-shadow: var(--shadow-float);
+    padding: 0;
+    overflow: hidden;
+  }
+
+  dialog#cmd-palette::backdrop {
+    background: light-dark(rgba(17, 18, 20, 0.28), rgba(0, 0, 0, 0.56));
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    dialog#cmd-palette[open] {
+      animation: cmd-in 160ms var(--ease);
+    }
+
+    @keyframes cmd-in {
+      from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.985);
+      }
+    }
+  }
+
+  .cmd-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--muted);
+  }
+
+  .cmd-head input {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    outline: none;
+  }
+
+  .cmd-head input::placeholder {
+    color: var(--faint);
+  }
+
+  .cmd-head input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .cmd-body {
+    max-height: min(56vh, 380px);
+    overflow-y: auto;
+    padding: 6px;
+  }
+
+  .cmd-item {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 0.9375rem;
+    color: var(--ink);
+    transition: background-color 110ms ease;
+  }
+
+  .cmd-item[hidden] {
+    display: none;
+  }
+
+  .cmd-item:hover,
+  .cmd-item[data-active="true"] {
+    background: var(--wash);
+  }
+
+  .cmd-group {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--faint);
+  }
+
+  .cmd-label {
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cmd-meta {
+    font-size: 0.75rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .cmd-empty {
+    padding: 28px 12px;
+    text-align: center;
+    font-size: 0.8125rem;
+  }
+
+  .cmd-foot {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--rule);
+    background: var(--canvas);
+    color: var(--muted);
+    font-size: 0.6875rem;
+  }
+
+  #cmd-status {
+    margin-left: auto;
+    color: var(--signal);
+  }
+
+  @media (max-width: 520px) {
+    .cmd-item {
+      grid-template-columns: 1fr auto;
+    }
+    .cmd-group {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const dialog = document.getElementById("cmd-palette") as HTMLDialogElement | null;
+  const input = document.getElementById("cmd-input") as HTMLInputElement | null;
+  const status = document.getElementById("cmd-status");
+  const empty = document.getElementById("cmd-empty");
+  const items = Array.from(document.querySelectorAll<HTMLElement>("#cmd-list .cmd-item"));
+
+  let activeIndex = 0;
+
+  function visibleItems() {
+    return items.filter((el) => !el.hidden);
+  }
+
+  function setActive(index: number) {
+    const list = visibleItems();
+    list.forEach((el) => el.removeAttribute("data-active"));
+    if (!list.length) return;
+    activeIndex = (index + list.length) % list.length;
+    list[activeIndex].setAttribute("data-active", "true");
+    list[activeIndex].scrollIntoView({ block: "nearest" });
+  }
+
+  function filterItems() {
+    const q = (input?.value || "").trim().toLowerCase();
+    let count = 0;
+    for (const el of items) {
+      const match = !q || (el.dataset.search || "").includes(q);
+      el.hidden = !match;
+      if (match) count++;
+    }
+    if (empty) empty.hidden = count > 0;
+    setActive(0);
+  }
+
+  function openPalette() {
+    if (!dialog || dialog.open) return;
+    if (input) input.value = "";
+    if (status) status.textContent = "";
+    filterItems();
+    dialog.showModal();
+    input?.focus();
+  }
+
+  // Click triggers
+  document.querySelectorAll("[data-open-cmd]").forEach((btn) => {
+    btn.addEventListener("click", openPalette);
+  });
+
+  // Global Cmd/Ctrl+K
+  window.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (dialog?.open) dialog.close();
+      else openPalette();
+    }
+  });
+
+  // Fallback light dismiss when closedBy is not supported
+  if (dialog && !("closedBy" in HTMLDialogElement.prototype)) {
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+
+  input?.addEventListener("input", filterItems);
+
+  input?.addEventListener("keydown", (e) => {
+    const list = visibleItems();
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActive(activeIndex + 1);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActive(activeIndex - 1);
+    } else if (e.key === "Enter" && list[activeIndex]) {
+      e.preventDefault();
+      list[activeIndex].click();
+    }
+  });
+
+  items.forEach((el) => {
+    el.addEventListener("mouseenter", () => {
+      const idx = visibleItems().indexOf(el);
+      if (idx >= 0) setActive(idx);
+    });
+
+    el.addEventListener("click", async () => {
+      const action = el.dataset.action;
+      if (action === "copy-email") {
+        try {
+          await navigator.clipboard.writeText("ndizeye@impactmel.com");
+          if (status) status.textContent = "Copied email";
+        } catch {
+          if (status) status.textContent = "ndizeye@impactmel.com";
+        }
+        setTimeout(() => dialog?.close(), 520);
+      } else if (action === "toggle-theme") {
+        (window as unknown as { __toggleTheme?: () => void }).__toggleTheme?.();
+        dialog?.close();
+      } else {
+        dialog?.close();
+      }
+    });
+  });
+</script>
