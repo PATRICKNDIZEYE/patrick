@@ -1,0 +1,33 @@
+---
+// The facts block at the top of a case study.
+interface Props {
+  items: [string, string][];
+}
+const { items } = Astro.props;
+---
+
+<dl class="meta">
+  {
+    items.map(([k, v]) => (
+      <div>
+        <dt class="mono">{k}</dt>
+        <dd>{v}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .meta { margin: 32px 0 48px; border-top: 1px solid var(--line); }
+  .meta div {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 24px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .meta dt { color: var(--muted); padding-top: 3px; }
+  @media (max-width: 560px) {
+    .meta div { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>

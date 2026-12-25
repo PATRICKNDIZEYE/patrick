@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import Meta from "../../components/Meta.astro";
+---
+
+<Base title="Civil registration digitization · Patrick Ndizeye" description="Machine learning that turns handwritten civil registration records into structured national data.">
+  <h1>Civil registration digitization</h1>
+  <p class="muted">Turning handwritten civil registration records into structured national data.</p>
+
+  <Meta
+    items={[
+      ["Role", "ML and Software Engineer, AzulTech"],
+      ["Since", "2026"],
+      ["Work", "Document AI, model fine-tuning, data pipelines"],
+    ]}
+  />
+
+  <section class="first">
+    <h2>The problem</h2>
+    <p>
+      Many of Rwanda's birth, marriage and death records were written by hand in paper registers. To be useful to national systems, each page has to become a clean, structured record that can be
+      checked against the rest.
+    </p>
+  </section>
+
+  <section>
+    <h2>What I work on</h2>
+    <ul class="list">
+      <li>Fine-tuning document AI models that read handwritten register pages.</li>
+      <li>Validation that catches impossible values, such as dates that cannot be right.</li>
+      <li>Finding duplicate pages and records before they reach national systems.</li>
+      <li>Following records that fail or stall between systems, and fixing the cause.</li>
+      <li>Moving processing to new servers without stopping the work.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What I learned</h2>
+    <p>
+      At this scale the model is only part of the job. Most of the work is in checking, reconciling and
+      tracing records, so that a mistake on one page can be found and corrected later.
+    </p>
+  </section>
+
+  <p class="note muted">
+    This is government data, so there are no screenshots or figures here. I'm happy to talk through the
+    work in more detail.
+  </p>
+</Base>
+
+<style>
+  section.first { margin-top: 64px; }
+  .list li { padding-left: 20px; position: relative; }
+  .list li + li { margin-top: 8px; }
+  .list li::before { content: "→"; position: absolute; left: 0; color: var(--muted); }
+  .note { margin-top: 64px; font-size: 0.9375rem; }
+</style>

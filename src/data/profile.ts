@@ -19,12 +19,14 @@ export const work = [
     role: "Founder",
     when: "2025",
     line: "Monitoring and evaluation software. Field data, approvals and donor reports in one place.",
+    href: "/work/impactmel",
   },
   {
     name: "Civil registration digitization",
     role: "AzulTech",
     when: "2026",
     line: "Turning handwritten civil registration records into structured national data.",
+    href: "/work/civil-registration",
   },
   {
     name: "MINUBUMWE NGO platform",
