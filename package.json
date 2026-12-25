@@ -6,12 +6,11 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check": "astro build && node scripts/check.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/newsreader": "^5.3.1",
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
-    "@fontsource/ibm-plex-mono": "^5.3.2",
     "astro": "^7.5.3"
   }
 }
