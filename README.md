@@ -14,7 +14,7 @@ Pushing to `main` deploys to GitHub Pages. Pull requests run the same checks wit
 | To change | Edit |
 | --- | --- |
 | Jobs, education, awards, links | `src/data/profile.ts` |
-| Home page | `src/pages/index.astro` |
+| Home page slides | `src/pages/index.astro` (add a slide to the `slides` list too, so it gets a mark) |
 | Case studies | `src/pages/work/` |
 | Colours, type and spacing | `src/styles/global.css` |
 | The two backgrounds | `scripts/backgrounds.mjs`, then run it |
