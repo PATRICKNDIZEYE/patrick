@@ -1,0 +1,81 @@
+---
+// Marks where you are in the feed. Plain links, so it works without JavaScript.
+interface Props {
+  slides: { id: string; label: string }[];
+}
+
+const { slides } = Astro.props;
+---
+
+<nav class="rail" aria-label="Slides">
+  <ol>
+    {slides.map(({ id, label }, i) => (
+      <li><a href={`#${id}`} aria-label={label} title={label} aria-current={i === 0 ? "true" : undefined}></a></li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .rail {
+    position: fixed;
+    z-index: 4;
+    right: clamp(0.25rem, 1.5vw, 1.5rem);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  a {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+  }
+  a::before {
+    content: "";
+    width: 5px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--soft);
+    box-shadow: 0 0 0 2px var(--ground);
+    transition: height 180ms ease, background-color 180ms ease;
+  }
+  a:hover::before { background: var(--ink); }
+  a[aria-current]::before { height: 24px; background: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    a::before { transition: none; }
+  }
+</style>
+
+<script>
+  const slides = [...document.querySelectorAll<HTMLElement>("[data-slide]")];
+  const marks = [...document.querySelectorAll<HTMLAnchorElement>(".rail a")];
+  let current = 0;
+
+  const seen = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      current = slides.indexOf(entry.target as HTMLElement);
+      marks.forEach((mark, i) => {
+        if (i === current) mark.setAttribute("aria-current", "true");
+        else mark.removeAttribute("aria-current");
+      });
+    }
+  }, { rootMargin: "-50% 0px -50% 0px" });
+  slides.forEach((slide) => seen.observe(slide));
+
+  // One key press moves one slide. A slide taller than the screen scrolls
+  // normally until its end is in view.
+  addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
+    const down = event.key === "ArrowDown" || event.key === "j";
+    const up = event.key === "ArrowUp" || event.key === "k";
+    if (!down && !up) return;
+    const box = slides[current].getBoundingClientRect();
+    if (down && box.bottom > innerHeight + 2) return;
+    if (up && box.top < -2) return;
+    const next = slides[current + (down ? 1 : -1)];
+    if (!next) return;
+    event.preventDefault();
+    next.scrollIntoView();
+  });
+</script>
