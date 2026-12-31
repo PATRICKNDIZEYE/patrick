@@ -1,0 +1,52 @@
+---
+// A number inside an equation that can be changed: drag it sideways, step it
+// with the buttons, or use the arrow keys.
+import type { Dial } from "../objects/shapes";
+
+interface Props {
+  dial: Dial;
+  name: string;
+}
+
+const { dial, name } = Astro.props;
+---
+
+<span class="dial" inert>
+  <button type="button" data-step="-1" aria-label={`Lower ${name}`} tabindex="-1">&#8249;</button>
+  <span
+    class="number"
+    role="slider"
+    tabindex="0"
+    aria-label={name}
+    aria-valuemin={dial.min}
+    aria-valuemax={dial.max}
+    aria-valuenow={dial.start}>{dial.write(dial.start)}</span>
+  <button type="button" data-step="1" aria-label={`Raise ${name}`} tabindex="-1">&#8250;</button>
+</span>
+
+<style>
+  .dial { display: inline-flex; align-items: center; white-space: nowrap; }
+  .number {
+    min-width: 2.2ch;
+    padding: 0.1rem 0.35rem;
+    text-align: center;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    border-bottom: 2px dotted currentColor;
+    cursor: ew-resize;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  button {
+    width: 2rem;
+    height: 2.5rem;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--soft);
+  }
+  button:hover { color: var(--ink); }
+  /* Before the object is live the number is simply part of the equation. */
+  .dial[inert] button { display: none; }
+  .dial[inert] .number { border: 0; padding: 0; }
+</style>
