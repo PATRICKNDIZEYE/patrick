@@ -1,0 +1,32 @@
+---
+// One full-screen stop in the home page feed.
+interface Props {
+  id: string;
+  label: string;
+  class?: string;
+}
+
+const { id, label, class: className } = Astro.props;
+---
+
+<section id={id} class:list={["slide", className]} aria-label={label} data-slide tabindex="-1">
+  <slot />
+</section>
+
+<style>
+  .slide {
+    position: relative;
+    min-height: 100svh;
+    padding: 2.5rem 3.5rem 2.5rem 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    outline: none;
+  }
+
+  @media (max-width: 900px) {
+    .slide { padding: 4.5rem 3rem 2rem 0; }
+  }
+</style>

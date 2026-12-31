@@ -57,6 +57,18 @@ for (const [page, source] of html) {
   if (statSync(file).size > 300_000) problems.push(`${page}: preview picture is over 300 KB`);
 }
 if (shared.size < 4) problems.push("Pages are sharing the same preview picture");
+
+// The home page feed: every slide has a mark, in the same order.
+const home = html.get("index.html") ?? "";
+const slideIds = [...home.matchAll(/<section\b[^>]*>/g)]
+  .filter(([tag]) => tag.includes("data-slide"))
+  .map(([tag]) => tag.match(/\sid="([^"]+)"/)?.[1]);
+const rail = home.match(/<nav class="rail"[\s\S]*?<\/nav>/)?.[0] ?? "";
+const markIds = [...rail.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+if (!slideIds.length || slideIds.join() !== markIds.join()) {
+  problems.push(`index.html: slides (${slideIds}) and marks (${markIds}) do not match`);
+}
+
 const notFound = html.get("404.html") ?? "";
 if (!/<meta name="robots" content="noindex"/.test(notFound)) problems.push("404.html: missing noindex");
 if (/<link rel="canonical"/.test(notFound)) problems.push("404.html: should not have a canonical link");
