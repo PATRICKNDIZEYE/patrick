@@ -17,10 +17,10 @@ Pushing to `main` deploys to GitHub Pages. Pull requests run the same checks wit
 | Home page | `src/pages/index.astro` |
 | Case studies | `src/pages/work/` |
 | Colours, type and spacing | `src/styles/global.css` |
-| Artwork | `scripts/art/scenes.glsl`, then `node scripts/art/render.mjs` (add `--draft` for a quick look) |
+| The 3D objects | The maths is in `src/objects/shapes.ts`, the drawing in `src/objects/viewer.ts` |
 
 ## Sources
 
-- The artwork is original. `scripts/art` describes each still life in code and path traces it in headless Chrome.
+- The 3D objects are drawn live from their equations. The stills in `public/objects` show while they load, or if a browser has no WebGL 2.
 - ImpactMEL screenshots are from the [public documentation](https://docs.impactmel.com) and show a demo workspace with invented data.
 - The Compact preview is from [runcompact.com](https://runcompact.com).

@@ -1,6 +1,6 @@
 ---
 import Study from "../../layouts/Study.astro";
-import art from "../../assets/art-compact.webp";
+import MathObject from "../../components/MathObject.astro";
 import Figure from "../../components/Figure.astro";
 import { links } from "../../data/profile";
 import compact from "../../assets/compact.webp";
@@ -8,8 +8,6 @@ import compact from "../../assets/compact.webp";
 
 <Study
   slug="compact"
-  art={art}
-  artAlt="An open box with four rooms. Each holds its own objects: spheres, cubes, cones and rings."
   heading="Compact"
   description="An email app for the Mac that keeps each business in its own workspace. Built by Patrick Ndizeye."
   facts={[
@@ -22,6 +20,14 @@ import compact from "../../assets/compact.webp";
     Email for people who run several businesses. Each one gets its own workspace, and the mail stays on your
     own computer.
   </p>
+
+  <MathObject
+    shape="gyroid" wide slot="object"
+    alt="A ball cut from one continuous curving wall, pale on one side and black on the other."
+    slider={{ label: "Give one side more room", min: -0.9, max: 0.9, step: 0.01, value: 0 }}
+  >
+    sin x cos y + sin y cos z + sin z cos x = 0. A gyroid: one wall, two spaces, and no way through from one to the other.
+  </MathObject>
 
   <h2>The wrong From address</h2>
   <p>
