@@ -27,12 +27,12 @@ export interface Entry {
 }
 
 export const otherWork: Entry[] = [
-  { when: "2024 to 2025", title: "MINUBUMWE NGO platform", detail: "Registration and reporting for NGOs. I was tech lead, at D-TEC." },
-  { when: "2024 to 2025", title: "National Land Authority disputes system", detail: "Recording land disputes and following them through. Built at D-TEC." },
-  { when: "2024 to 2025", title: "Ministry of Sports system", detail: "An internal operations system. Built at D-TEC." },
-  { when: "2023", title: "ROHC", detail: "A telemedicine project I built alone. First runner-up at the MTN Inter-TVET Competition." },
-  { when: "Open source", title: "Radar", detail: "A Mac menu bar app that reads trusted feeds and keeps only ten items worth your time.", href: links.radar },
-  { when: "Open source", title: "rwanda-geo-map", detail: "Administrative boundary data and address pickers, ready to drop into an app.", href: links.rwandaGeoMap },
+  { when: "2024 to 2025", title: "MINUBUMWE NGO platform", detail: "Registration and reporting. Tech lead, D-TEC" },
+  { when: "2024 to 2025", title: "National Land Authority disputes system", detail: "Records and tracks land disputes. D-TEC" },
+  { when: "2024 to 2025", title: "Ministry of Sports system", detail: "Internal operations. D-TEC" },
+  { when: "2023", title: "ROHC", detail: "Telemedicine, built alone" },
+  { when: "Open source", title: "Radar", detail: "Ten items worth reading, in the Mac menu bar", href: links.radar },
+  { when: "Open source", title: "rwanda-geo-map", detail: "Boundary data and address pickers for apps", href: links.rwandaGeoMap },
 ];
 
 export const experience: Entry[] = [
