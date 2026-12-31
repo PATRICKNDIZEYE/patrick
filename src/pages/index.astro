@@ -1,13 +1,16 @@
 ---
+import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
-import Entries from "../components/Entries.astro";
-import Figure from "../components/Figure.astro";
+import ReelStrip from "../components/ReelStrip.astro";
 import { awards, education, experience, links, otherWork } from "../data/profile";
-import review from "../assets/impactmel-review.webp";
 import reviewSmall from "../assets/impactmel-review-small.webp";
-import compact from "../assets/compact.webp";
+import compactSmall from "../assets/compact-small.webp";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const workDrawing = `url("${base}/backgrounds/work.svg")`;
+
+const workLabels = ["ImpactMEL", "Compact", "Handwritten records"];
+const partitionLabels = ["Other work", "Background", "Contact"];
 ---
 
 <Base background="home">
@@ -15,82 +18,388 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     <div class="who">
       <h1>I'm Patrick, a software engineer. I take things from first idea to daily use.</h1>
       <p>
-        I founded <a href={`${base}/work/impactmel/`}>ImpactMEL</a>, I'm building{" "}
-        <a href={`${base}/work/compact/`}>Compact</a>, and at AzulTech I work on{" "}
-        <a href={`${base}/work/civil-registration/`}>machine learning that reads handwriting</a>.
+        Founder of <a href={`${base}/work/impactmel/`}>ImpactMEL</a>, building{" "}
+        <a href={`${base}/work/compact/`}>Compact</a>, and working on{" "}
+        <a href={`${base}/work/civil-registration/`}>handwriting ML</a> at AzulTech.
       </p>
       <p><a href={`mailto:${links.email}`}>{links.email}</a></p>
     </div>
   </section>
 
-  <section id="work">
-    <h2 class="sr-only">Work</h2>
+  <section id="work" aria-labelledby="work-heading">
+    <h2 id="work-heading" class="sr-only">Work</h2>
+    <ReelStrip label="Selected work" items={workLabels} class="work-reels">
+      <a
+        class="reel-card"
+        href={`${base}/work/impactmel/`}
+        role="group"
+        aria-roledescription="slide"
+        aria-label="1 of 3: ImpactMEL"
+      >
+        <div class="frame frame-light">
+          <Image
+            src={reviewSmall}
+            alt="Approval screen for 1,234 children screened, showing one of two approvals and checks."
+            widths={[400, 640, 762]}
+            sizes="(max-width: 900px) 84vw, 340px"
+            quality={86}
+            loading="eager"
+          />
+        </div>
+        <div class="card-body">
+          <h3>ImpactMEL</h3>
+          <p class="soft small">Reporting software for NGOs. Every number traces to its source and approver.</p>
+        </div>
+        <div class="card-foot small soft">
+          <span>Founder, 2025</span>
+          <span class="go">Read <svg class="arrow" viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+        </div>
+      </a>
 
-    <article>
-      <div class="text">
-        <h3><a href={`${base}/work/impactmel/`}>ImpactMEL</a></h3>
-        <p>Reporting software for NGOs. Every number leads back to who recorded it and who approved it.</p>
-      </div>
-      <Figure src={review} small={reviewSmall} alt="A figure of 1,234 children screened, waiting for its second approval. A panel of checks says it is 47% lower than recent periods.">Demo data.</Figure>
-    </article>
+      <a
+        class="reel-card"
+        href={`${base}/work/compact/`}
+        role="group"
+        aria-roledescription="slide"
+        aria-label="2 of 3: Compact"
+      >
+        <div class="frame frame-compact">
+          <Image
+            src={compactSmall}
+            alt="Preview of the Compact inbox, with a separate workspace for each business in the sidebar."
+            widths={[400, 640, 980]}
+            sizes="(max-width: 900px) 84vw, 340px"
+            quality={88}
+            loading="eager"
+          />
+        </div>
+        <div class="card-body">
+          <h3>Compact</h3>
+          <p class="soft small">Email for the Mac with a separate workspace for each business. Waitlist open.</p>
+        </div>
+        <div class="card-foot small soft">
+          <span>Before launch</span>
+          <span class="go">Read <svg class="arrow" viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+        </div>
+      </a>
 
-    <article>
-      <div class="text">
-        <h3><a href={`${base}/work/compact/`}>Compact</a></h3>
-        <p>Email for the Mac that gives each business its own workspace. The waitlist is open.</p>
-      </div>
-      <Figure src={compact} alt="Preview of the Compact inbox, with a separate workspace for each business in the sidebar." />
-    </article>
-
-    <article>
-      <div class="text">
-        <h3><a href={`${base}/work/civil-registration/`}>Handwritten records</a></h3>
-        <p>Machine learning that turns old paper registers into records people can use.</p>
-      </div>
-    </article>
-
-    <article>
-      <h3 class="other">Other work</h3>
-      <Entries items={otherWork} />
-    </article>
+      <a
+        class="reel-card"
+        href={`${base}/work/civil-registration/`}
+        role="group"
+        aria-roledescription="slide"
+        aria-label="3 of 3: Handwritten records"
+      >
+        <div class="frame frame-plate" aria-hidden="true">
+          <div class="plate-art" style={`mask-image:${workDrawing};-webkit-mask-image:${workDrawing}`}></div>
+          <span class="plate-note small soft">No screenshots. Government data.</span>
+        </div>
+        <div class="card-body">
+          <h3>Handwritten records</h3>
+          <p class="soft small">Machine learning that turns old paper registers into records people can use.</p>
+        </div>
+        <div class="card-foot small soft">
+          <span>AzulTech, 2026</span>
+          <span class="go">Read <svg class="arrow" viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+        </div>
+      </a>
+    </ReelStrip>
   </section>
 
-  <section id="background">
-    <h2>Background</h2>
-    <Entries items={experience} />
-    <h3>Education</h3>
-    <Entries items={education} />
-    <h3>Awards</h3>
-    <Entries items={awards} />
-  </section>
+  <section id="more" aria-label="Other work, background and contact">
+    <ReelStrip label="More" items={partitionLabels} class="partitions">
+      <div
+        id="other"
+        class="partition"
+        role="group"
+        aria-roledescription="slide"
+        aria-label="1 of 3: Other work"
+      >
+        <h2>Other work</h2>
+        <ul class="compact-list">
+          {otherWork.map(({ when, title, detail, href }) => (
+            <li>
+              <h3>{href ? <a href={href}>{title}</a> : title}</h3>
+              <p class="soft small">{when ? `${when}. ` : ""}{detail}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>
-      Kigali. <a href={`mailto:${links.email}`}>{links.email}</a>. I'm also on{" "}
-      <a href={links.linkedin}>LinkedIn</a>, <a href={links.github}>GitHub</a> and <a href={links.x}>X</a>.
-    </p>
+      <div
+        id="background"
+        class="partition"
+        role="group"
+        aria-roledescription="slide"
+        aria-label="2 of 3: Background"
+      >
+        <h2>Background</h2>
+        <div class="group">
+          <h3 class="subhead soft">Experience</h3>
+          <ul class="compact-list">
+            {experience.map(({ when, title, detail }) => (
+              <li>
+                <span class="item-title">{title}</span>
+                <p class="soft small">{when ? `${when}. ` : ""}{detail}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="group">
+          <h3 class="subhead soft">Education</h3>
+          <ul class="compact-list">
+            {education.map(({ when, title, detail }) => (
+              <li>
+                <span class="item-title">{title}</span>
+                <p class="soft small">{when ? `${when}. ` : ""}{detail}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="group">
+          <h3 class="subhead soft">Awards</h3>
+          <ul class="compact-list">
+            {awards.map(({ when, title, detail }) => (
+              <li>
+                <span class="item-title">{title}</span>
+                {(when || detail) && <p class="soft small">{[when, detail].filter(Boolean).join(". ")}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div
+        id="contact"
+        class="partition partition-contact"
+        role="group"
+        aria-roledescription="slide"
+        aria-label="3 of 3: Contact"
+      >
+        <h2>Contact</h2>
+        <p class="contact-lead">
+          Based in Kigali. Write anytime or find me below.
+        </p>
+        <ul class="contact-links">
+          <li><a href={`mailto:${links.email}`}><span>{links.email}</span><svg class="arrow soft" viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a></li>
+          <li><a href={links.linkedin}><span>LinkedIn</span><svg class="arrow soft" viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a></li>
+          <li><a href={links.github}><span>GitHub</span><svg class="arrow soft" viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a></li>
+          <li><a href={links.x}><span>X</span><svg class="arrow soft" viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a></li>
+        </ul>
+      </div>
+    </ReelStrip>
   </section>
 </Base>
 
 <style>
-  section + section { margin-top: var(--gap); }
-
-  .who { max-width: 31rem; }
-  @media (min-width: 900px) {
-    .who { min-height: min(30rem, 60svh); }
+  .intro {
+    margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
   }
-  .who p { margin-top: 1.25rem; }
+  .who {
+    max-width: 31rem;
+  }
+  .who p {
+    margin-top: 1rem;
+  }
 
-  article + article { margin-top: var(--gap); }
-  .text { max-width: var(--measure); }
-  .text h3, .other { font-size: var(--head); line-height: 1.25; letter-spacing: -0.015em; }
-  .text p { margin-top: 0.5rem; }
-  .text + :global(figure) { margin-top: 1.75rem; }
-  .other { margin-bottom: 1.75rem; }
+  #more {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
 
-  #background h2 { margin-bottom: 1.75rem; }
-  #background h3 { margin: 3rem 0 1.25rem; }
-  #background :global(ul h3) { margin: 0; }
-  #contact p { margin-top: 0.75rem; max-width: var(--measure); }
+  /* Work reel cards */
+  .work-reels :global(.reel-track) {
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .reel-card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: auto 1fr auto;
+    grid-template-rows: subgrid;
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--ground);
+    overflow: clip;
+    text-decoration: none;
+    transition: border-color 160ms ease;
+  }
+  .reel-card:hover,
+  .reel-card:focus-visible {
+    border-color: color-mix(in srgb, var(--ink) 45%, transparent);
+  }
+  .reel-card:focus-visible {
+    outline: 2px solid var(--mark);
+    outline-offset: 2px;
+  }
+
+  .frame {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: clip;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--ink) 3%, var(--ground));
+  }
+  .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 240ms ease;
+  }
+  .reel-card:hover .frame img {
+    transform: scale(1.02);
+  }
+  .frame-light {
+    background: #fafafa;
+  }
+  .frame-light img,
+  .frame-compact img {
+    object-position: top center;
+  }
+
+  .frame-plate {
+    background: color-mix(in srgb, var(--ink) 2.5%, var(--ground));
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem 1.125rem;
+  }
+  .plate-art {
+    position: absolute;
+    width: 145%;
+    aspect-ratio: 1;
+    top: -12%;
+    left: -14%;
+    background: var(--ink);
+    opacity: 0.28;
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+    transition: transform 300ms ease, opacity 240ms ease;
+  }
+  .reel-card:hover .plate-art {
+    transform: scale(1.03);
+    opacity: 0.38;
+  }
+  .plate-note {
+    position: relative;
+    font-size: 0.8125rem;
+  }
+
+  .card-body {
+    padding: 1.1rem 1.125rem 0.75rem;
+  }
+  .card-body h3 {
+    font-size: 1.125rem;
+    letter-spacing: -0.012em;
+  }
+  .card-body p {
+    margin-top: 0.35rem;
+  }
+
+  .card-foot {
+    padding: 0 1.125rem 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--ink);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .arrow {
+    display: block;
+    transition: transform 160ms ease;
+  }
+  .reel-card:hover .arrow,
+  .contact-links a:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  /* Second band: 3 equal partitions */
+  .partition {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--ground);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .partition h2 {
+    font-size: 1.125rem;
+    letter-spacing: -0.012em;
+    margin-bottom: 1rem;
+  }
+
+  .group + .group {
+    margin-top: 0.9rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+  .subhead {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .compact-list {
+    display: grid;
+    gap: 0.65rem;
+  }
+  .compact-list h3,
+  .item-title {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .compact-list p {
+    margin-top: 0.1rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  .contact-lead {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    max-width: 24ch;
+  }
+  .contact-links {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    display: grid;
+  }
+  .contact-links li + li {
+    border-top: 1px solid var(--line);
+  }
+  .contact-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 0;
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .contact-links a:hover span:first-child {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  @media (max-width: 900px) {
+    .reel-card {
+      grid-row: auto;
+      grid-template-rows: auto 1fr auto;
+    }
+    .frame {
+      aspect-ratio: 3 / 4;
+    }
+    .partition {
+      padding: 1.125rem;
+    }
+  }
 </style>
