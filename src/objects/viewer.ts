@@ -169,9 +169,10 @@ const KEY = (() => {
   return v.map((x) => x / l);
 })();
 
-export function view(canvas: HTMLCanvasElement, slider: HTMLInputElement, shape: Shape, show: (live: boolean) => void): boolean {
+/** Returns a function that changes the shape's number, or nothing if 3D is not available. */
+export function view(canvas: HTMLCanvasElement, shape: Shape, show: (live: boolean) => void): ((next: number) => void) | undefined {
   const gl = canvas.getContext("webgl2", { antialias: true, alpha: true, powerPreference: "high-performance" });
-  if (!gl) return false;
+  if (!gl) return;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const night = matchMedia("(prefers-color-scheme: dark)");
   const isDark = () => (document.documentElement.dataset.theme ?? (night.matches ? "dark" : "light")) === "dark";
@@ -185,7 +186,7 @@ export function view(canvas: HTMLCanvasElement, slider: HTMLInputElement, shape:
   let points = 0;
   let now = 0; // which of the two light buffers is current
 
-  let value = Number(slider.value);
+  let value = shape.dial.start;
   let stale = true;
   let looks = 0; // directions averaged so far
   let sequence = 0;
@@ -411,11 +412,6 @@ export function view(canvas: HTMLCanvasElement, slider: HTMLInputElement, shape:
     spin = push;
     wake();
   });
-  slider.addEventListener("input", () => {
-    value = Number(slider.value);
-    stale = true;
-    wake();
-  });
 
   new ResizeObserver(() => {
     const ratio = Math.min(2, Math.max(1.5, devicePixelRatio));
@@ -454,5 +450,9 @@ export function view(canvas: HTMLCanvasElement, slider: HTMLInputElement, shape:
   new MutationObserver(recolour).observe(document.documentElement, { attributeFilter: ["data-theme"] });
 
   setUp();
-  return true;
+  return (next) => {
+    value = next;
+    stale = true;
+    wake();
+  };
 }
