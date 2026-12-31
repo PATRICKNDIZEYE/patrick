@@ -273,11 +273,18 @@ export function gyroid(): Shape {
         if (far < 1 + step * 1.8) near.push(x * dx + y * dy + z);
       }
   const cells = Int32Array.from(near);
+  const within = near.filter((i) => {
+    const [x, y, z] = [Math.floor(i / dx), Math.floor(i / dy) % size, i % size];
+    return Math.hypot(x * step - reach, y * step - reach, z * step - reach) < 1;
+  });
+  let share = 0.5; // of the ball, on the side where the left of the equation is below c
   const position = new Float32Array(cells.length * 3);
   const normal = new Float32Array(cells.length * 3);
   const index = new Uint32Array(cells.length * 18);
 
   return {
+    dial: { min: -0.9, max: 0.9, step: 0.01, start: 0, write: (c) => (c < 0 ? `\u2212${(-c).toFixed(2)}` : c.toFixed(2)) },
+    facts: () => `The black side holds ${(share * 100).toFixed(1)}% of the ball, the pale side ${(100 - share * 100).toFixed(1)}%.`,
     pose: [0.45, 0.65],
     clip: 1,
     twoTone: true,
@@ -287,6 +294,9 @@ export function gyroid(): Shape {
           const flat = sin[x] * cos[y] - level;
           for (let z = 0; z < size; z++, i++) field[i] = flat + sin[y] * cos[z] + sin[z] * cos[x];
         }
+      let below = 0;
+      for (const i of within) if (field[i] < 0) below++;
+      share = below / within.length;
       slot.fill(-1);
 
       // One point in every cell the surface crosses, then pulled onto it.
