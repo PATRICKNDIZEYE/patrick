@@ -1,0 +1,28 @@
+---
+import MathObject from "../MathObject.astro";
+const { wide } = Astro.props as { wide?: boolean };
+---
+
+<MathObject
+  shape="knot"
+  name="(3, 8) torus knot"
+  number="noise"
+  alt="A single closed line wound evenly around a ring."
+  wide={wide}
+>
+  <Fragment slot="equation">
+    <math>
+      <mo>(</mo><mi>R</mi><mo>+</mo><mi>r</mi><mi>cos</mi><mn>8</mn><mi>t</mi><mo>)</mo>
+      <msup><mi>e</mi><mrow><mn>3</mn><mi>i</mi><mi>t</mi></mrow></msup>
+      <mo>+</mo><mtext>noise</mtext><mo>×</mo>
+    </math>
+  </Fragment>
+  <p>
+    3 and 8 share no factor, so this is one line and not several. Turn the noise up and it looks like a scribble,
+    but the same two numbers are still producing it. Reading old handwriting is a similar job: the order is
+    there, and the work is in getting back to it.
+  </p>
+  <Fragment slot="how">
+    The line is 900 points, and the tube is carried along it by parallel transport so that it never twists.
+  </Fragment>
+</MathObject>
