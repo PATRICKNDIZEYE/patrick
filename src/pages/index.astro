@@ -2,12 +2,11 @@
 import Base from "../layouts/Base.astro";
 import Entries from "../components/Entries.astro";
 import Figure from "../components/Figure.astro";
+import MathObject from "../components/MathObject.astro";
 import { awards, education, experience, links, otherWork } from "../data/profile";
 import review from "../assets/impactmel-review.webp";
 import reviewSmall from "../assets/impactmel-review-small.webp";
 import compact from "../assets/compact.webp";
-import balance from "../assets/art-home.webp";
-import records from "../assets/art-records.webp";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
@@ -28,7 +27,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       </p>
       <p><a href={`mailto:${links.email}`}>{links.email}</a></p>
     </div>
-    <Figure src={balance} max={620} eager alt="A still life of many different objects, arches, spheres, steps and blocks, balanced on one beam." />
+    <MathObject
+      shape="breather"
+      alt="A ring of smooth folds, white on the outside, around a ribbed black spindle."
+      slider={{ label: "Change its number", min: 3, max: 14, step: 1, value: 6 }}
+    >
+      A breather surface. It comes from a single equation, and every whole number turns it into something
+      different.
+    </MathObject>
   </section>
 
   <section id="work">
@@ -66,10 +72,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         <h3><a href={`${base}/work/civil-registration/`}>Handwritten records</a></h3>
         <p>
           Machine learning that reads old paper registers and turns them into records people can search and
-          rely on. The pages are about real people, so this is a picture of the idea and not a screenshot.
+          rely on. The pages are about real people, so here is the idea and not a screenshot.
         </p>
       </div>
-      <Figure src={records} alt="Five stacks of paper. The first is loose and crooked, and each one is neater until the last is perfectly square." />
+      <MathObject
+        shape="knot" wide
+        alt="A single closed line wound evenly around a ring."
+        slider={{ label: "Loose to ordered", min: 0, max: 1, step: 0.001, value: 1 }}
+      >
+        One line that starts as a tangle and settles into a torus knot, 3 times around and 8 times through. Pull the slider back to undo it.
+      </MathObject>
     </article>
 
     <article>
