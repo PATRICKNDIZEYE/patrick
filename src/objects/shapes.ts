@@ -1,0 +1,321 @@
+// The mathematics. Each shape fills in points and normals for one setting of
+// its slider. The viewer does the rest. Everything fits in a ball of radius 1.
+
+export interface Mesh {
+  position: Float32Array;
+  normal: Float32Array;
+  /** 0 is pale, 1 is ink. */
+  tone: Float32Array;
+  index: Uint32Array;
+}
+
+export interface Shape {
+  /** Returns the same arrays each time unless the number of points changes. */
+  at(value: number): Mesh;
+  /** Starting orientation: turn around x, then y. */
+  pose: [number, number];
+  /** Points further from the centre than this are cut away. */
+  clip?: number;
+  /** Whether the back of the surface is the opposite tone. */
+  twoTone?: boolean;
+  /** Drawn dark on a light page and light on a dark one. */
+  contrast?: boolean;
+}
+
+const TAU = Math.PI * 2;
+
+function empty(points: number, triangles: number): Mesh {
+  return {
+    position: new Float32Array(points * 3),
+    normal: new Float32Array(points * 3),
+    tone: new Float32Array(points),
+    index: new Uint32Array(triangles * 3),
+  };
+}
+
+function setNormal(out: Float32Array, i: number, x: number, y: number, z: number) {
+  const l = Math.hypot(x, y, z) || 1;
+  out[i] = x / l;
+  out[i + 1] = y / l;
+  out[i + 2] = z / l;
+}
+
+// The breather: a surface whose curvature is the same negative number
+// wherever it is smooth, from a solution of the sine-Gordon equation. It closes up only when the ratio
+// below is a fraction, so each whole number gives a different object.
+export function breather(): Shape {
+  const long = 150;
+  const most = 760;
+  const mesh = empty((long + 1) * (most + 1), long * most * 2);
+  let f = 0;
+  for (let i = 0; i < long; i++) {
+    for (let j = 0; j < most; j++) {
+      const a = i * (most + 1) + j;
+      const b = a + most + 1;
+      mesh.index.set([a, a + 1, b, a + 1, b + 1, b], f);
+      f += 6;
+    }
+  }
+
+  return {
+    pose: [0.42, 0.9],
+    twoTone: true,
+    at(value) {
+      const q = Math.round(value);
+      const w = (q - 1) / q;
+      const a = Math.sqrt(1 - w * w);
+      const end = 4.3 / a;
+      const point = (u: number, v: number, out: number[]) => {
+        const c = Math.cosh(a * u);
+        const s = Math.sinh(a * u);
+        const d = a * ((w * c) ** 2 + (a * Math.sin(w * v)) ** 2);
+        const k = (2 * w * c) / d;
+        out[0] = -u + (2 * w * w * c * s) / d;
+        out[1] = k * (-w * Math.cos(v) * Math.cos(w * v) - Math.sin(v) * Math.sin(w * v));
+        out[2] = k * (-w * Math.sin(v) * Math.cos(w * v) + Math.cos(v) * Math.sin(w * v));
+      };
+      // The widest point is on the middle ring.
+      const scale = 0.9 / (2 / a);
+      const h = 0.0015;
+      const [p, pu, pv] = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+      const [mu, mv] = [[0, 0, 0], [0, 0, 0]];
+      for (let i = 0, n = 0; i <= long; i++) {
+        const t = (i / long) * 2 - 1;
+        const u = end * (0.45 * t + 0.55 * t * t * t);
+        for (let j = 0; j <= most; j++, n++) {
+          const v = (j / most) * TAU * q;
+          point(u, v, p);
+          point(u + h, v, pu);
+          point(u - h, v, mu);
+          point(u, v + h, pv);
+          point(u, v - h, mv);
+          const o = n * 3;
+          for (let k = 0; k < 3; k++) {
+            mesh.position[o + k] = p[k] * scale;
+            pu[k] -= mu[k];
+            pv[k] -= mv[k];
+          }
+          setNormal(mesh.normal, o, pv[1] * pu[2] - pv[2] * pu[1], pv[2] * pu[0] - pv[0] * pu[2], pv[0] * pu[1] - pv[1] * pu[0]);
+        }
+      }
+      return mesh;
+    },
+  };
+}
+
+/** Sweeps a round tube along closed curves, carrying the frame without twist. */
+function tubes(curves: number, along: number, around: number) {
+  const mesh = empty(curves * (along + 1) * (around + 1), curves * along * around * 2);
+  let f = 0;
+  for (let c = 0; c < curves; c++) {
+    for (let i = 0; i < along; i++) {
+      for (let j = 0; j < around; j++) {
+        const a = (c * (along + 1) + i) * (around + 1) + j;
+        const b = a + around + 1;
+        mesh.index.set([a, a + 1, b, a + 1, b + 1, b], f);
+        f += 6;
+      }
+    }
+  }
+  const path = new Float32Array((along + 1) * 4); // x, y, z, radius
+  const frame = [0, 0, 0];
+
+  function sweep(curve: number) {
+    const get = (i: number, k: number) => path[((i + along) % along) * 4 + k];
+    const tangent = (i: number) => {
+      const t = [0, 1, 2].map((k) => get(i + 1, k) - get(i - 1, k));
+      const l = Math.hypot(t[0], t[1], t[2]) || 1;
+      return t.map((x) => x / l);
+    };
+    const settle = (t: number[]) => {
+      const d = frame[0] * t[0] + frame[1] * t[1] + frame[2] * t[2];
+      for (let k = 0; k < 3; k++) frame[k] -= d * t[k];
+      const l = Math.hypot(frame[0], frame[1], frame[2]) || 1;
+      for (let k = 0; k < 3; k++) frame[k] /= l;
+    };
+    const t0 = tangent(0);
+    const least = t0.map(Math.abs).indexOf(Math.min(...t0.map(Math.abs)));
+    frame.fill(0);
+    frame[least] = 1;
+    let o = curve * (along + 1) * (around + 1) * 3;
+    for (let i = 0; i <= along; i++) {
+      const t = tangent(i);
+      settle(t);
+      const side = [t[1] * frame[2] - t[2] * frame[1], t[2] * frame[0] - t[0] * frame[2], t[0] * frame[1] - t[1] * frame[0]];
+      const r = get(i, 3);
+      for (let j = 0; j <= around; j++, o += 3) {
+        const a = (j / around) * TAU;
+        for (let k = 0; k < 3; k++) {
+          const n = Math.cos(a) * frame[k] + Math.sin(a) * side[k];
+          mesh.normal[o + k] = n;
+          mesh.position[o + k] = get(i, k) + n * r;
+        }
+      }
+    }
+  }
+  return { mesh, path, sweep, ring: (along + 1) * (around + 1) };
+}
+
+// The Hopf fibration. Each point on an ordinary sphere owns one circle on the
+// sphere in four dimensions. Projected into three, every circle links every
+// other exactly once.
+export function hopf(): Shape {
+  const layers = [
+    { height: 0.3, rings: 8, arc: 1 },
+    { height: 0.6, rings: 12, arc: 1 },
+    { height: 0.86, rings: 18, arc: 1 },
+  ];
+  const total = layers.reduce((sum, l) => sum + l.rings, 0);
+  const along = 180;
+  const { mesh, path, sweep, ring } = tubes(total, along, 14);
+  let curve = 0;
+  for (const { height, rings, arc } of layers) {
+    for (let r = 0; r < rings; r++, curve++) {
+      const turn = (r / rings) * TAU * arc + height * 2;
+      for (let i = 0; i <= along; i++) {
+        const t = (i / along) * TAU;
+        const w = Math.sin(height) * Math.sin(t + turn);
+        const k = 0.36 / (1 - w);
+        path[i * 4] = Math.cos(height) * Math.cos(t) * k;
+        path[i * 4 + 1] = Math.sin(height) * Math.cos(t + turn) * k;
+        path[i * 4 + 2] = Math.cos(height) * Math.sin(t) * k;
+        // Projection stretches space, and the tube with it.
+        path[i * 4 + 3] = 0.028 * k ** 0.75;
+      }
+      sweep(curve);
+    }
+  }
+  let last = -1;
+  return {
+    pose: [0.75, 0.3],
+    contrast: true,
+    at(value) {
+      const chosen = Math.min(total - 1, Math.floor(value));
+      if (chosen !== last) {
+        mesh.tone.fill(0);
+        mesh.tone.fill(1, chosen * ring, (chosen + 1) * ring);
+        last = chosen;
+      }
+      return mesh;
+    },
+  };
+}
+
+// sin x cos y + sin y cos z + sin z cos x = level. One unbroken wall that
+// divides space into two halves. Neither half can reach the other.
+export function gyroid(): Shape {
+  const size = 96;
+  const reach = 1.04;
+  const wave = 7.2;
+  const step = (reach * 2) / (size - 1);
+  const sin = new Float32Array(size);
+  const cos = new Float32Array(size);
+  for (let i = 0; i < size; i++) {
+    sin[i] = Math.sin((i * step - reach) * wave);
+    cos[i] = Math.cos((i * step - reach) * wave);
+  }
+  const field = new Float32Array(size ** 3);
+  const slot = new Int32Array(size ** 3);
+
+  return {
+    pose: [0.45, 0.65],
+    clip: 1,
+    twoTone: true,
+    at(level) {
+      const at = (x: number, y: number, z: number) => (x * size + y) * size + z;
+      for (let x = 0, i = 0; x < size; x++)
+        for (let y = 0; y < size; y++)
+          for (let z = 0; z < size; z++, i++) field[i] = sin[x] * cos[y] + sin[y] * cos[z] + sin[z] * cos[x] - level;
+
+      const position: number[] = [];
+      const normal: number[] = [];
+      const index: number[] = [];
+      const near = (reach + 0.02) ** 2;
+      // One point in every cell the surface crosses, then pulled onto it.
+      for (let x = 0; x < size - 1; x++)
+        for (let y = 0; y < size - 1; y++)
+          for (let z = 0; z < size - 1; z++) {
+            const i = at(x, y, z);
+            slot[i] = -1;
+            let below = 0;
+            for (let c = 0; c < 8; c++) if (field[i + (c & 4 ? size * size : 0) + (c & 2 ? size : 0) + (c & 1)] < 0) below++;
+            if (below === 0 || below === 8) continue;
+            const q = [(x + 0.5) * step - reach, (y + 0.5) * step - reach, (z + 0.5) * step - reach];
+            if (q[0] ** 2 + q[1] ** 2 + q[2] ** 2 > near) continue;
+            let g = [0, 0, 1];
+            for (let pass = 0; pass < 4; pass++) {
+              const s = q.map((v) => Math.sin(v * wave));
+              const c = q.map((v) => Math.cos(v * wave));
+              const f = s[0] * c[1] + s[1] * c[2] + s[2] * c[0] - level;
+              g = [c[0] * c[1] - s[2] * s[0], c[1] * c[2] - s[0] * s[1], c[2] * c[0] - s[1] * s[2]];
+              const m = f / (g[0] ** 2 + g[1] ** 2 + g[2] ** 2 + 0.05) / wave;
+              for (let k = 0; k < 3; k++) q[k] -= g[k] * m;
+            }
+            slot[i] = position.length / 3;
+            position.push(...q);
+            const l = Math.hypot(g[0], g[1], g[2]) || 1;
+            normal.push(g[0] / l, g[1] / l, g[2] / l);
+          }
+      // Join the four cells around every edge the surface crosses.
+      const strides = [size * size, size, 1];
+      for (let x = 1; x < size - 1; x++)
+        for (let y = 1; y < size - 1; y++)
+          for (let z = 1; z < size - 1; z++) {
+            const i = at(x, y, z);
+            for (let axis = 0; axis < 3; axis++) {
+              const inside = field[i] < 0;
+              if (inside === field[i + strides[axis]] < 0) continue;
+              const u = strides[(axis + 1) % 3];
+              const v = strides[(axis + 2) % 3];
+              const [a, b, c, d] = [slot[i - u - v], slot[i - v], slot[i], slot[i - u]];
+              if (a < 0 || b < 0 || c < 0 || d < 0) continue;
+              if (inside) index.push(a, b, c, a, c, d);
+              else index.push(a, c, b, a, d, c);
+            }
+          }
+      const points = position.length / 3;
+      return {
+        position: new Float32Array(position),
+        normal: new Float32Array(normal),
+        tone: new Float32Array(points),
+            index: new Uint32Array(index),
+      };
+    },
+  };
+}
+
+// A line wound 3 times around a ring and 8 times through it, plus a handful of
+// loose waves that fade as the slider moves towards order.
+export function knot(): Shape {
+  const along = 900;
+  const { mesh, path, sweep } = tubes(1, along, 20);
+  const waves = [
+    [2, 0.30, 0.7, 2.1, 4.0], [4, 0.22, 3.9, 0.4, 1.7], [5, 0.20, 1.2, 5.1, 3.3],
+    [7, 0.13, 5.5, 2.9, 0.2], [11, 0.07, 2.4, 1.1, 5.8], [17, 0.03, 0.9, 4.4, 2.6],
+  ];
+  return {
+    pose: [1.15, 0.2],
+    contrast: true,
+    at(order) {
+      const loose = (1 - order) ** 1.6;
+      for (let i = 0; i <= along; i++) {
+        const t = (i / along) * TAU;
+        const r = 0.62 + 0.27 * Math.cos(8 * t);
+        const q = [r * Math.cos(3 * t), 0.27 * Math.sin(8 * t), r * Math.sin(3 * t)];
+        for (const [k, size, a, b, c] of waves) {
+          q[0] += loose * size * Math.sin(k * t + a);
+          q[1] += loose * size * Math.sin(k * t + b);
+          q[2] += loose * size * Math.sin(k * t + c);
+        }
+        const far = Math.hypot(q[0], q[1], q[2]);
+        const keep = far > 0.75 ? (0.75 + 0.2 * Math.tanh((far - 0.75) / 0.2)) / far : 1;
+        path.set([q[0] * keep, q[1] * keep, q[2] * keep, 0.052], i * 4);
+      }
+      sweep(0);
+      return mesh;
+    },
+  };
+}
+
+export const shapes = { breather, hopf, gyroid, knot };
+export type ShapeName = keyof typeof shapes;
