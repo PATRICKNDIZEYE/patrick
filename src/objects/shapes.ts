@@ -361,7 +361,7 @@ export function gyroid(): Shape {
 }
 
 // A line wound 3 times around a ring and 8 times through it, plus a handful of
-// loose waves that fade as the slider moves towards order.
+// loose waves that fade as the noise is turned down.
 export function knot(): Shape {
   const along = 900;
   const { mesh, path, sweep } = tubes(1, along, 20);
@@ -370,10 +370,14 @@ export function knot(): Shape {
     [7, 0.13, 5.5, 2.9, 0.2], [11, 0.07, 2.4, 1.1, 5.8], [17, 0.03, 0.9, 4.4, 2.6],
   ];
   return {
+    dial: { min: 0, max: 1, step: 0.01, start: 0, write: (noise) => noise.toFixed(2) },
+    facts: (noise) =>
+      noise === 0
+        ? "One closed line, 3 times around and 8 times through. Any drawing of it needs at least 16 crossings."
+        : `Six random waves added at ${Math.round(noise * 100)}% strength. The 3 and the 8 are still in there.`,
     pose: [1.15, 0.2],
     contrast: true,
-    at(order) {
-      const loose = (1 - order) ** 1.6;
+    at(loose) {
       for (let i = 0; i <= along; i++) {
         const t = (i / along) * TAU;
         const r = 0.62 + 0.27 * Math.cos(8 * t);
