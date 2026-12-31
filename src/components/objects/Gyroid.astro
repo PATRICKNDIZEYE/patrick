@@ -1,0 +1,29 @@
+---
+import MathObject from "../MathObject.astro";
+const { wide } = Astro.props as { wide?: boolean };
+---
+
+<MathObject
+  shape="gyroid"
+  name="Gyroid"
+  number="c"
+  alt="A ball cut from one continuous curving wall, pale on one side and black on the other."
+  wide={wide}
+>
+  <Fragment slot="equation">
+    <math>
+      <mi>sin</mi><mi>x</mi><mi>cos</mi><mi>y</mi><mo>+</mo><mi>sin</mi><mi>y</mi><mi>cos</mi><mi>z</mi><mo>+</mo>
+      <mi>sin</mi><mi>z</mi><mi>cos</mi><mi>x</mi><mo>=</mo>
+    </math>
+  </Fragment>
+  <p>
+    One wall that divides all of space into two endless tunnels. Wherever you are on one side, you can walk to
+    any other place on that side and never reach the other. Alan Schoen described the gyroid in 1970, and this
+    equation is the usual close approximation. Change the number and one side takes room from the other, but they
+    still never meet. Compact keeps businesses apart in the same way.
+  </p>
+  <Fragment slot="how">
+    The equation is sampled on a grid of 84 by 84 by 84. Every cell the wall crosses gets one point, which three
+    Newton steps then pull onto the surface.
+  </Fragment>
+</MathObject>
