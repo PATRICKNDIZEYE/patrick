@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Background from "../components/Background.astro";
 import { caseStudies, links } from "../data/profile";
 
 interface Props {
@@ -8,13 +9,15 @@ interface Props {
   /** Which picture in public/share is shown when the page is shared. */
   share?: string;
   shareAlt?: string;
+  background?: "home" | "work";
 }
 
 const {
   title = "Patrick Ndizeye, software engineer and founder",
   description = "I take software from first idea to daily use. Founder of ImpactMEL, maker of Compact, and working on machine learning that reads handwriting.",
+  background,
   share = "home",
-  shareAlt = "Patrick Ndizeye, software engineer and founder, beside a black and white mathematical sculpture.",
+  shareAlt = "Patrick Ndizeye, software engineer and founder, over a fine line drawing.",
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -69,6 +72,7 @@ const person = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
+    {background && <Background name={background} />}
     <a class="skip" href="#main">Skip to content</a>
     <div class="shell">
       <header>

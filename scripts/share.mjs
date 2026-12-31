@@ -12,25 +12,25 @@ const FONT = "node_modules/@fontsource-variable/schibsted-grotesk/files/schibste
 
 const cards = {
   home: {
-    object: "breather",
+    drawing: "home",
     title: "Patrick Ndizeye",
     line: "Software engineer and founder",
     points: ["ImpactMEL, reporting software for NGOs", "Compact, an email app for the Mac", "Machine learning that reads handwriting"],
   },
   impactmel: {
-    object: "hopf",
+    drawing: "work",
     title: "ImpactMEL",
     line: "Reporting software that can say where every number came from",
     points: ["Founded by Patrick Ndizeye"],
   },
   compact: {
-    object: "gyroid",
+    drawing: "work",
     title: "Compact",
     line: "Email for the Mac that keeps each business in its own workspace",
     points: ["Built by Patrick Ndizeye"],
   },
   "civil-registration": {
-    object: "knot",
+    drawing: "work",
     title: "Handwritten records",
     line: "Machine learning that turns old paper registers into records people can use",
     points: ["Patrick Ndizeye, at AzulTech"],
@@ -40,7 +40,7 @@ const cards = {
 const work = mkdtempSync(join(tmpdir(), "share-"));
 mkdirSync("public/share", { recursive: true });
 
-for (const [name, { object, title, line, points }] of Object.entries(cards)) {
+for (const [name, { drawing, title, line, points }] of Object.entries(cards)) {
   const page = join(work, `${name}.html`);
   const shot = join(work, `${name}.png`);
   writeFileSync(
@@ -53,15 +53,15 @@ for (const [name, { object, title, line, points }] of Object.entries(cards)) {
       h1 { font-size: 68px; line-height: 1.05; font-weight: 600; letter-spacing: -.025em; }
       p { margin-top: 20px; font-size: 36px; line-height: 1.25; }
       ul { margin-top: auto; padding: 0; list-style: none; font-size: 27px; line-height: 1.5; color: #4a4a4a; }
-      img { position: absolute; right: 8px; top: 35px; width: 560px; }
+      img { position: absolute; left: 600px; top: -60px; width: 760px; opacity: .55; }
     </style>
     <div class="words"><h1>${title}</h1><p>${line}</p><ul>${points.map((p) => `<li>${p}</li>`).join("")}</ul></div>
-    <img src="file://${resolve(`public/objects/${object}.webp`)}">`
+    <img src="file://${resolve(`public/backgrounds/${drawing}.svg`)}">`
   );
   execFileSync(CHROME, [
     "--headless=new", "--hide-scrollbars", "--allow-file-access-from-files", "--virtual-time-budget=3000",
     `--user-data-dir=${join(work, "profile")}`, "--window-size=1200,630", `--screenshot=${shot}`, `file://${page}`,
   ], { stdio: "ignore" });
-  const { width, height, size } = await sharp(shot).flatten({ background: "#fff" }).png({ palette: true, colours: 128 }).toFile(`public/share/${name}.png`);
+  const { width, height, size } = await sharp(shot).flatten({ background: "#fff" }).png({ palette: true, colours: 32 }).toFile(`public/share/${name}.png`);
   console.log(`public/share/${name}.png ${width}x${height} ${(size / 1024).toFixed(0)} KB`);
 }

@@ -14,14 +14,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const next = caseStudies[(caseStudies.findIndex((s) => s.slug === slug) + 1) % caseStudies.length];
 ---
 
-<Base title={`${heading}, by Patrick Ndizeye`} description={description} share={slug} shareAlt={`${heading}. ${description}`}>
+<Base title={`${heading}, by Patrick Ndizeye`} description={description} background="work" share={slug} shareAlt={`${heading}. ${description}`}>
   <article>
     <h1>{heading}</h1>
     <div class="lead"><slot name="lead" /></div>
     <dl class="small">
       {facts.map(([term, value]) => <div><dt class="soft">{term}</dt><dd>{value}</dd></div>)}
     </dl>
-    <slot name="object" />
     <slot />
   </article>
   <p class="next">Next: <a href={`${base}/work/${next.slug}/`}>{next.name}</a></p>

@@ -1,15 +1,11 @@
 ---
 import Study from "../../layouts/Study.astro";
-import Hopf from "../../components/objects/Hopf.astro";
 import Figure from "../../components/Figure.astro";
 import { links } from "../../data/profile";
 import phone from "../../assets/impactmel-phone.webp";
 import review from "../../assets/impactmel-review.webp";
 import reviewSmall from "../../assets/impactmel-review-small.webp";
-import indicator from "../../assets/impactmel-indicator.webp";
-import indicatorSmall from "../../assets/impactmel-indicator-small.webp";
 import report from "../../assets/impactmel-report.webp";
-import hash from "../../assets/impactmel-hash.webp";
 ---
 
 <Study
@@ -22,61 +18,35 @@ import hash from "../../assets/impactmel-hash.webp";
     ["Used by", "Milele Zanzibar Foundation, and the SREP solar project at Ghana's Ministry of Energy"],
   ]}
 >
-  <p slot="lead">
-    Organisations that run on donor money have to show what they achieved. ImpactMEL is where they collect
-    the figures, approve them and write the report.
-  </p>
-
-  <Hopf wide slot="object" />
+  <p slot="lead">Reporting software for organisations that have to show what they achieved.</p>
 
   <h2>The problem</h2>
   <p>
-    A donor report is often put together from spreadsheets, forwarded photos and paper tally sheets. By the
-    time it is sent, nobody can say for certain where a number came from. The work may have been done well.
-    It just can't be shown.
+    Donor reports are built from spreadsheets, forwarded photos and paper tallies. By the time one is sent,
+    nobody can say where a number came from.
   </p>
 
-  <h2>It starts on a phone, often without signal</h2>
-  <p>
-    Forms open in the phone's browser and keep working offline. Answers stay on the phone until there is a
-    connection, and the form says so at the top, because the person filling it in needs to know their work
-    isn't lost.
-  </p>
+  <h2>Collect, even offline</h2>
+  <p>Forms work in the phone's browser without signal, and send when there is a connection.</p>
   <Figure src={phone} max={620} alt="Two views of a site visit form on a phone. The header reads: answers stay on this phone.">
-    A site visit form. Every screen on this page is from the demo workspace, with invented people and figures.
+    Every screen here is from the demo workspace, with invented data.
   </Figure>
 
-  <h2>Nothing counts until someone approves it</h2>
+  <h2>Approve</h2>
   <p>
-    Here a team has reported 1,234 children screened. One person has approved it and a second still has to.
-    Before they do, the system points out that the figure is 47% below the recent median, that it is marked
-    as an estimate, and that it arrived 32 days late. It doesn't decide. The reviewer does, and their name
-    stays on the record.
+    Nothing counts until someone approves it. This figure is 47% below its recent median, so the reviewer is
+    told before they decide.
   </p>
   <Figure src={review} small={reviewSmall} alt="Review screen for 1,234 children screened. One of two approvals given. Checks list three things to look at." />
 
-  <h2>The same number, all the way to the donor</h2>
+  <h2>Report</h2>
   <p>
-    Take another figure: 70.8% of connected households had water every day in the last month. On its own
-    page it has a definition, a target, a baseline and a source, which is a quarterly household survey.
+    Approved figures go straight into the donor report. Publishing locks it, and any later change becomes a new
+    version.
   </p>
-  <Figure src={indicator} small={indicatorSmall} alt="Indicator page showing 70.8% for the second quarter of 2026 against a target of 60.5%." />
-  <p>In the report the donor reads, it is the first number on the page. Nobody typed it in again.</p>
   <Figure src={report} max={760} alt="Published quarterly report. The first headline result is 70.8% of connected households." />
   <p>
-    Publishing locks the report and records a fingerprint of its figures, layout and text, so any copy can
-    be checked against the original. A later change becomes a new version.
-  </p>
-  <Figure src={hash} max={340} alt="Snapshot panel for a published report, marked final, with its fingerprint." />
-
-  <h2>Showing what's missing</h2>
-  <p>
-    If a target was never set, the report prints "No target set". If a result needed explaining and nobody
-    explained it, it prints "Explanation outstanding". A gap in plain sight is better than a guess that looks
-    like a fact.
-  </p>
-  <p>
-    There is more at <a href={links.impactmel}>impactmel.com</a>, and the whole product is described in the{" "}
+    More at <a href={links.impactmel}>impactmel.com</a> and in the{" "}
     <a href={links.impactmelDocs}>user manual</a>.
   </p>
 </Study>

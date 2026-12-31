@@ -1,0 +1,40 @@
+---
+// A faint line drawing behind the top of the page. It is only decoration, so
+// it stays out of the way of text, clicks and screen readers.
+interface Props {
+  name: "home" | "work";
+}
+
+const { name } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const drawing = `url("${base}/backgrounds/${name}.svg")`;
+---
+
+<div class:list={["background", name]} aria-hidden="true">
+  <div style={`mask-image:${drawing};-webkit-mask-image:${drawing}`}></div>
+</div>
+
+<style>
+  .background {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 64rem;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .background div {
+    position: absolute;
+    aspect-ratio: 1;
+    background: var(--ink);
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+  }
+  .home div { width: 54rem; top: -2rem; left: max(43rem, 50vw - 2rem); opacity: 0.34; }
+  .work div { width: 62rem; top: -9rem; left: max(48rem, 50vw + 5rem); opacity: 0.22; }
+
+  @media (max-width: 1100px) {
+    .home div { width: 40rem; top: 0; left: calc(100% - 17rem); opacity: 0.12; }
+    .work div { width: 40rem; top: -4rem; left: calc(100% - 17rem); opacity: 0.1; }
+  }
+</style>

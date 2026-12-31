@@ -2,8 +2,6 @@
 import Base from "../layouts/Base.astro";
 import Entries from "../components/Entries.astro";
 import Figure from "../components/Figure.astro";
-import Breather from "../components/objects/Breather.astro";
-import Knot from "../components/objects/Knot.astro";
 import { awards, education, experience, links, otherWork } from "../data/profile";
 import review from "../assets/impactmel-review.webp";
 import reviewSmall from "../assets/impactmel-review-small.webp";
@@ -12,23 +10,17 @@ import compact from "../assets/compact.webp";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-<Base>
+<Base background="home">
   <section class="intro">
     <div class="who">
-      <h1>I'm Patrick, a software engineer. I like taking a thing from first idea to daily use.</h1>
+      <h1>I'm Patrick, a software engineer. I take things from first idea to daily use.</h1>
       <p>
-        That means I end up doing a bit of everything: talking to the people who need it, designing the
-        product, building the systems underneath, training the models, and supporting it once it's live.
-      </p>
-      <p>
-        I founded <a href={`${base}/work/impactmel/`}>ImpactMEL</a>, reporting software for NGOs and public
-        programmes. I'm building <a href={`${base}/work/compact/`}>Compact</a>, an email app for the Mac. At
-        AzulTech I work on <a href={`${base}/work/civil-registration/`}>machine learning that reads
-        handwriting</a>.
+        I founded <a href={`${base}/work/impactmel/`}>ImpactMEL</a>, I'm building{" "}
+        <a href={`${base}/work/compact/`}>Compact</a>, and at AzulTech I work on{" "}
+        <a href={`${base}/work/civil-registration/`}>machine learning that reads handwriting</a>.
       </p>
       <p><a href={`mailto:${links.email}`}>{links.email}</a></p>
     </div>
-    <Breather />
   </section>
 
   <section id="work">
@@ -37,39 +29,24 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     <article>
       <div class="text">
         <h3><a href={`${base}/work/impactmel/`}>ImpactMEL</a></h3>
-        <p>
-          A donor asks where a number came from. ImpactMEL can answer: who recorded it, what was checked, and
-          who approved it. In use with NGOs and public programmes.
-        </p>
+        <p>Reporting software for NGOs. Every number leads back to who recorded it and who approved it.</p>
       </div>
-      <Figure src={review} small={reviewSmall} alt="A figure of 1,234 children screened, waiting for its second approval. A panel of checks says it is 47% lower than recent periods.">
-        A figure waiting for its second approval. The checks noticed it is 47% lower than usual.
-        Demo data.
-      </Figure>
+      <Figure src={review} small={reviewSmall} alt="A figure of 1,234 children screened, waiting for its second approval. A panel of checks says it is 47% lower than recent periods.">Demo data.</Figure>
     </article>
 
     <article>
       <div class="text">
         <h3><a href={`${base}/work/compact/`}>Compact</a></h3>
-        <p>
-          Email for the Mac that keeps each business in its own workspace, so a reply can't leave from the
-          wrong address. Not launched yet. The waitlist is open.
-        </p>
+        <p>Email for the Mac that gives each business its own workspace. The waitlist is open.</p>
       </div>
-      <Figure src={compact} alt="Preview of the Compact inbox, with a separate workspace for each business in the sidebar.">
-        Preview from <a href={links.compact}>runcompact.com</a>.
-      </Figure>
+      <Figure src={compact} alt="Preview of the Compact inbox, with a separate workspace for each business in the sidebar." />
     </article>
 
     <article>
       <div class="text">
         <h3><a href={`${base}/work/civil-registration/`}>Handwritten records</a></h3>
-        <p>
-          Machine learning that reads old paper registers and turns them into records people can search and
-          rely on. The pages are about real people, so here is the idea and not a screenshot.
-        </p>
+        <p>Machine learning that turns old paper registers into records people can use.</p>
       </div>
-      <Knot wide />
     </article>
 
     <article>
@@ -90,7 +67,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   <section id="contact">
     <h2>Contact</h2>
     <p>
-      I live in Kigali. Email is best: <a href={`mailto:${links.email}`}>{links.email}</a>. I'm also on{" "}
+      Kigali. <a href={`mailto:${links.email}`}>{links.email}</a>. I'm also on{" "}
       <a href={links.linkedin}>LinkedIn</a>, <a href={links.github}>GitHub</a> and <a href={links.x}>X</a>.
     </p>
   </section>
@@ -99,11 +76,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 <style>
   section + section { margin-top: var(--gap); }
 
-  .intro {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 2.5rem clamp(2rem, 4vw, 4rem);
-    align-items: start;
+  .who { max-width: 31rem; }
+  @media (min-width: 900px) {
+    .who { min-height: min(30rem, 60svh); }
   }
   .who p { margin-top: 1.25rem; }
 
@@ -118,17 +93,4 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   #background h3 { margin: 3rem 0 1.25rem; }
   #background :global(ul h3) { margin: 0; }
   #contact p { margin-top: 0.75rem; max-width: var(--measure); }
-
-  /* The words about the object sit under the introduction, with the object
-     beside both. */
-  @media (min-width: 1100px) {
-    .intro { grid-template-rows: auto 1fr; }
-    .intro :global(.object) { display: contents; }
-    .intro :global(.stage) { grid-area: 1 / 2 / 3 / 3; }
-    .intro :global(figcaption) { grid-area: 2 / 1; margin: 0; }
-  }
-  @media (max-width: 1099.98px) {
-    .intro { grid-template-columns: 1fr; }
-    .who { max-width: 42rem; }
-  }
 </style>
