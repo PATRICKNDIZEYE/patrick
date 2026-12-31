@@ -22,11 +22,14 @@ const { slides } = Astro.props;
     right: clamp(0.25rem, 1.5vw, 1.5rem);
     top: 50%;
     transform: translateY(-50%);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--ground);
   }
   a {
     display: grid;
     place-items: center;
-    width: 32px;
+    width: 28px;
     height: 32px;
   }
   a::before {
@@ -35,7 +38,6 @@ const { slides } = Astro.props;
     height: 8px;
     border-radius: 999px;
     background: var(--soft);
-    box-shadow: 0 0 0 2px var(--ground);
     transition: height 180ms ease, background-color 180ms ease;
   }
   a:hover::before { background: var(--ink); }
