@@ -25,6 +25,8 @@ export interface Shape {
   facts(value: number): string;
   /** Returns the same arrays each time unless the number of points changes. */
   at(value: number): Mesh;
+  /** Points on a sphere to choose from, for the shape that has them. */
+  sources?: { latitude: number; longitude: number }[];
   /** Starting orientation: turn around x, then y. */
   pose: [number, number];
   /** Points further from the centre than this are cut away. */
@@ -194,6 +196,13 @@ export function hopf(): Shape {
     { height: 0.6, rings: 12, arc: 1 },
     { height: 0.86, rings: 18, arc: 1 },
   ];
+  // Where each ring comes from on the ordinary sphere, in degrees.
+  const sources = layers.flatMap(({ height, rings, arc }) =>
+    Array.from({ length: rings }, (_, r) => ({
+      latitude: 90 - (2 * height * 360) / TAU,
+      longitude: ((((r / rings) * arc + (height * 2) / TAU) * 360 + 180) % 360) - 180,
+    }))
+  );
   const total = layers.reduce((sum, l) => sum + l.rings, 0);
   const along = 180;
   const { mesh, path, sweep, ring } = tubes(total, along, 14);
@@ -216,6 +225,14 @@ export function hopf(): Shape {
   }
   let last = -1;
   return {
+    dial: { min: 0, max: total - 1, step: 1, start: 28, write: (ring) => String(ring + 1) },
+    sources,
+    facts(ring) {
+      const { latitude, longitude } = sources[ring];
+      const north = `${Math.abs(latitude).toFixed(0)}° ${latitude < 0 ? "S" : "N"}`;
+      const east = `${Math.abs(longitude).toFixed(0)}° ${longitude < 0 ? "W" : "E"}`;
+      return `Ring ${ring + 1} of ${total} is everything that lands on the point ${north}, ${east}.`;
+    },
     pose: [0.75, 0.3],
     still: true,
     contrast: true,
