@@ -12,9 +12,9 @@ const { wide } = Astro.props as { wide?: boolean };
 >
   <Fragment slot="equation">
     <math>
-      <mo>(</mo><mi>R</mi><mo>+</mo><mi>r</mi><mi>cos</mi><mn>8</mn><mi>t</mi><mo>)</mo>
+      <mo stretchy="false">(</mo><mi>R</mi><mo>+</mo><mi>r</mi><mspace width="0.17em" /><mi>cos</mi><mspace width="0.17em" /><mn>8</mn><mi>t</mi><mo stretchy="false">)</mo>
       <msup><mi>e</mi><mrow><mn>3</mn><mi>i</mi><mi>t</mi></mrow></msup>
-      <mo>+</mo><mtext>noise</mtext><mo>×</mo>
+      <mo>+</mo><mtext>noise</mtext><mspace width="0.2em" /><mo>×</mo>
     </math>
   </Fragment>
   <p>

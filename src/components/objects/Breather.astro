@@ -12,16 +12,16 @@ const { wide } = Astro.props as { wide?: boolean };
 >
   <Fragment slot="equation">
     <math>
-      <msub><mi>φ</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><mo>=</mo><mi>sin</mi><mi>φ</mi><mo>,</mo>
+      <msub><mi>φ</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><mo>=</mo><mi>sin</mi><mspace width="0.17em" /><mi>φ</mi><mo>,</mo>
       <mspace width="0.6em" />
-      <mi>ω</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mo>-</mo><mn>1</mn></mrow><mi>n</mi></mfrac><mo>,</mo>
+      <mi>ω</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mi>n</mi></mfrac><mo>,</mo>
       <mspace width="0.6em" />
       <mi>n</mi><mo>=</mo>
     </math>
   </Fragment>
   <p>
     The sine-Gordon equation has waves that swing back and forth in one place and never spread out. They are
-    called breathers. Every solution is also a surface whose curvature is -1 wherever it is smooth, and this is
+    called breathers. Every solution is also a surface whose curvature is −1 wherever it is smooth, and this is
     a breather seen that way. It only closes up when its frequency ω is a fraction, so each whole number n gives
     a different object from the same equation.
   </p>
