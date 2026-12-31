@@ -11,6 +11,8 @@ interface Props {
   shareAlt?: string;
   background?: "home" | "work";
   noindex?: boolean;
+  /** Full-screen slides that snap one at a time. */
+  feed?: boolean;
 }
 
 const {
@@ -20,6 +22,7 @@ const {
   share = "home",
   shareAlt = "Patrick Ndizeye, software engineer and founder, over a fine line drawing.",
   noindex = false,
+  feed = false,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -39,7 +42,7 @@ const person = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={{ feed }}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -164,6 +167,23 @@ const person = {
     .studies { display: none; }
     .theme { margin: 0 0 0 auto; padding: 0.35rem 0; }
     main { padding: 1.5rem 0 4rem; }
+  }
+
+  :global(.feed) main { padding: 0; }
+  @media (max-width: 900px) {
+    /* The slide marks replace the menu, so the header is one slim bar. */
+    :global(.feed) header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 5;
+      height: 3.25rem;
+      padding: 0 clamp(1.25rem, 4vw, 3.5rem);
+      align-items: center;
+      background: var(--ground);
+      border-bottom: 1px solid var(--line);
+    }
+    :global(.feed) .name { flex-basis: auto; }
+    :global(.feed) nav { display: none; }
   }
 </style>
 
