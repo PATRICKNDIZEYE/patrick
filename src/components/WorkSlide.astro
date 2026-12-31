@@ -77,6 +77,11 @@ const { id, name, summary, meta, href } = Astro.props;
       border: 0;
       border-radius: 0;
     }
+    /* Show the full width of a screenshot and fade out its lower edge. */
+    .stage :global(img) {
+      height: auto;
+      mask-image: linear-gradient(#000 75%, transparent);
+    }
     .caption {
       position: relative;
       padding: 6rem 4rem max(1.75rem, env(safe-area-inset-bottom)) clamp(1.25rem, 4vw, 3.5rem);
