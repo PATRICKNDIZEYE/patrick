@@ -2,8 +2,6 @@
 import Base from "../layouts/Base.astro";
 import Entries from "../components/Entries.astro";
 import Figure from "../components/Figure.astro";
-import Breather from "../components/objects/Breather.astro";
-import Knot from "../components/objects/Knot.astro";
 import { awards, education, experience, links, otherWork } from "../data/profile";
 import review from "../assets/impactmel-review.webp";
 import reviewSmall from "../assets/impactmel-review-small.webp";
@@ -28,7 +26,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       </p>
       <p><a href={`mailto:${links.email}`}>{links.email}</a></p>
     </div>
-    <Breather />
   </section>
 
   <section id="work">
@@ -69,7 +66,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           rely on. The pages are about real people, so here is the idea and not a screenshot.
         </p>
       </div>
-      <Knot wide />
     </article>
 
     <article>

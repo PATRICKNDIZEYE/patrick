@@ -21,7 +21,6 @@ const next = caseStudies[(caseStudies.findIndex((s) => s.slug === slug) + 1) % c
     <dl class="small">
       {facts.map(([term, value]) => <div><dt class="soft">{term}</dt><dd>{value}</dd></div>)}
     </dl>
-    <slot name="object" />
     <slot />
   </article>
   <p class="next">Next: <a href={`${base}/work/${next.slug}/`}>{next.name}</a></p>
