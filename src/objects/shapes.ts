@@ -18,6 +18,8 @@ export interface Shape {
   clip?: number;
   /** Whether the back of the surface is the opposite tone. */
   twoTone?: boolean;
+  /** The slider only recolours, so the light on it stays true. */
+  still?: boolean;
   /** Drawn dark on a light page and light on a dark one. */
   contrast?: boolean;
 }
@@ -65,30 +67,41 @@ export function breather(): Shape {
       const w = (q - 1) / q;
       const a = Math.sqrt(1 - w * w);
       const end = 4.3 / a;
-      const point = (u: number, v: number, out: number[]) => {
-        const c = Math.cosh(a * u);
-        const s = Math.sinh(a * u);
-        const d = a * ((w * c) ** 2 + (a * Math.sin(w * v)) ** 2);
+      // The formula splits into parts that depend on u or v alone, so those
+      // are worked out once per row and column. The offsets give slopes.
+      const h = 0.0015;
+      const offsets = [0, h, -h];
+      const columns = offsets.map((by) =>
+        Float64Array.from({ length: (most + 1) * 3 }, (_, n) => {
+          const v = (Math.floor(n / 3) / most) * TAU * q + by;
+          const [cw, sw] = [Math.cos(w * v), Math.sin(w * v)];
+          if (n % 3 === 0) return (a * sw) ** 2;
+          if (n % 3 === 1) return -w * Math.cos(v) * cw - Math.sin(v) * sw;
+          return -w * Math.sin(v) * cw + Math.cos(v) * sw;
+        })
+      );
+      const point = (u: number, c: number, s: number, column: Float64Array, j: number, out: number[]) => {
+        const d = a * ((w * c) ** 2 + column[j * 3]);
         const k = (2 * w * c) / d;
-        out[0] = -u + (2 * w * w * c * s) / d;
-        out[1] = k * (-w * Math.cos(v) * Math.cos(w * v) - Math.sin(v) * Math.sin(w * v));
-        out[2] = k * (-w * Math.sin(v) * Math.cos(w * v) + Math.cos(v) * Math.sin(w * v));
+        out[0] = -u + k * w * s;
+        out[1] = k * column[j * 3 + 1];
+        out[2] = k * column[j * 3 + 2];
       };
       // The widest point is on the middle ring.
       const scale = 0.9 / (2 / a);
-      const h = 0.0015;
       const [p, pu, pv] = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
       const [mu, mv] = [[0, 0, 0], [0, 0, 0]];
       for (let i = 0, n = 0; i <= long; i++) {
         const t = (i / long) * 2 - 1;
         const u = end * (0.45 * t + 0.55 * t * t * t);
+        const [c, cu, cm] = offsets.map((by) => Math.cosh(a * (u + by)));
+        const [s, su, sm] = offsets.map((by) => Math.sinh(a * (u + by)));
         for (let j = 0; j <= most; j++, n++) {
-          const v = (j / most) * TAU * q;
-          point(u, v, p);
-          point(u + h, v, pu);
-          point(u - h, v, mu);
-          point(u, v + h, pv);
-          point(u, v - h, mv);
+          point(u, c, s, columns[0], j, p);
+          point(u + h, cu, su, columns[0], j, pu);
+          point(u - h, cm, sm, columns[0], j, mu);
+          point(u, c, s, columns[1], j, pv);
+          point(u, c, s, columns[2], j, mv);
           const o = n * 3;
           for (let k = 0; k < 3; k++) {
             mesh.position[o + k] = p[k] * scale;
@@ -188,6 +201,7 @@ export function hopf(): Shape {
   let last = -1;
   return {
     pose: [0.75, 0.3],
+    still: true,
     contrast: true,
     at(value) {
       const chosen = Math.min(total - 1, Math.floor(value));
@@ -204,7 +218,7 @@ export function hopf(): Shape {
 // sin x cos y + sin y cos z + sin z cos x = level. One unbroken wall that
 // divides space into two halves. Neither half can reach the other.
 export function gyroid(): Shape {
-  const size = 96;
+  const size = 84;
   const reach = 1.04;
   const wave = 7.2;
   const step = (reach * 2) / (size - 1);
@@ -216,69 +230,88 @@ export function gyroid(): Shape {
   }
   const field = new Float32Array(size ** 3);
   const slot = new Int32Array(size ** 3);
+  const [dx, dy] = [size * size, size];
+  // Only cells near the ball matter. Listing them once saves half the work.
+  const near: number[] = [];
+  for (let x = 0; x < size - 1; x++)
+    for (let y = 0; y < size - 1; y++)
+      for (let z = 0; z < size - 1; z++) {
+        const far = Math.hypot((x + 0.5) * step - reach, (y + 0.5) * step - reach, (z + 0.5) * step - reach);
+        if (far < 1 + step * 1.8) near.push(x * dx + y * dy + z);
+      }
+  const cells = Int32Array.from(near);
+  const position = new Float32Array(cells.length * 3);
+  const normal = new Float32Array(cells.length * 3);
+  const index = new Uint32Array(cells.length * 18);
 
   return {
     pose: [0.45, 0.65],
     clip: 1,
     twoTone: true,
     at(level) {
-      const at = (x: number, y: number, z: number) => (x * size + y) * size + z;
       for (let x = 0, i = 0; x < size; x++)
-        for (let y = 0; y < size; y++)
-          for (let z = 0; z < size; z++, i++) field[i] = sin[x] * cos[y] + sin[y] * cos[z] + sin[z] * cos[x] - level;
+        for (let y = 0; y < size; y++) {
+          const flat = sin[x] * cos[y] - level;
+          for (let z = 0; z < size; z++, i++) field[i] = flat + sin[y] * cos[z] + sin[z] * cos[x];
+        }
+      slot.fill(-1);
 
-      const position: number[] = [];
-      const normal: number[] = [];
-      const index: number[] = [];
-      const near = (reach + 0.02) ** 2;
       // One point in every cell the surface crosses, then pulled onto it.
-      for (let x = 0; x < size - 1; x++)
-        for (let y = 0; y < size - 1; y++)
-          for (let z = 0; z < size - 1; z++) {
-            const i = at(x, y, z);
-            slot[i] = -1;
-            let below = 0;
-            for (let c = 0; c < 8; c++) if (field[i + (c & 4 ? size * size : 0) + (c & 2 ? size : 0) + (c & 1)] < 0) below++;
-            if (below === 0 || below === 8) continue;
-            const q = [(x + 0.5) * step - reach, (y + 0.5) * step - reach, (z + 0.5) * step - reach];
-            if (q[0] ** 2 + q[1] ** 2 + q[2] ** 2 > near) continue;
-            let g = [0, 0, 1];
-            for (let pass = 0; pass < 4; pass++) {
-              const s = q.map((v) => Math.sin(v * wave));
-              const c = q.map((v) => Math.cos(v * wave));
-              const f = s[0] * c[1] + s[1] * c[2] + s[2] * c[0] - level;
-              g = [c[0] * c[1] - s[2] * s[0], c[1] * c[2] - s[0] * s[1], c[2] * c[0] - s[1] * s[2]];
-              const m = f / (g[0] ** 2 + g[1] ** 2 + g[2] ** 2 + 0.05) / wave;
-              for (let k = 0; k < 3; k++) q[k] -= g[k] * m;
-            }
-            slot[i] = position.length / 3;
-            position.push(...q);
-            const l = Math.hypot(g[0], g[1], g[2]) || 1;
-            normal.push(g[0] / l, g[1] / l, g[2] / l);
-          }
+      let points = 0;
+      for (const i of cells) {
+        const first = field[i] < 0;
+        if (
+          first === field[i + 1] < 0 && first === field[i + dy] < 0 && first === field[i + dy + 1] < 0 &&
+          first === field[i + dx] < 0 && first === field[i + dx + 1] < 0 && first === field[i + dx + dy] < 0 &&
+          first === field[i + dx + dy + 1] < 0
+        ) continue;
+        let x = ((Math.floor(i / dx) + 0.5) * step - reach) * wave;
+        let y = (((Math.floor(i / dy) % size) + 0.5) * step - reach) * wave;
+        let z = (((i % size) + 0.5) * step - reach) * wave;
+        let [gx, gy, gz] = [0, 0, 1];
+        for (let pass = 0; pass < 3; pass++) {
+          const [sx, cx, sy, cy, sz, cz] = [Math.sin(x), Math.cos(x), Math.sin(y), Math.cos(y), Math.sin(z), Math.cos(z)];
+          gx = cx * cy - sz * sx;
+          gy = cy * cz - sx * sy;
+          gz = cz * cx - sy * sz;
+          const m = (sx * cy + sy * cz + sz * cx - level) / (gx * gx + gy * gy + gz * gz + 0.05);
+          x -= gx * m;
+          y -= gy * m;
+          z -= gz * m;
+        }
+        const o = points * 3;
+        position[o] = x / wave;
+        position[o + 1] = y / wave;
+        position[o + 2] = z / wave;
+        setNormal(normal, o, gx, gy, gz);
+        slot[i] = points++;
+      }
+
       // Join the four cells around every edge the surface crosses.
-      const strides = [size * size, size, 1];
-      for (let x = 1; x < size - 1; x++)
-        for (let y = 1; y < size - 1; y++)
-          for (let z = 1; z < size - 1; z++) {
-            const i = at(x, y, z);
-            for (let axis = 0; axis < 3; axis++) {
-              const inside = field[i] < 0;
-              if (inside === field[i + strides[axis]] < 0) continue;
-              const u = strides[(axis + 1) % 3];
-              const v = strides[(axis + 2) % 3];
-              const [a, b, c, d] = [slot[i - u - v], slot[i - v], slot[i], slot[i - u]];
-              if (a < 0 || b < 0 || c < 0 || d < 0) continue;
-              if (inside) index.push(a, b, c, a, c, d);
-              else index.push(a, c, b, a, d, c);
-            }
-          }
-      const points = position.length / 3;
+      let f = 0;
+      const join = (i: number, along: number, u: number, v: number) => {
+        const inside = field[i] < 0;
+        if (inside === field[i + along] < 0) return;
+        const [a, b, c, d] = [slot[i - u - v], slot[i - v], slot[i], slot[i - u]];
+        if (a < 0 || b < 0 || c < 0 || d < 0) return;
+        index[f++] = a;
+        index[f++] = inside ? b : c;
+        index[f++] = inside ? c : b;
+        index[f++] = a;
+        index[f++] = inside ? c : d;
+        index[f++] = inside ? d : c;
+      };
+      for (const i of cells) {
+        if (slot[i] < 0 || i < dx + dy + 1) continue;
+        join(i, dx, dy, 1);
+        join(i, dy, 1, dx);
+        join(i, 1, dx, dy);
+      }
       return {
-        position: new Float32Array(position),
-        normal: new Float32Array(normal),
+        position: position.subarray(0, points * 3),
+        normal: normal.subarray(0, points * 3),
         tone: new Float32Array(points),
-            index: new Uint32Array(index),
+        index: index.subarray(0, f),
       };
     },
   };

@@ -12,15 +12,15 @@ interface Props {
 }
 
 const { shape, alt, slider, wide = false } = Astro.props;
+// These are drawn in the opposite tone to the page, so they need two stills.
+const contrast = shape === "hopf" || shape === "knot";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <figure class:list={["object", { wide }]} data-shape={shape}>
   <div class="stage">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset={`${base}/objects/${shape}-dark.webp`} />
-      <img src={`${base}/objects/${shape}.webp`} alt={alt} width="1100" height="1100" />
-    </picture>
+    <img class:list={{ day: contrast }} src={`${base}/objects/${shape}.webp`} alt={alt} width="1100" height="1100" loading="lazy" />
+    {contrast && <img class="night" src={`${base}/objects/${shape}-dark.webp`} alt={alt} width="1100" height="1100" loading="lazy" />}
     <canvas tabindex="0" role="application" aria-label={`${alt} Use the arrow keys to turn it.`} hidden></canvas>
   </div>
   <figcaption class="small">
@@ -39,6 +39,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   img { object-fit: contain; }
   canvas { cursor: grab; touch-action: pan-y; border-radius: 4px; }
   canvas:active { cursor: grabbing; }
+  /* Only the picture that is displayed is downloaded. */
+  .night { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .night { display: block; }
+    :global(:root:not([data-theme="light"])) .day { display: none; }
+  }
+  :global(:root[data-theme="dark"]) .night { display: block; }
+  :global(:root[data-theme="dark"]) .day { display: none; }
   .live img { visibility: hidden; }
   .object:not(.live) .hint { display: none; }
 
@@ -73,9 +81,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         const label = figure.querySelector("label")!;
         canvas.hidden = false;
         try {
-          const works = view(canvas, label.querySelector("input")!, shapes[figure.dataset.shape as ShapeName](), () => {
-            figure.classList.add("live");
-            label.hidden = false;
+          const works = view(canvas, label.querySelector("input")!, shapes[figure.dataset.shape as ShapeName](), (live) => {
+            figure.classList.toggle("live", live);
+            label.hidden = !live;
           });
           canvas.hidden = !works;
         } catch (error) {

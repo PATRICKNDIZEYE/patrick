@@ -169,7 +169,7 @@ const KEY = (() => {
   return v.map((x) => x / l);
 })();
 
-export function view(canvas: HTMLCanvasElement, slider: HTMLInputElement, shape: Shape, ready: () => void): boolean {
+export function view(canvas: HTMLCanvasElement, slider: HTMLInputElement, shape: Shape, show: (live: boolean) => void): boolean {
   const gl = canvas.getContext("webgl2", { antialias: true, alpha: true, powerPreference: "high-performance" });
   if (!gl) return false;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -192,6 +192,7 @@ export function view(canvas: HTMLCanvasElement, slider: HTMLInputElement, shape:
   let turn = multiply(aroundX(shape.pose[0]), aroundY(shape.pose[1]));
   let spin = [0, 0];
   let held = false;
+  let pointer = -1;
   let visible = false;
   let dirty = true;
   let frame = 0;
@@ -257,8 +258,9 @@ export function view(canvas: HTMLCanvasElement, slider: HTMLInputElement, shape:
       const start = new Float32Array(points * 8);
       for (const buffer of light) load(buffer, start);
       looks = 0;
-    } else {
-      looks = Math.min(looks, 90);
+    } else if (!shape.still) {
+      // Light from the old form is soon outweighed by light on the new one.
+      looks = Math.min(looks, 16);
     }
     gl!.bindBuffer(gl!.ARRAY_BUFFER, null);
     stale = false;
@@ -357,7 +359,7 @@ export function view(canvas: HTMLCanvasElement, slider: HTMLInputElement, shape:
       dirty = false;
       if (!shown && looks >= 48) {
         shown = true;
-        ready();
+        show(true);
       }
     }
     wake();
@@ -371,15 +373,16 @@ export function view(canvas: HTMLCanvasElement, slider: HTMLInputElement, shape:
   // Turning by hand. Vertical swipes on a phone still scroll the page.
   let last = { x: 0, y: 0, t: 0 };
   canvas.addEventListener("pointerdown", (e) => {
-    if (e.button) return;
+    if (e.button || held) return;
     held = true;
+    pointer = e.pointerId;
     spin = [0, 0];
     last = { x: e.clientX, y: e.clientY, t: e.timeStamp };
     canvas.setPointerCapture(e.pointerId);
     wake();
   });
   canvas.addEventListener("pointermove", (e) => {
-    if (!held) return;
+    if (!held || e.pointerId !== pointer) return;
     const scale = 3.4 / Math.min(canvas.clientWidth, canvas.clientHeight);
     const x = (e.clientX - last.x) * scale;
     const y = (e.clientY - last.y) * scale;
@@ -392,7 +395,7 @@ export function view(canvas: HTMLCanvasElement, slider: HTMLInputElement, shape:
     wake();
   });
   const release = (e: PointerEvent) => {
-    if (!held) return;
+    if (!held || e.pointerId !== pointer) return;
     held = false;
     if (e.timeStamp - last.t > 80) spin = [0, 0];
     spin = spin.map((v) => Math.max(-9, Math.min(9, v)));
@@ -433,7 +436,11 @@ export function view(canvas: HTMLCanvasElement, slider: HTMLInputElement, shape:
     before = performance.now();
     wake();
   }, { rootMargin: "120px" }).observe(canvas);
-  canvas.addEventListener("webglcontextlost", (e) => e.preventDefault());
+  canvas.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    shown = false;
+    show(false);
+  });
   canvas.addEventListener("webglcontextrestored", () => {
     setUp();
     wake();
