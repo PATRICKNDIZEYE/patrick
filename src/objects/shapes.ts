@@ -229,8 +229,8 @@ export function hopf(): Shape {
     sources,
     facts(ring) {
       const { latitude, longitude } = sources[ring];
-      const north = `${Math.abs(latitude).toFixed(0)}° ${latitude < 0 ? "S" : "N"}`;
-      const east = `${Math.abs(longitude).toFixed(0)}° ${longitude < 0 ? "W" : "E"}`;
+      const north = `${Math.abs(latitude).toFixed(0)}°\u00a0${latitude < 0 ? "S" : "N"}`;
+      const east = `${Math.abs(longitude).toFixed(0)}°\u00a0${longitude < 0 ? "W" : "E"}`;
       return `Ring ${ring + 1} of ${total} is everything that lands on the point ${north}, ${east}.`;
     },
     pose: [0.75, 0.3],
