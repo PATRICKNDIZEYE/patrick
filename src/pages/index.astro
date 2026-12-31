@@ -13,16 +13,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 <Base background="home">
   <section class="intro">
     <div class="who">
-      <h1>I'm Patrick, a software engineer. I like taking a thing from first idea to daily use.</h1>
+      <h1>I'm Patrick, a software engineer. I take things from first idea to daily use.</h1>
       <p>
-        That means I end up doing a bit of everything: talking to the people who need it, designing the
-        product, building the systems underneath, training the models, and supporting it once it's live.
-      </p>
-      <p>
-        I founded <a href={`${base}/work/impactmel/`}>ImpactMEL</a>, reporting software for NGOs and public
-        programmes. I'm building <a href={`${base}/work/compact/`}>Compact</a>, an email app for the Mac. At
-        AzulTech I work on <a href={`${base}/work/civil-registration/`}>machine learning that reads
-        handwriting</a>.
+        I founded <a href={`${base}/work/impactmel/`}>ImpactMEL</a>, I'm building{" "}
+        <a href={`${base}/work/compact/`}>Compact</a>, and at AzulTech I work on{" "}
+        <a href={`${base}/work/civil-registration/`}>machine learning that reads handwriting</a>.
       </p>
       <p><a href={`mailto:${links.email}`}>{links.email}</a></p>
     </div>
@@ -95,12 +90,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 <style>
   section + section { margin-top: var(--gap); }
 
-  .intro {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 2.5rem clamp(2rem, 4vw, 4rem);
-    align-items: start;
-  }
+  .who { max-width: 36rem; min-height: min(30rem, 60svh); }
   .who p { margin-top: 1.25rem; }
 
   article + article { margin-top: var(--gap); }
@@ -114,17 +104,4 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   #background h3 { margin: 3rem 0 1.25rem; }
   #background :global(ul h3) { margin: 0; }
   #contact p { margin-top: 0.75rem; max-width: var(--measure); }
-
-  /* The words about the object sit under the introduction, with the object
-     beside both. */
-  @media (min-width: 1100px) {
-    .intro { grid-template-rows: auto 1fr; }
-    .intro :global(.object) { display: contents; }
-    .intro :global(.stage) { grid-area: 1 / 2 / 3 / 3; }
-    .intro :global(figcaption) { grid-area: 2 / 1; margin: 0; }
-  }
-  @media (max-width: 1099.98px) {
-    .intro { grid-template-columns: 1fr; }
-    .who { max-width: 42rem; }
-  }
 </style>
