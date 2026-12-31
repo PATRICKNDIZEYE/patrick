@@ -9,7 +9,20 @@ export interface Mesh {
   index: Uint32Array;
 }
 
+/** The one number in the equation that visitors can change. */
+export interface Dial {
+  min: number;
+  max: number;
+  step: number;
+  start: number;
+  /** How the number is written in the equation. */
+  write(value: number): string;
+}
+
 export interface Shape {
+  dial: Dial;
+  /** What is true of the shape as last built, in a few words. */
+  facts(value: number): string;
   /** Returns the same arrays each time unless the number of points changes. */
   at(value: number): Mesh;
   /** Starting orientation: turn around x, then y. */
@@ -60,6 +73,9 @@ export function breather(): Shape {
   }
 
   return {
+    dial: { min: 3, max: 14, step: 1, start: 6, write: String },
+    // The bulge repeats every pi / w, and the seam meets after n full turns.
+    facts: (n) => `Frequency ${n - 1}/${n}. ${2 * (n - 1)} lobes. The seam closes after ${n} turns.`,
     pose: [0.42, 0.9],
     twoTone: true,
     at(value) {
