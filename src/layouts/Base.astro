@@ -5,17 +5,22 @@ import { caseStudies, links } from "../data/profile";
 interface Props {
   title?: string;
   description?: string;
+  /** Which picture in public/share is shown when the page is shared. */
+  share?: string;
+  shareAlt?: string;
 }
 
 const {
-  title = "Patrick Ndizeye, software engineer",
-  description = "I take software from first idea to daily use: product, systems and machine learning. Founder of ImpactMEL and maker of Compact.",
+  title = "Patrick Ndizeye, software engineer and founder",
+  description = "I take software from first idea to daily use. Founder of ImpactMEL, maker of Compact, and working on machine learning that reads handwriting.",
+  share = "home",
+  shareAlt = "Patrick Ndizeye, software engineer and founder, beside a black and white mathematical sculpture.",
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const path = Astro.url.pathname.replace(/\/$/, "");
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const shareImage = new URL(`${base}/images/share.png`, Astro.site);
+const shareImage = new URL(`${base}/share/${share}.png`, Astro.site);
 
 const person = {
   "@context": "https://schema.org",
@@ -47,8 +52,20 @@ const person = {
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Patrick Ndizeye" />
+    <meta property="og:locale" content="en" />
     <meta property="og:image" content={shareImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@pndize" />
+    <meta name="twitter:creator" content="@pndize" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareAlt} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>

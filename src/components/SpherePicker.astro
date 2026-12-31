@@ -1,0 +1,40 @@
+---
+// The sphere seen from above its north pole, flattened so that distance from
+// the centre is distance from the pole. Each dot owns one ring.
+interface Props {
+  sources: { latitude: number; longitude: number }[];
+  start: number;
+}
+
+const { sources, start } = Astro.props;
+const reach = 112; // degrees from the pole at the edge of the drawing
+const at = (fromPole: number, longitude: number) => {
+  const r = (fromPole / reach) * 100;
+  const a = (longitude * Math.PI) / 180;
+  return { x: +(r * Math.sin(a)).toFixed(2), y: +(-r * Math.cos(a)).toFixed(2) };
+};
+---
+
+<div class="sphere" inert role="slider" tabindex="0" aria-label="Point on the sphere" aria-valuemin="1" aria-valuemax={sources.length} aria-valuenow={start + 1}>
+  <svg viewBox="-104 -104 208 208" aria-hidden="true">
+    {[30, 60, 90].map((d) => <circle class:list={["line", { equator: d === 90 }]} r={(d / reach) * 100} />)}
+    {[0, 45, 90, 135].map((a) => {
+      const [p, q] = [at(reach, a), at(reach, a + 180)];
+      return <line class="line" x1={p.x} y1={p.y} x2={q.x} y2={q.y} />;
+    })}
+    {sources.map(({ latitude, longitude }, i) => {
+      const { x, y } = at(90 - latitude, longitude);
+      return <circle class="dot" cx={x} cy={y} r="4" data-on={i === start ? "" : undefined} />;
+    })}
+  </svg>
+</div>
+
+<style>
+  .sphere { width: 11rem; cursor: crosshair; touch-action: none; border-radius: 50%; }
+  svg { display: block; width: 100%; }
+  .line { fill: none; stroke: var(--line); stroke-width: 1; }
+  .equator { stroke: var(--soft); }
+  .dot { fill: var(--soft); }
+  .dot[data-on] { fill: var(--ground); stroke: var(--ink); stroke-width: 3; r: 6px; }
+  .sphere[inert] { opacity: 0.7; }
+</style>

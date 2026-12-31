@@ -1,7 +1,8 @@
-// Checks the built site: internal links and files exist, images have alt text,
+// Checks the built site: internal links and files exist, images have alt text, link previews are complete,
 // and the copy follows the house rules (no dashes, no tech stacks).
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import sharp from "sharp";
 
 const BASE = "/patrick";
 const STACK = /\b(TypeScript|JavaScript|React|Node\.js|Postgres\w*|Python|Docker|Rust|SQLite|SwiftUI)\b/;
@@ -34,6 +35,28 @@ for (const [page, source] of html) {
   const stack = text.replace(/<[^>]+>/g, " ").match(STACK);
   if (stack) problems.push(`${page}: names a technology (${stack[0]})`);
 }
+
+// Link previews: the picture must exist, be the size that apps expect, and be
+// small enough for WhatsApp, which drops large ones.
+const shared = new Set();
+for (const [page, source] of html) {
+  const tag = (name) => source.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)"`))?.[1];
+  const about = tag("og:description") ?? "";
+  if (about.length < 50 || about.length > 200) problems.push(`${page}: preview text is ${about.length} characters`);
+  if ((tag("og:title") ?? "").length > 70) problems.push(`${page}: preview title is too long`);
+  for (const name of ["og:url", "og:image:alt", "twitter:card"]) if (!tag(name)) problems.push(`${page}: no ${name}`);
+  const image = tag("og:image");
+  const file = image && target(new URL(image).pathname);
+  if (!file || !existsSync(file)) {
+    problems.push(`${page}: preview picture is missing`);
+    continue;
+  }
+  shared.add(file);
+  const { width, height } = await sharp(file).metadata();
+  if (width !== 1200 || height !== 630) problems.push(`${page}: preview picture is ${width}x${height}`);
+  if (statSync(file).size > 300_000) problems.push(`${page}: preview picture is over 300 KB`);
+}
+if (shared.size < 4) problems.push("Pages are sharing the same preview picture");
 
 if (problems.length) {
   console.error(problems.join("\n"));

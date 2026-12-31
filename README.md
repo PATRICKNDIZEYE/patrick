@@ -6,7 +6,7 @@ My website: **https://patrickndizeye.github.io/patrick/**
 npm install
 npm run dev       # http://localhost:4321/patrick/
 npm run build     # writes the static site to dist/
-npm run check     # builds, then checks links, images and copy rules
+npm run check     # builds, then checks links, images, link previews and copy rules
 ```
 
 Pushing to `main` deploys to GitHub Pages. Pull requests run the same checks without deploying.
@@ -17,7 +17,8 @@ Pushing to `main` deploys to GitHub Pages. Pull requests run the same checks wit
 | Home page | `src/pages/index.astro` |
 | Case studies | `src/pages/work/` |
 | Colours, type and spacing | `src/styles/global.css` |
-| The 3D objects | The maths is in `src/objects/shapes.ts`, the drawing in `src/objects/viewer.ts` |
+| The 3D objects | The maths is in `src/objects/shapes.ts`, the drawing in `src/objects/viewer.ts`, the words in `src/components/objects/` |
+| Link previews | `scripts/share.mjs`, then run it |
 
 ## Sources
 

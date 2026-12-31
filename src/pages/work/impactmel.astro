@@ -1,6 +1,6 @@
 ---
 import Study from "../../layouts/Study.astro";
-import MathObject from "../../components/MathObject.astro";
+import Hopf from "../../components/objects/Hopf.astro";
 import Figure from "../../components/Figure.astro";
 import { links } from "../../data/profile";
 import phone from "../../assets/impactmel-phone.webp";
@@ -27,13 +27,7 @@ import hash from "../../assets/impactmel-hash.webp";
     the figures, approve them and write the report.
   </p>
 
-  <MathObject
-    shape="hopf" wide slot="object"
-    alt="Dozens of thin rings, all linked through one another, with one picked out."
-    slider={{ label: "Follow one ring", min: 0, max: 37, step: 1, value: 28 }}
-  >
-    The Hopf fibration. Every ring belongs to a single point on a sphere, so any ring can be traced back to where it came from.
-  </MathObject>
+  <Hopf wide slot="object" />
 
   <h2>The problem</h2>
   <p>

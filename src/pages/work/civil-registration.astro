@@ -1,6 +1,6 @@
 ---
 import Study from "../../layouts/Study.astro";
-import MathObject from "../../components/MathObject.astro";
+import Knot from "../../components/objects/Knot.astro";
 ---
 
 <Study
@@ -17,13 +17,7 @@ import MathObject from "../../components/MathObject.astro";
     pages into records that public services can use.
   </p>
 
-  <MathObject
-    shape="knot" wide slot="object"
-    alt="A single closed line wound evenly around a ring."
-    slider={{ label: "Loose to ordered", min: 0, max: 1, step: 0.001, value: 1 }}
-  >
-    One line that starts as a tangle and settles into a torus knot, 3 times around and 8 times through. Pull the slider back to undo it.
-  </MathObject>
+  <Knot wide slot="object" />
 
   <h2>Reading is the first half</h2>
   <p>

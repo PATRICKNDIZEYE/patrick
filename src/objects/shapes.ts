@@ -9,9 +9,24 @@ export interface Mesh {
   index: Uint32Array;
 }
 
+/** The one number in the equation that visitors can change. */
+export interface Dial {
+  min: number;
+  max: number;
+  step: number;
+  start: number;
+  /** How the number is written in the equation. */
+  write(value: number): string;
+}
+
 export interface Shape {
+  dial: Dial;
+  /** What is true of the shape as last built, in a few words. */
+  facts(value: number): string;
   /** Returns the same arrays each time unless the number of points changes. */
   at(value: number): Mesh;
+  /** Points on a sphere to choose from, for the shape that has them. */
+  sources?: { latitude: number; longitude: number }[];
   /** Starting orientation: turn around x, then y. */
   pose: [number, number];
   /** Points further from the centre than this are cut away. */
@@ -60,6 +75,9 @@ export function breather(): Shape {
   }
 
   return {
+    dial: { min: 3, max: 14, step: 1, start: 6, write: String },
+    // The bulge repeats every pi / w, and the seam meets after n full turns.
+    facts: (n) => `Frequency ${n - 1}/${n}. ${2 * (n - 1)} lobes. The seam closes after ${n} turns.`,
     pose: [0.42, 0.9],
     twoTone: true,
     at(value) {
@@ -178,6 +196,13 @@ export function hopf(): Shape {
     { height: 0.6, rings: 12, arc: 1 },
     { height: 0.86, rings: 18, arc: 1 },
   ];
+  // Where each ring comes from on the ordinary sphere, in degrees.
+  const sources = layers.flatMap(({ height, rings, arc }) =>
+    Array.from({ length: rings }, (_, r) => ({
+      latitude: 90 - (2 * height * 360) / TAU,
+      longitude: ((((r / rings) * arc + (height * 2) / TAU) * 360 + 180) % 360) - 180,
+    }))
+  );
   const total = layers.reduce((sum, l) => sum + l.rings, 0);
   const along = 180;
   const { mesh, path, sweep, ring } = tubes(total, along, 14);
@@ -200,6 +225,14 @@ export function hopf(): Shape {
   }
   let last = -1;
   return {
+    dial: { min: 0, max: total - 1, step: 1, start: 28, write: (ring) => String(ring + 1) },
+    sources,
+    facts(ring) {
+      const { latitude, longitude } = sources[ring];
+      const north = `${Math.abs(latitude).toFixed(0)}°\u00a0${latitude < 0 ? "S" : "N"}`;
+      const east = `${Math.abs(longitude).toFixed(0)}°\u00a0${longitude < 0 ? "W" : "E"}`;
+      return `Ring ${ring + 1} of ${total} is everything that lands on the point ${north}, ${east}.`;
+    },
     pose: [0.75, 0.3],
     still: true,
     contrast: true,
@@ -240,11 +273,18 @@ export function gyroid(): Shape {
         if (far < 1 + step * 1.8) near.push(x * dx + y * dy + z);
       }
   const cells = Int32Array.from(near);
+  const within = near.filter((i) => {
+    const [x, y, z] = [Math.floor(i / dx), Math.floor(i / dy) % size, i % size];
+    return Math.hypot(x * step - reach, y * step - reach, z * step - reach) < 1;
+  });
+  let share = 0.5; // of the ball, on the side where the left of the equation is below c
   const position = new Float32Array(cells.length * 3);
   const normal = new Float32Array(cells.length * 3);
   const index = new Uint32Array(cells.length * 18);
 
   return {
+    dial: { min: -0.9, max: 0.9, step: 0.01, start: 0, write: (c) => (c < 0 ? `\u2212${(-c).toFixed(2)}` : c.toFixed(2)) },
+    facts: () => `The black side holds ${(share * 100).toFixed(1)}% of the ball, the pale side ${(100 - share * 100).toFixed(1)}%.`,
     pose: [0.45, 0.65],
     clip: 1,
     twoTone: true,
@@ -254,6 +294,9 @@ export function gyroid(): Shape {
           const flat = sin[x] * cos[y] - level;
           for (let z = 0; z < size; z++, i++) field[i] = flat + sin[y] * cos[z] + sin[z] * cos[x];
         }
+      let below = 0;
+      for (const i of within) if (field[i] < 0) below++;
+      share = below / within.length;
       slot.fill(-1);
 
       // One point in every cell the surface crosses, then pulled onto it.
@@ -318,7 +361,7 @@ export function gyroid(): Shape {
 }
 
 // A line wound 3 times around a ring and 8 times through it, plus a handful of
-// loose waves that fade as the slider moves towards order.
+// loose waves that fade as the noise is turned down.
 export function knot(): Shape {
   const along = 900;
   const { mesh, path, sweep } = tubes(1, along, 20);
@@ -327,10 +370,14 @@ export function knot(): Shape {
     [7, 0.13, 5.5, 2.9, 0.2], [11, 0.07, 2.4, 1.1, 5.8], [17, 0.03, 0.9, 4.4, 2.6],
   ];
   return {
+    dial: { min: 0, max: 1, step: 0.01, start: 0, write: (noise) => noise.toFixed(2) },
+    facts: (noise) =>
+      noise === 0
+        ? "One closed line, 3 times around and 8 times through. Any drawing of it needs at least 16 crossings."
+        : `Six random waves added at ${Math.round(noise * 100)}% strength. The 3 and the 8 are still in there.`,
     pose: [1.15, 0.2],
     contrast: true,
-    at(order) {
-      const loose = (1 - order) ** 1.6;
+    at(loose) {
       for (let i = 0; i <= along; i++) {
         const t = (i / along) * TAU;
         const r = 0.62 + 0.27 * Math.cos(8 * t);
