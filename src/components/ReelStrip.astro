@@ -1,0 +1,267 @@
+---
+// Displays three cards side by side on desktop and as a swipeable horizontal
+// snap reel on narrow screens, with keyboard and button controls.
+interface Props {
+  label: string;
+  items: string[];
+  class?: string;
+}
+
+const { label, items, class: className } = Astro.props;
+---
+
+<div class:list={["reel", className]} role="region" aria-roledescription="carousel" aria-label={label}>
+  <div class="reel-track" tabindex="0" role="group" aria-label={`${label} slides`}>
+    <slot />
+  </div>
+
+  <div class="reel-controls">
+    <div class="reel-dots" role="group" aria-label={`Choose ${label.toLowerCase()}`}>
+      {items.map((name, i) => (
+        <button
+          type="button"
+          class="reel-dot"
+          data-index={i}
+          aria-label={`Show ${name} (${i + 1} of ${items.length})`}
+          aria-current={i === 0 ? "true" : undefined}
+        ></button>
+      ))}
+    </div>
+    <div class="reel-arrows">
+      <button type="button" class="reel-btn" data-direction="previous" aria-label={`Previous ${label.toLowerCase()}`}>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <button type="button" class="reel-btn" data-direction="next" aria-label={`Next ${label.toLowerCase()}`}>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <p class="sr-only reel-status" role="status" aria-live="polite"></p>
+</div>
+
+<style>
+  .reel-track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .reel-controls {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .reel-track {
+      position: relative;
+      display: flex;
+      gap: 0.875rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      padding: 2px;
+      margin: -2px;
+      scroll-padding-inline-start: 2px;
+      touch-action: manipulation;
+    }
+    .reel-track::-webkit-scrollbar {
+      display: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .reel-track {
+        scroll-behavior: smooth;
+      }
+    }
+
+    .reel-track > :global(*) {
+      flex: 0 0 84%;
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+
+    .reel-controls {
+      margin-top: 0.875rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .reel-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.125rem;
+    }
+
+    .reel-dot {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      touch-action: manipulation;
+    }
+    .reel-dot::before {
+      content: "";
+      width: 8px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--line);
+      transition: width 180ms ease, background-color 180ms ease;
+    }
+    .reel-dot[aria-current="true"]::before {
+      width: 20px;
+      background: var(--ink);
+    }
+
+    .reel-arrows {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .reel-btn {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      touch-action: manipulation;
+      transition: border-color 150ms ease, opacity 150ms ease;
+    }
+    .reel-btn:hover:not(:disabled) {
+      border-color: var(--ink);
+    }
+    .reel-btn:disabled {
+      color: var(--soft);
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+</style>
+
+<script>
+  for (const reel of document.querySelectorAll<HTMLElement>(".reel")) {
+    const track = reel.querySelector<HTMLElement>(".reel-track");
+    const dots = [...reel.querySelectorAll<HTMLButtonElement>(".reel-dot")];
+    const prev = reel.querySelector<HTMLButtonElement>('[data-direction="previous"]');
+    const next = reel.querySelector<HTMLButtonElement>('[data-direction="next"]');
+    const status = reel.querySelector<HTMLElement>(".reel-status");
+    if (!track || !prev || !next || !status) continue;
+
+    const slides = [...track.children] as HTMLElement[];
+    if (slides.length < 2) continue;
+
+    let active = 0;
+    let settled = 0;
+    let pending: number | null = null;
+    let raf = 0;
+    let fallbackTimer = 0;
+
+    const slideOffset = (index: number) => slides[index].offsetLeft - slides[0].offsetLeft;
+
+    const nearestIndex = () => {
+      const x = track.scrollLeft;
+      let best = 0;
+      let min = Infinity;
+      for (let i = 0; i < slides.length; i++) {
+        const d = Math.abs(slideOffset(i) - x);
+        if (d < min) {
+          min = d;
+          best = i;
+        }
+      }
+      return best;
+    };
+
+    const setActiveDot = (index: number) => {
+      if (index === active) return;
+      active = index;
+      dots.forEach((dot, i) => {
+        if (i === index) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+    };
+
+    const syncButtons = (index: number) => {
+      const prevDisabled = index <= 0;
+      const nextDisabled = index >= slides.length - 1;
+      const focused = document.activeElement;
+      prev.disabled = prevDisabled;
+      next.disabled = nextDisabled;
+      if (prevDisabled && focused === prev) next.focus();
+      if (nextDisabled && focused === next) prev.focus();
+    };
+
+    const goTo = (index: number, instant = false) => {
+      const target = Math.max(0, Math.min(slides.length - 1, index));
+      pending = target;
+      setActiveDot(target);
+      syncButtons(target);
+      track.scrollTo({ left: slideOffset(target), behavior: instant ? "instant" : "auto" });
+      if (instant) {
+        settled = target;
+        pending = null;
+      }
+    };
+
+    const revealHash = () => {
+      const id = location.hash.slice(1);
+      if (!id) return;
+      const idx = slides.findIndex((slide) => slide.id === id);
+      if (idx !== -1 && track.scrollWidth > track.clientWidth + 1) {
+        goTo(idx, true);
+      }
+    };
+
+    const onSettle = () => {
+      const current = nearestIndex();
+      if (pending !== null && current !== pending) {
+        if (Math.abs(track.scrollLeft - slideOffset(pending)) > 4) return;
+      }
+      pending = null;
+      setActiveDot(current);
+      syncButtons(current);
+      if (current !== settled) {
+        settled = current;
+        const label = slides[current].getAttribute("aria-label") || `${current + 1} of ${slides.length}`;
+        status.textContent = `Showing ${label}`;
+      }
+    };
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener("click", () => goTo(i));
+    });
+    prev.addEventListener("click", () => goTo((pending ?? nearestIndex()) - 1));
+    next.addEventListener("click", () => goTo((pending ?? nearestIndex()) + 1));
+
+    const supportsScrollEnd = "onscrollend" in window;
+    track.addEventListener("scroll", () => {
+      if (pending === null && !raf) {
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          setActiveDot(nearestIndex());
+        });
+      }
+      if (!supportsScrollEnd) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = window.setTimeout(onSettle, 120);
+      }
+    }, { passive: true });
+
+    if (supportsScrollEnd) {
+      track.addEventListener("scrollend", onSettle);
+    }
+
+    syncButtons(0);
+    revealHash();
+    window.addEventListener("hashchange", revealHash);
+  }
+</script>
