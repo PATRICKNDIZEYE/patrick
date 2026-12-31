@@ -30,6 +30,7 @@ html {
 }
 
 body {
+  position: relative;
   background: var(--ground);
   color: var(--ink);
   font: 400 var(--body) / 1.6 "Schibsted Grotesk Variable", system-ui, sans-serif;
