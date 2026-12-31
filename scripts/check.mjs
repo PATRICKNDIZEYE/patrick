@@ -57,6 +57,9 @@ for (const [page, source] of html) {
   if (statSync(file).size > 300_000) problems.push(`${page}: preview picture is over 300 KB`);
 }
 if (shared.size < 4) problems.push("Pages are sharing the same preview picture");
+const notFound = html.get("404.html") ?? "";
+if (!/<meta name="robots" content="noindex"/.test(notFound)) problems.push("404.html: missing noindex");
+if (/<link rel="canonical"/.test(notFound)) problems.push("404.html: should not have a canonical link");
 
 if (problems.length) {
   console.error(problems.join("\n"));
