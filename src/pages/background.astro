@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import { awards, education, experience } from "../data/profile";
+
+const groups = [
+  { title: "Experience", entries: experience },
+  { title: "Education", entries: education },
+  { title: "Awards", entries: awards },
+];
+---
+
+<Base
+  title="Background, Patrick Ndizeye"
+  description="Where Patrick Ndizeye has worked and studied, and the awards along the way."
+  background="work"
+>
+  <h1>Background</h1>
+  {groups.map(({ title, entries }) => (
+    <section>
+      <h2>{title}</h2>
+      <ul>
+        {entries.map(({ when, title, detail }) => (
+          <li>
+            <h3>{title}</h3>
+            {(when || detail) && <p class="soft small">{[when, detail].filter(Boolean).join(". ")}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+
+<style>
+  section { margin-top: 2.75rem; max-width: var(--measure); }
+  ul { margin-top: 1rem; display: grid; gap: 1.1rem; }
+</style>
