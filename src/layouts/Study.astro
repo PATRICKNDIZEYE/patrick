@@ -16,7 +16,7 @@ const next = caseStudies[(caseStudies.findIndex((s) => s.slug === slug) + 1) % c
 
 <Base title={`${heading}, by Patrick Ndizeye`} description={description} background="work" share={slug} shareAlt={`${heading}. ${description}`}>
   <article>
-    <h1>{heading}</h1>
+    <h1 style={`view-transition-name:work-${slug}`}>{heading}</h1>
     <div class="lead"><slot name="lead" /></div>
     <dl class="small">
       {facts.map(([term, value]) => <div><dt class="soft">{term}</dt><dd>{value}</dd></div>)}
@@ -27,6 +27,8 @@ const next = caseStudies[(caseStudies.findIndex((s) => s.slug === slug) + 1) % c
 </Base>
 
 <style>
+  /* The title travels from the project's name on the home page. */
+  h1 { width: fit-content; view-transition-class: title; }
   .lead { margin-top: 1rem; font-size: 1.25rem; line-height: 1.5; max-width: 42rem; }
   dl { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
   dl div { max-width: 17rem; }

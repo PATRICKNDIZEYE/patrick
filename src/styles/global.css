@@ -72,3 +72,13 @@ img { display: block; max-width: 100%; height: auto; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Pages cross-fade into each other, and a title travels from the link that
+   opened it. Browsers without this simply load the page as usual. */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: 240ms; }
+::view-transition-old(.title),
+::view-transition-new(.title) { width: auto; height: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
