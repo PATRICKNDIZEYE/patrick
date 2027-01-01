@@ -29,21 +29,9 @@ html {
   scroll-padding-top: 2rem;
 }
 
-/* The home page moves one full-screen slide at a time. */
-.feed {
-  scroll-snap-type: y mandatory;
-  scroll-padding-top: 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .feed { scroll-behavior: smooth; }
-}
-/* On a very short screen the slides scroll freely, so nothing is cut off. */
-@media (max-height: 500px) {
-  .feed { scroll-snap-type: none; }
-}
-
 body {
   position: relative;
+  min-height: 100svh;
   background: var(--ground);
   color: var(--ink);
   font: 400 var(--body) / 1.6 "Schibsted Grotesk Variable", system-ui, sans-serif;
