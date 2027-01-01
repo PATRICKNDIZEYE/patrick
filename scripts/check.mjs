@@ -58,15 +58,12 @@ for (const [page, source] of html) {
 }
 if (shared.size < 4) problems.push("Pages are sharing the same preview picture");
 
-// The home page feed: every slide has a mark, in the same order.
+// The home page is the only index, so it must link to every other page.
 const home = html.get("index.html") ?? "";
-const slideIds = [...home.matchAll(/<section\b[^>]*>/g)]
-  .filter(([tag]) => tag.includes("data-slide"))
-  .map(([tag]) => tag.match(/\sid="([^"]+)"/)?.[1]);
-const rail = home.match(/<nav class="rail"[\s\S]*?<\/nav>/)?.[0] ?? "";
-const markIds = [...rail.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
-if (!slideIds.length || slideIds.join() !== markIds.join()) {
-  problems.push(`index.html: slides (${slideIds}) and marks (${markIds}) do not match`);
+for (const page of pages) {
+  if (page === "index.html" || page === "404.html") continue;
+  const path = `${BASE}/${page.replace(/index\.html$/, "")}`;
+  if (!home.includes(`href="${path}"`)) problems.push(`index.html: no link to ${path}`);
 }
 
 const notFound = html.get("404.html") ?? "";

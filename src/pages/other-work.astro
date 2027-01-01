@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import { otherWork } from "../data/profile";
+---
+
+<Base
+  title="Other work, Patrick Ndizeye"
+  description="Other software by Patrick Ndizeye: public service systems, telemedicine and open source."
+  background="work"
+>
+  <h1>Other work</h1>
+  <ul>
+    {otherWork.map(({ when, title, detail, href }) => (
+      <li>
+        <h2>{href ? <a href={href}>{title}</a> : title}</h2>
+        <p class="soft small">{[when, detail].filter(Boolean).join(". ")}</p>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  ul { margin-top: 2.5rem; display: grid; gap: 1.5rem; max-width: var(--measure); }
+  h2 { font-size: var(--body); letter-spacing: 0; }
+</style>

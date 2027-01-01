@@ -14,9 +14,9 @@ export const links = {
 };
 
 export const caseStudies = [
-  { slug: "impactmel", name: "ImpactMEL" },
-  { slug: "compact", name: "Compact" },
-  { slug: "civil-registration", name: "Handwritten records" },
+  { slug: "impactmel", name: "ImpactMEL", line: "Reporting software for NGOs" },
+  { slug: "compact", name: "Compact", line: "Email for people with several businesses" },
+  { slug: "civil-registration", name: "Handwritten records", line: "Machine learning that reads old registers" },
 ];
 
 export interface Entry {
