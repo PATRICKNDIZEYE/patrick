@@ -1,8 +1,13 @@
 ---
+import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
+import review from "../assets/impactmel-review.webp";
+import compact from "../assets/compact.webp";
 import { caseStudies, links } from "../data/profile";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const workDrawing = `url("${base}/backgrounds/work.svg")`;
+const previewSizes = "(min-width: 1100px) 46vw, 1px";
 const contacts = [
   { name: "Email", href: `mailto:${links.email}` },
   { name: "GitHub", href: links.github },
@@ -18,13 +23,34 @@ const contacts = [
   <ul class="work" aria-label="Work">
     {caseStudies.map(({ slug, name, line }) => (
       <li>
-        <a href={`${base}/work/${slug}/`}>
-          <span class="name">{name}</span>
+        <a href={`${base}/work/${slug}/`} data-slug={slug}>
+          <span class="name" style={`view-transition-name:work-${slug}`}>{name}</span>
           <span class="soft">{line}</span>
         </a>
       </li>
     ))}
   </ul>
+
+  {/* On a wide screen with a mouse, pointing at a project shows it here. */}
+  <div class="preview" aria-hidden="true">
+    <Image
+      data-for="impactmel"
+      src={review}
+      alt="ImpactMEL approval screen"
+      widths={[720, 1280]}
+      sizes={previewSizes}
+      loading="lazy"
+    />
+    <Image
+      data-for="compact"
+      src={compact}
+      alt="Compact inbox"
+      widths={[720, 1280]}
+      sizes={previewSizes}
+      loading="lazy"
+    />
+    <div data-for="civil-registration" style={`mask-image:${workDrawing};-webkit-mask-image:${workDrawing}`}></div>
+  </div>
 
   <ul class="row">
     <li><a href={`${base}/other-work/`}>Other work</a></li>
@@ -36,7 +62,7 @@ const contacts = [
 </Base>
 
 <style>
-  h1 { font-size: var(--head); }
+  h1 { font-size: var(--head); width: fit-content; view-transition-name: me; view-transition-class: title; }
   .intro { margin-top: 0.5rem; max-width: 27rem; }
 
   .work { margin: 2.25rem 0 1.75rem; }
@@ -46,11 +72,63 @@ const contacts = [
     padding: 0.5rem 0;
     text-decoration: none;
   }
-  .name { font-weight: 600; }
+  .name { font-weight: 600; width: fit-content; view-transition-class: title; }
   .work a:hover .name { text-decoration: underline; text-decoration-thickness: 1px; }
 
   .row { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
   .row a { display: inline-block; padding: 0.3rem 0; }
+
+  .preview { display: none; }
+
+  @media (min-width: 1100px) and (min-height: 560px) and (hover: hover) {
+    .work a { transition: opacity 160ms ease; }
+    .work:hover a:not(:hover) { opacity: 0.45; }
+
+    .preview {
+      display: block;
+      position: fixed;
+      inset: 0 clamp(1.25rem, 4vw, 3.5rem) 0 max(44rem, 50vw);
+      pointer-events: none;
+    }
+    .preview > * {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(calc(-50% + 6px));
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .preview img {
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .preview div {
+      left: 10%;
+      width: 80%;
+      max-width: 80svh;
+      aspect-ratio: 1;
+      background: var(--ink);
+      mask-size: 100% 100%;
+    }
+
+    .work:has([data-slug="impactmel"]:is(:hover, :focus-visible)) ~ .preview [data-for="impactmel"],
+    .work:has([data-slug="compact"]:is(:hover, :focus-visible)) ~ .preview [data-for="compact"] {
+      opacity: 1;
+      transform: translateY(-50%);
+    }
+    .work:has([data-slug="civil-registration"]:is(:hover, :focus-visible)) ~ .preview [data-for="civil-registration"] {
+      opacity: 0.5;
+      transform: translateY(-50%);
+    }
+    /* The drawing steps aside while a project is showing. */
+    :global(html:has(.work a:is(:hover, :focus-visible)) .background) { opacity: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .work a, .preview > * { transition: none; }
+    }
+  }
 
   /* A phone on its side. */
   @media (max-height: 480px) {
