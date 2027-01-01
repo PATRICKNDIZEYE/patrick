@@ -18,7 +18,8 @@ const drawing = `url("${base}/backgrounds/${name}.svg")`;
   .background {
     position: absolute;
     inset: 0 0 auto;
-    height: 64rem;
+    /* Never taller than the page, so the drawing adds no scrolling. */
+    height: min(64rem, 100%);
     overflow: hidden;
     pointer-events: none;
     z-index: -1;
