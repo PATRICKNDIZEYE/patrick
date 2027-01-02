@@ -94,7 +94,8 @@ const more = [
     .portrait {
       right: 50%;
       transform: translateX(50%);
-      height: min(100vw, 100svh - 29.5rem);
+      /* The name grows with the screen, so leave it more room on wider ones. */
+      height: min(100vw, 100svh - 24rem - 26vw);
     }
     h1 { font-size: clamp(2.75rem, 15vw, 4.5rem); }
     .intro { margin-top: 0.9rem; }
