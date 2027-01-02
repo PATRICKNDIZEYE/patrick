@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import review from "../assets/impactmel-review.webp";
 import compact from "../assets/compact.webp";
+import portrait from "../assets/patrick.png";
 import { caseStudies, links } from "../data/profile";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -17,7 +18,10 @@ const contacts = [
 ---
 
 <Base background="home" single>
-  <h1>Patrick Ndizeye</h1>
+  <div class="me">
+    <Image src={portrait} alt="Portrait of Patrick Ndizeye" widths={[64, 128, 192]} sizes="4rem" loading="eager" />
+    <h1>Patrick Ndizeye</h1>
+  </div>
   <p class="intro">Software engineer and founder in Kigali. I take things from first idea to daily use.</p>
 
   <ul class="work" aria-label="Work">
@@ -63,7 +67,15 @@ const contacts = [
 
 <style>
   h1 { font-size: var(--head); width: fit-content; view-transition-name: me; view-transition-class: title; }
-  .intro { margin-top: 0.5rem; max-width: 27rem; }
+  .me { display: flex; align-items: center; gap: 0.9rem; }
+  .me img {
+    width: 4rem;
+    height: 4rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    view-transition-name: portrait;
+  }
+  .intro { margin-top: 0.9rem; max-width: 27rem; }
 
   .work { margin: 2.25rem 0 1.75rem; }
   .work a {
@@ -132,11 +144,15 @@ const contacts = [
 
   /* A phone on its side. */
   @media (max-height: 480px) {
+    .me img { width: 2.5rem; height: 2.5rem; }
+    .intro { margin-top: 0.4rem; }
     .work { margin: 0.75rem 0 0.5rem; }
     .work a { padding: 0.25rem 0; }
   }
   @media (max-width: 600px) {
-    .work { margin: 1.5rem 0 1rem; }
+    .me img { width: 3rem; height: 3rem; }
+    .intro { margin-top: 0.7rem; }
+    .work { margin: 1.1rem 0 0.75rem; }
     .work a { grid-template-columns: 1fr; line-height: 1.45; }
   }
 </style>
