@@ -13,6 +13,7 @@ const FONT = "node_modules/@fontsource-variable/schibsted-grotesk/files/schibste
 const cards = {
   home: {
     drawing: "home",
+    portrait: true,
     title: "Patrick Ndizeye",
     line: "Software engineer and founder",
     points: ["ImpactMEL, reporting software for NGOs", "Compact, an email app for the Mac", "Machine learning that reads handwriting"],
@@ -40,7 +41,7 @@ const cards = {
 const work = mkdtempSync(join(tmpdir(), "share-"));
 mkdirSync("public/share", { recursive: true });
 
-for (const [name, { drawing, title, line, points }] of Object.entries(cards)) {
+for (const [name, { drawing, portrait, title, line, points }] of Object.entries(cards)) {
   const page = join(work, `${name}.html`);
   const shot = join(work, `${name}.png`);
   writeFileSync(
@@ -53,15 +54,17 @@ for (const [name, { drawing, title, line, points }] of Object.entries(cards)) {
       h1 { font-size: 68px; line-height: 1.05; font-weight: 600; letter-spacing: -.025em; }
       p { margin-top: 20px; font-size: 36px; line-height: 1.25; }
       ul { margin-top: auto; padding: 0; list-style: none; font-size: 27px; line-height: 1.5; color: #4a4a4a; }
-      img { position: absolute; left: 600px; top: -60px; width: 760px; opacity: .55; }
+      .drawing { position: absolute; left: 600px; top: -60px; width: 760px; opacity: .55; }
+      .portrait { position: absolute; right: 56px; bottom: 0; height: 540px; }
     </style>
     <div class="words"><h1>${title}</h1><p>${line}</p><ul>${points.map((p) => `<li>${p}</li>`).join("")}</ul></div>
-    <img src="file://${resolve(`public/backgrounds/${drawing}.svg`)}">`
+    <img class="drawing" src="file://${resolve(`public/backgrounds/${drawing}.svg`)}"${portrait ? ' style="opacity:.3"' : ""}>
+    ${portrait ? `<img class="portrait" src="file://${resolve("src/assets/patrick-cutout.png")}">` : ""}`
   );
   execFileSync(CHROME, [
     "--headless=new", "--hide-scrollbars", "--allow-file-access-from-files", "--virtual-time-budget=3000",
     `--user-data-dir=${join(work, "profile")}`, "--window-size=1200,630", `--screenshot=${shot}`, `file://${page}`,
   ], { stdio: "ignore" });
-  const { width, height, size } = await sharp(shot).flatten({ background: "#fff" }).png({ palette: true, colours: 32 }).toFile(`public/share/${name}.png`);
+  const { width, height, size } = await sharp(shot).flatten({ background: "#fff" }).png({ palette: true, colours: portrait ? 128 : 32 }).toFile(`public/share/${name}.png`);
   console.log(`public/share/${name}.png ${width}x${height} ${(size / 1024).toFixed(0)} KB`);
 }

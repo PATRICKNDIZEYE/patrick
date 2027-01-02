@@ -61,7 +61,8 @@ if (shared.size < 4) problems.push("Pages are sharing the same preview picture")
 // The home page is the only index, so it must link to every other page.
 const home = html.get("index.html") ?? "";
 for (const page of pages) {
-  if (page === "index.html" || page === "404.html") continue;
+  // Pages kept out of search, such as drafts, don't need a link.
+  if (page === "index.html" || /<meta name="robots" content="noindex"/.test(html.get(page))) continue;
   const path = `${BASE}/${page.replace(/index\.html$/, "")}`;
   if (!home.includes(`href="${path}"`)) problems.push(`index.html: no link to ${path}`);
 }

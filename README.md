@@ -19,6 +19,7 @@ Pushing to `main` deploys to GitHub Pages. Pull requests run the same checks wit
 | Case studies | `src/pages/work/` |
 | Colours, type and spacing | `src/styles/global.css` |
 | The two backgrounds | `scripts/backgrounds.mjs`, then run it |
+| The portrait | Replace `src/assets/patrick.png`, then run `scripts/portrait.mjs` and `scripts/share.mjs` |
 | Link previews | `scripts/share.mjs`, then run it |
 
 ## Sources

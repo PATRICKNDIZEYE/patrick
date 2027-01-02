@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import Background from "../components/Background.astro";
 import { caseStudies, links } from "../data/profile";
+import portrait from "../assets/patrick.png";
 
 interface Props {
   title?: string;
@@ -43,6 +44,7 @@ const person = {
   name: "Patrick Ndizeye",
   url: new URL(`${base}/`, Astro.site).href,
   jobTitle: "Software engineer and founder",
+  image: new URL(portrait.src, Astro.site).href,
   address: { "@type": "PostalAddress", addressLocality: "Kigali", addressCountry: "RW" },
   sameAs: [links.github, links.linkedin, links.x],
 };
