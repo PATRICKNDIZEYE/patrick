@@ -1,0 +1,118 @@
+---
+// A second take on the home page, for comparison: the person first.
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import { caseStudies, links } from "../data/profile";
+import cutout from "../assets/patrick-cutout.png";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const more = [
+  { name: "Other work", href: `${base}/other-work/` },
+  { name: "Background", href: `${base}/background/` },
+  { name: "Email", href: `mailto:${links.email}` },
+  { name: "GitHub", href: links.github },
+  { name: "LinkedIn", href: links.linkedin },
+  { name: "X", href: links.x },
+];
+---
+
+<Base title="Patrick Ndizeye, a second take" single noindex>
+  <Image class="portrait" src={cutout} alt="Portrait of Patrick Ndizeye" widths={[576, 1152]} sizes="(max-width: 900px) 100vw, 62svh" quality={90} loading="eager" />
+
+  <div class="words">
+    <h1>Patrick <br />Ndizeye</h1>
+    <p class="intro">Software engineer and founder in Kigali. I take things from first idea to daily use.</p>
+
+    <ol>
+      {caseStudies.map(({ slug, name, line }) => (
+        <li>
+          <a href={`${base}/work/${slug}/`}>
+            <span class="name">{name}</span>
+            <span class="soft">{line}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+
+    <ul class="row">
+      {more.map(({ name, href }) => <li><a href={href}>{name}</a></li>)}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .portrait {
+    position: fixed;
+    z-index: -1;
+    right: clamp(0rem, 6vw, 7rem);
+    bottom: 0;
+    width: auto;
+    height: min(78svh, 44rem, 48vw);
+  }
+
+  h1 {
+    font-size: clamp(3.25rem, 8.5vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    text-wrap: nowrap;
+  }
+  .intro { margin-top: 1.5rem; max-width: 25rem; }
+
+  ol { margin: 2rem 0 1.5rem; counter-reset: work; }
+  ol a {
+    display: grid;
+    grid-template-columns: 2.25rem 11rem 1fr;
+    padding: 0.45rem 0;
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+    max-width: 34rem;
+  }
+  ol li:last-child a { border-bottom: 1px solid var(--line); }
+  ol a::before {
+    counter-increment: work;
+    content: "0" counter(work);
+    color: var(--soft);
+    font-size: var(--small);
+    font-variant-numeric: tabular-nums;
+    align-self: center;
+  }
+  .name { font-weight: 600; }
+  ol a:hover .name { text-decoration: underline; text-decoration-thickness: 1px; }
+
+  .row { display: flex; flex-wrap: wrap; column-gap: 1.25rem; font-size: var(--small); }
+  .row a { display: inline-block; padding: 0.3rem 0; }
+
+  @media (max-width: 1200px) {
+    .portrait { right: 2vw; }
+    ol a { max-width: 30rem; grid-template-columns: 2.25rem 10.5rem 1fr; }
+    ol a .soft { font-size: var(--small); align-self: center; }
+  }
+
+  @media (max-width: 900px) {
+    /* The words sit at the top and the portrait rises from the bottom edge. */
+    :global(html.single main:has(.words)) { align-self: flex-start; }
+    .portrait {
+      right: 50%;
+      transform: translateX(50%);
+      height: min(100vw, 100svh - 29.5rem);
+    }
+    h1 { font-size: clamp(2.75rem, 15vw, 4.5rem); }
+    .intro { margin-top: 0.9rem; }
+    ol { margin: 1.1rem 0 0.75rem; }
+    ol a { grid-template-columns: 2rem 1fr; max-width: none; }
+    ol a .soft { grid-column: 2; }
+  }
+  /* Too short for the portrait: the name goes on one line instead. */
+  @media (max-width: 900px) and (max-height: 620px) {
+    .portrait { display: none; }
+    h1 { font-size: clamp(1.75rem, 9.5vw, 2.5rem); line-height: 1.1; }
+    h1 br { display: none; }
+    .intro { margin-top: 0.5rem; }
+    ol { margin: 0.75rem 0 0.5rem; }
+    ol a { padding: 0.3rem 0; }
+  }
+  @media (max-height: 480px) {
+    ol a { grid-template-columns: 2rem 11rem 1fr; }
+    ol a .soft { grid-column: auto; }
+  }
+</style>
